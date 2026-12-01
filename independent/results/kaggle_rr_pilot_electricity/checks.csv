@@ -1,0 +1,19 @@
+check,passed,detail
+frozen model param hash matches,True,
+frozen config matches cfg,True,
+baseline recomputed = frozen baseline,True,0.00e+00
+"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,max rel 1.53e-16
+"DIAG last-bin T refit vs frozen (flat objective, non-blocking)",True,refit 6.344e+04 frozen 6.344e+04
+temperatures finite and positive,True,
+explanation samples are training samples only,True,
+argmax unchanged by ReCalX at every sampled coalition,True,
+A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,
+DIAG share of sampled coalitions whose perturbed argmax != fixed target (target NOT recomputed),True,0.2876
+Shapley efficiency (uncalibrated),True,6.9e-10
+Shapley efficiency (recalx),True,6.4e-10
+same permutations / coalitions for both predictors,True,efc2e825e86db478
+A1 target unchanged after all explanation runs,True,cbd7c0c24f7f4905
+removal sizes match rounding rule,True,"removed ['1/7', '3/7'] for nominal [0.2, 0.4]"
+"fresh model per (feature set, seed); input dim = retained count",True,39 unique trainings
+DIAG no-removal retrain (base seed) reproduces frozen base model,True,True
+retraining repeatable under fixed seed,True,

@@ -1,0 +1,7 @@
+__pycache__/
+*.zip
+*.pt
+results/**/*.npz
+results/**/images/
+*.pdf
+*.arff

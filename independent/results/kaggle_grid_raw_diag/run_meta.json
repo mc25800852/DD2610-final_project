@@ -1,0 +1,145 @@
+{
+ "config": {
+  "datasets": [
+   "electricity",
+   "credit"
+  ],
+  "train_seeds": [
+   0,
+   1,
+   2
+  ],
+  "budgets": [
+   50,
+   200,
+   500
+  ],
+  "draws": [
+   0,
+   1,
+   2
+  ],
+  "M_list": [
+   5,
+   10
+  ],
+  "B": 10,
+  "data_split_seed": 0,
+  "cal_share_of_val": 0.5,
+  "nested_seed": 10000,
+  "cal_mask_seed": 1000,
+  "eval_mask_seed": 2000,
+  "eval_copies": 1,
+  "batch_size": 256,
+  "arff_dir": null,
+  "verify_remote_meta": true,
+  "check_train_repeat": true,
+  "standardize": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "cuda": false,
+  "pandas": "2.3.3"
+ },
+ "provenance": {
+  "electricity": {
+   "dataset": "electricity",
+   "data_id": 44120,
+   "version": 12,
+   "target": "class",
+   "md5_file": "b93422d46d9c5beed183267991a58a86",
+   "md5_expected": "b93422d46d9c5beed183267991a58a86",
+   "source": "https://openml.org/data/v1/download/22103245/electricity.arff",
+   "remote_meta": {
+    "name": "electricity",
+    "version": "12",
+    "default_target_attribute": "class",
+    "md5_checksum": "b93422d46d9c5beed183267991a58a86"
+   },
+   "shape": [
+    38474,
+    7
+   ],
+   "classes": [
+    "DOWN",
+    "UP"
+   ],
+   "class_counts": [
+    19237,
+    19237
+   ],
+   "features": [
+    "date",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+   ],
+   "partition_sizes": {
+    "train": 23084,
+    "model_sel": 1924,
+    "cal_pool": 1924,
+    "test": 11542
+   },
+   "n_unique_test_cases": 11542,
+   "empty_bins": [
+    3,
+    6
+   ]
+  },
+  "credit": {
+   "dataset": "credit",
+   "data_id": 44089,
+   "version": 2,
+   "target": "SeriousDlqin2yrs",
+   "md5_file": "da006838fdd166cf9cb7b5e1b18316bd",
+   "md5_expected": "da006838fdd166cf9cb7b5e1b18316bd",
+   "source": "https://openml.org/data/v1/download/22103185/credit.arff",
+   "remote_meta": {
+    "name": "credit",
+    "version": "2",
+    "default_target_attribute": "SeriousDlqin2yrs",
+    "md5_checksum": "da006838fdd166cf9cb7b5e1b18316bd"
+   },
+   "shape": [
+    16714,
+    10
+   ],
+   "classes": [
+    "0",
+    "1"
+   ],
+   "class_counts": [
+    8357,
+    8357
+   ],
+   "features": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+   ],
+   "partition_sizes": {
+    "train": 10028,
+    "model_sel": 836,
+    "cal_pool": 836,
+    "test": 5014
+   },
+   "n_unique_test_cases": 5014,
+   "empty_bins": []
+  }
+ },
+ "device": "cpu",
+ "total_seconds": 143.55530473800002
+}

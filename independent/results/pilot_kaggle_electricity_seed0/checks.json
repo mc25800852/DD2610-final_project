@@ -1,0 +1,137 @@
+[
+ {
+  "check": "partitions disjoint; calibration ids unique and inside cal_pool",
+  "passed": true,
+  "detail": "{'train&model_sel': 0, 'train&cal_pool': 0, 'train&test': 0, 'model_sel&cal_pool': 0, 'model_sel&test': 0, 'cal_pool&test': 0, 'sizes': {'train': 23084, 'model_sel': 1924, 'cal_pool': 1924, 'test': 11542}}"
+ },
+ {
+  "check": "[M=5] perturbed copies: ids preserved, masks/counts/bins consistent",
+  "passed": true,
+  "detail": "x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]"
+ },
+ {
+  "check": "[M=5] temperatures positive & finite",
+  "passed": true,
+  "detail": "{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315], 'ts_pooled': [1.3449, 1.3449, 1.3449, 1.3449, 1.3449, 1.3449, 1.3449, 1.3449, 1.3449, 1.3449], 'recalx': [0.8315, 0.9834, 1.0293, 1.0, 1.2838, 1.5172, 1.0, 2.2345, 3.3549, 34645.9245]}"
+ },
+ {
+  "check": "[M=5] probabilities finite & sum to 1",
+  "passed": true,
+  "detail": "max |sum-1| = 2.22e-16"
+ },
+ {
+  "check": "[M=5] positive temperature preserves predicted class",
+  "passed": true,
+  "detail": "mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}"
+ },
+ {
+  "check": "[M=5] one-bin ReCalX == pooled temperature scaling",
+  "passed": true,
+  "detail": "T_pooled=1.34491773 T_onebin=1.34491773"
+ },
+ {
+  "check": "[M=5] repeatable masks and temperatures (M=5)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "[M=5] bin-0 ReCalX T equals clean TS when bin 0 holds only lambda=0",
+  "passed": true,
+  "detail": "0.83153347 vs 0.83153347"
+ },
+ {
+  "check": "[M=5] DIAGNOSTIC no ReCalX temperature > 1e3 (non-blocking)",
+  "passed": false,
+  "detail": "large T in bins {9: 34645.9}: typical when a bin holds only constant (fully perturbed) inputs; T then grows until L-BFGS stops"
+ },
+ {
+  "check": "[M=10] perturbed copies: ids preserved, masks/counts/bins consistent",
+  "passed": true,
+  "detail": "x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]"
+ },
+ {
+  "check": "[M=10] temperatures positive & finite",
+  "passed": true,
+  "detail": "{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315, 0.8315], 'ts_pooled': [1.3293, 1.3293, 1.3293, 1.3293, 1.3293, 1.3293, 1.3293, 1.3293, 1.3293, 1.3293], 'recalx': [0.8315, 0.9567, 1.0583, 1.0, 1.3076, 1.597, 1.0, 1.8727, 3.3291, 34645.9245]}"
+ },
+ {
+  "check": "[M=10] probabilities finite & sum to 1",
+  "passed": true,
+  "detail": "max |sum-1| = 2.22e-16"
+ },
+ {
+  "check": "[M=10] positive temperature preserves predicted class",
+  "passed": true,
+  "detail": "mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}"
+ },
+ {
+  "check": "[M=10] one-bin ReCalX == pooled temperature scaling",
+  "passed": true,
+  "detail": "T_pooled=1.32930538 T_onebin=1.32930538"
+ },
+ {
+  "check": "[M=10] repeatable masks and temperatures (M=10)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "[M=10] bin-0 ReCalX T equals clean TS when bin 0 holds only lambda=0",
+  "passed": true,
+  "detail": "0.83153347 vs 0.83153347"
+ },
+ {
+  "check": "[M=10] DIAGNOSTIC no ReCalX temperature > 1e3 (non-blocking)",
+  "passed": false,
+  "detail": "large T in bins {9: 34645.9}: typical when a bin holds only constant (fully perturbed) inputs; T then grows until L-BFGS stops"
+ },
+ {
+  "check": "perturbed copies: ids preserved, masks/counts/bins consistent",
+  "passed": true,
+  "detail": "x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]"
+ },
+ {
+  "check": "T=1 recovers uncalibrated probabilities",
+  "passed": true,
+  "detail": "max abs diff 0.00e+00"
+ },
+ {
+  "check": "classifier parameters unchanged during calibration",
+  "passed": true,
+  "detail": "5d8cef9a7b307a1e"
+ },
+ {
+  "check": "training repeatable under fixed seed (max logit diff)",
+  "passed": true,
+  "detail": "0.00e+00"
+ },
+ {
+  "check": "SYNTH bins: lambda=0 -> first, lambda=1 -> last, boundaries, every count in exactly one bin",
+  "passed": true,
+  "detail": "d=7 empty bins [3, 6]"
+ },
+ {
+  "check": "SYNTH zero perturbation returns x; full perturbation returns baseline",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "SYNTH fitted T recovers generating temperature",
+  "passed": true,
+  "detail": "T0=2.5 T_hat=2.4890"
+ },
+ {
+  "check": "SYNTH temperature fit deterministic",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "SYNTH metrics: perfect prediction -> NLL 0, Brier 0, ECE 0",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "check": "SYNTH Brier convention: confident wrong binary prediction = 2",
+  "passed": true,
+  "detail": ""
+ }
+]

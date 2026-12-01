@@ -1,0 +1,249 @@
+{
+ "config": {
+  "datasets": [
+   "electricity",
+   "credit"
+  ],
+  "base_seeds": [
+   0,
+   1,
+   2
+  ],
+  "cal_budget": 200,
+  "cal_draw": 0,
+  "cal_M": 5,
+  "retrain_seeds": [
+   0,
+   123,
+   456
+  ],
+  "topk": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "project_levels": [
+   0.2,
+   0.4
+  ],
+  "n_random_sets": 5,
+  "random_seed": 3000,
+  "n_explain": 1000,
+  "explain_seed": 4000,
+  "perm_seed": 5000,
+  "perm_candidates": {
+   "electricity": [
+    64
+   ],
+   "credit": [
+    64,
+    128,
+    256
+   ]
+  },
+  "n_exact_check": 200,
+  "exact_subset_seed": 6000,
+  "tau_min": 0.9,
+  "rule_topk": 5,
+  "n_boot": 1000,
+  "boot_seed": 7000,
+  "batch_size": 256,
+  "import_r1": true,
+  "r1_results": "r1_retrain_results.csv",
+  "r1_tol": 1e-06,
+  "time_gate_after": 6,
+  "time_gate_seconds": 3600,
+  "frozen_dir": ".",
+  "arff_dir": null,
+  "verify_remote_meta": true,
+  "synthetic": false
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "cuda": false,
+  "pandas": "2.3.3"
+ },
+ "code_sha256_lf": {
+  "recalx_core.py": "41cdb5eb9cee26a63b4020432eb4a7ef42f40ddf7b99486ad2a33cd9cca3fe22",
+  "checks.py": "083bb81dd441ccc322db5a19c89ed8785724f7f4689b5f78348e7b5744b83a84",
+  "run_pilot.py": "df910d42c4dbaac91b59f03b237a20be68b8d496c2d7e9df84780580bbb1b5e3",
+  "run_grid.py": "08e8df404a16addef6580b1206f2c5627acf889cb43c7ce8a9978c67f2bd039d",
+  "remove_retrain.py": "0d67f56c14ccb3ff4d51974f4b86b0608ee1299ac3b365d0c48291d712da8b4f",
+  "remove_retrain2.py": "990574ef5f6087868fe727ab19ca5e1ac8992dd03529699a30fb6c49fe27270d"
+ },
+ "frozen_bases": {
+  "electricity": {
+   "0": {
+    "dataset": "electricity",
+    "base_train_seed": 0,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 7,
+    "K": 2,
+    "source_model_sha256": "73a300ba3cc41c33cc881624dcb688c08483b5cc1acef2a6f1e51cd6ed550560",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "e36e1b2d5efdaab71d89231943463b9d837146007cd8fc7be4b46cf010cc45de",
+    "empty_bins": "[3, 6]"
+   },
+   "1": {
+    "dataset": "electricity",
+    "base_train_seed": 1,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 7,
+    "K": 2,
+    "source_model_sha256": "33addf990aa5363b9dceb4c6b1f97a6206041cbfa15b4f0ec5c1437f6fced746",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "ab1197709b87b4a15190c5d7a6c68107baf16325cd0fec3de0317e6616918fca",
+    "empty_bins": "[3, 6]"
+   },
+   "2": {
+    "dataset": "electricity",
+    "base_train_seed": 2,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 7,
+    "K": 2,
+    "source_model_sha256": "6aa2522772d88f3ced73baaf4283ea71f6cf559b2f897933545eb9d58be0e11f",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "9b926f21aa681f50aad4b117789681d52d5e97a4d03f41c53b63aca97baff796",
+    "empty_bins": "[3, 6]"
+   }
+  },
+  "credit": {
+   "0": {
+    "dataset": "credit",
+    "base_train_seed": 0,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 10,
+    "K": 2,
+    "source_model_sha256": "6eb036046dbf0de2bd7422e2a5c04d9c2d2c7b2fa2d0b7b101710627b23612b0",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "3d3db27e30484a22c82430e2f36bc57c77d03ca360d93eb1c90395d578f940eb",
+    "empty_bins": "[]"
+   },
+   "1": {
+    "dataset": "credit",
+    "base_train_seed": 1,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 10,
+    "K": 2,
+    "source_model_sha256": "dbbb46aa4ca322ff7dfcd34423d50a25b29d27e82f9fd1e867218993c94cb4ce",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "146c36e5356adeda9aef9be5587d8ec75be72bc56d780f642761d4481807d2d2",
+    "empty_bins": "[]"
+   },
+   "2": {
+    "dataset": "credit",
+    "base_train_seed": 2,
+    "cal_budget": 200,
+    "cal_draw": 0,
+    "cal_M": 5,
+    "B": 10,
+    "d": 10,
+    "K": 2,
+    "source_model_sha256": "74df8e549c2b755ad62492defe133619a5c1871844776d84482ff2bd169f2326",
+    "source_temps_sha256": "3bb886f0de5305752d5e3031ce83c2f19696955ffed6ffc7abcecc374ae197ab",
+    "param_hash": "900a89afcb7ac1a74ba0ae6943451e2dfa1df14ab81aa2a7276e24211e9f30a0",
+    "empty_bins": "[]"
+   }
+  }
+ },
+ "provenance": {
+  "electricity": {
+   "dataset": "electricity",
+   "data_id": 44120,
+   "version": 12,
+   "target": "class",
+   "md5_file": "b93422d46d9c5beed183267991a58a86",
+   "md5_expected": "b93422d46d9c5beed183267991a58a86",
+   "source": "https://openml.org/data/v1/download/22103245/electricity.arff",
+   "remote_meta": {
+    "name": "electricity",
+    "version": "12",
+    "default_target_attribute": "class",
+    "md5_checksum": "b93422d46d9c5beed183267991a58a86"
+   },
+   "shape": [
+    38474,
+    7
+   ],
+   "classes": [
+    "DOWN",
+    "UP"
+   ],
+   "class_counts": [
+    19237,
+    19237
+   ],
+   "features": [
+    "date",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+   ]
+  },
+  "credit": {
+   "dataset": "credit",
+   "data_id": 44089,
+   "version": 2,
+   "target": "SeriousDlqin2yrs",
+   "md5_file": "da006838fdd166cf9cb7b5e1b18316bd",
+   "md5_expected": "da006838fdd166cf9cb7b5e1b18316bd",
+   "source": "https://openml.org/data/v1/download/22103185/credit.arff",
+   "remote_meta": {
+    "name": "credit",
+    "version": "2",
+    "default_target_attribute": "SeriousDlqin2yrs",
+    "md5_checksum": "da006838fdd166cf9cb7b5e1b18316bd"
+   },
+   "shape": [
+    16714,
+    10
+   ],
+   "classes": [
+    "0",
+    "1"
+   ],
+   "class_counts": [
+    8357,
+    8357
+   ],
+   "features": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+   ]
+  }
+ },
+ "n_jobs": 183,
+ "n_imported_r1": 39,
+ "n_checks_failed": 0
+}

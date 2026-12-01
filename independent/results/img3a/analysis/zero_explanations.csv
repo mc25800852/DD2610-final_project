@@ -1,0 +1,13 @@
+mode,method,predictor,images_clean_zero,noisy_zero_share,images_repeat_zero
+independent,ablation,recalx,0,0.0,0
+independent,ablation,uncalibrated,0,0.0,0
+independent,kernelshap,recalx,0,0.0,0
+independent,kernelshap,uncalibrated,0,0.0,0
+independent,lime,recalx,111,0.5629,112
+independent,lime,uncalibrated,90,0.4542,88
+shared,ablation,recalx,0,0.0,0
+shared,ablation,uncalibrated,0,0.0,0
+shared,kernelshap,recalx,0,0.0,0
+shared,kernelshap,uncalibrated,0,0.0,0
+shared,lime,recalx,111,0.5575,112
+shared,lime,uncalibrated,90,0.4635,88

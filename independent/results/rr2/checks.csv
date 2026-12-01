@@ -1,0 +1,90 @@
+dataset,check,passed,detail,base_seed
+electricity,explanation samples are training samples only,True,,
+electricity,frozen model param hash matches,True,,0.0
+electricity,frozen config matches cfg,True,,0.0
+electricity,recomputed baseline = frozen baseline,True,0.00e+00,0.0
+electricity,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,1.53e-16; last bin refit 6.344e+04 frozen 6.344e+04,0.0
+electricity,temperatures finite and positive,True,,0.0
+electricity,frozen model param hash matches,True,,1.0
+electricity,frozen config matches cfg,True,,1.0
+electricity,recomputed baseline = frozen baseline,True,0.00e+00,1.0
+electricity,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,1.43e-16; last bin refit 4.456e+04 frozen 4.456e+04,1.0
+electricity,temperatures finite and positive,True,,1.0
+electricity,frozen model param hash matches,True,,2.0
+electricity,frozen config matches cfg,True,,2.0
+electricity,recomputed baseline = frozen baseline,True,0.00e+00,2.0
+electricity,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,1.32e-16; last bin refit 3.2e+04 frozen 3.2e+04,2.0
+electricity,temperatures finite and positive,True,,2.0
+electricity,argmax unchanged by ReCalX at every sampled coalition,True,,0.0
+electricity,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,0.0
+electricity,A1 target unchanged after explanation runs,True,cbd7c0c24f7f4905,0.0
+electricity,DIAG share of coalitions whose argmax differs from the fixed target,True,0.2876,0.0
+electricity,"Shapley efficiency (uncalibrated, tol 1e-6)",True,6.9e-10,0.0
+electricity,"Shapley efficiency (recalx, tol 1e-6)",True,6.4e-10,0.0
+electricity,nested removal sets (uncalibrated),True,,0.0
+electricity,nested removal sets (recalx),True,,0.0
+electricity,argmax unchanged by ReCalX at every sampled coalition,True,,1.0
+electricity,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,1.0
+electricity,A1 target unchanged after explanation runs,True,ab2837541fd54a1d,1.0
+electricity,DIAG share of coalitions whose argmax differs from the fixed target,True,0.2837,1.0
+electricity,"Shapley efficiency (uncalibrated, tol 1e-6)",True,8.6e-10,1.0
+electricity,"Shapley efficiency (recalx, tol 1e-6)",True,8.0e-10,1.0
+electricity,nested removal sets (uncalibrated),True,,1.0
+electricity,nested removal sets (recalx),True,,1.0
+electricity,argmax unchanged by ReCalX at every sampled coalition,True,,2.0
+electricity,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,2.0
+electricity,A1 target unchanged after explanation runs,True,e7ca954bcd2f8062,2.0
+electricity,DIAG share of coalitions whose argmax differs from the fixed target,True,0.2923,2.0
+electricity,"Shapley efficiency (uncalibrated, tol 1e-6)",True,8.9e-10,2.0
+electricity,"Shapley efficiency (recalx, tol 1e-6)",True,8.0e-10,2.0
+electricity,nested removal sets (uncalibrated),True,,2.0
+electricity,nested removal sets (recalx),True,,2.0
+credit,explanation samples are training samples only,True,,
+credit,frozen model param hash matches,True,,0.0
+credit,frozen config matches cfg,True,,0.0
+credit,recomputed baseline = frozen baseline,True,0.00e+00,0.0
+credit,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,1.78e-16; last bin refit 71.18 frozen 71.18,0.0
+credit,temperatures finite and positive,True,,0.0
+credit,frozen model param hash matches,True,,1.0
+credit,frozen config matches cfg,True,,1.0
+credit,recomputed baseline = frozen baseline,True,0.00e+00,1.0
+credit,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,1.26e-16; last bin refit 114.9 frozen 114.9,1.0
+credit,temperatures finite and positive,True,,1.0
+credit,frozen model param hash matches,True,,2.0
+credit,frozen config matches cfg,True,,2.0
+credit,recomputed baseline = frozen baseline,True,0.00e+00,2.0
+credit,"ReCalX refit reproduces frozen T (bins 0..B-2, rel < 1e-4)",True,0.00e+00; last bin refit 73.1 frozen 73.1,2.0
+credit,temperatures finite and positive,True,,2.0
+credit,argmax unchanged by ReCalX at every sampled coalition,True,,0.0
+credit,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,0.0
+credit,A1 target unchanged after explanation runs,True,1b3d862cfc2cbefb,0.0
+credit,DIAG share of coalitions whose argmax differs from the fixed target,True,0.3883,0.0
+credit,"Shapley efficiency (uncalibrated, tol 1e-6)",True,4.5e-10,0.0
+credit,"Shapley efficiency (recalx, tol 1e-6)",True,5.0e-10,0.0
+credit,nested removal sets (uncalibrated),True,,0.0
+credit,nested removal sets (recalx),True,,0.0
+credit,argmax unchanged by ReCalX at every sampled coalition,True,,1.0
+credit,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,1.0
+credit,A1 target unchanged after explanation runs,True,5553b643f73fc8d3,1.0
+credit,DIAG share of coalitions whose argmax differs from the fixed target,True,0.3964,1.0
+credit,"Shapley efficiency (uncalibrated, tol 1e-6)",True,6.8e-10,1.0
+credit,"Shapley efficiency (recalx, tol 1e-6)",True,6.4e-10,1.0
+credit,nested removal sets (uncalibrated),True,,1.0
+credit,nested removal sets (recalx),True,,1.0
+credit,argmax unchanged by ReCalX at every sampled coalition,True,,2.0
+credit,A1 target = clean uncalibrated argmax = clean ReCalX argmax,True,,2.0
+credit,A1 target unchanged after explanation runs,True,6557a2a0439b03d6,2.0
+credit,DIAG share of coalitions whose argmax differs from the fixed target,True,0.3895,2.0
+credit,"Shapley efficiency (uncalibrated, tol 1e-6)",True,6.5e-10,2.0
+credit,"Shapley efficiency (recalx, tol 1e-6)",True,5.7e-10,2.0
+credit,nested removal sets (uncalibrated),True,,2.0
+credit,nested removal sets (recalx),True,,2.0
+,removal sizes correct,True,,
+,no duplicate job keys,True,,
+,"r1 determinism: no-removal seed 0 (epochs, model-selection CE)",True,30 vs 30; 0.0e+00,
+,"r1 determinism: no-removal seed 123 (epochs, model-selection CE)",True,29 vs 29; 0.0e+00,
+,"r1 determinism: no-removal seed 456 (epochs, model-selection CE)",True,30 vs 30; 5.6e-17,
+,retraining repeatable under fixed seed,True,,
+,r1 determinism: no-removal seed 0 test CE,True,5.6e-17,
+,r1 determinism: no-removal seed 123 test CE,True,0.0e+00,
+,r1 determinism: no-removal seed 456 test CE,True,0.0e+00,

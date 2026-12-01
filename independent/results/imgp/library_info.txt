@@ -1,0 +1,1756 @@
+== captum Lime.__init__(self, forward_func: Callable[..., Union[int, float, torch.Tensor]], interpretable_model: Optional[captum._utils.models.model.Model] = None, similarity_func: Optional[Callable] = None, perturb_func: Optional[Callable] = None) -> None
+== captum Lime.attribute(self, inputs: ~TensorOrTupleOfTensorsGeneric, baselines: Union[NoneType, torch.Tensor, int, float, Tuple[Union[torch.Tensor, int, float], ...]] = None, target: Union[NoneType, int, Tuple[int, ...], torch.Tensor, List[Tuple[int, ...]], List[int]] = None, additional_forward_args: Optional[object] = None, feature_mask: Union[NoneType, torch.Tensor, Tuple[torch.Tensor, ...]] = None, n_samples: int = 25, perturbations_per_eval: int = 1, return_input_shape: bool = True, show_progress: bool = False) -> ~TensorOrTupleOfTensorsGeneric
+== captum KernelShap.__init__(self, forward_func: Callable[..., Union[int, float, torch.Tensor]]) -> None
+== captum KernelShap.attribute(self, inputs: ~TensorOrTupleOfTensorsGeneric, baselines: Union[NoneType, torch.Tensor, int, float, Tuple[Union[torch.Tensor, int, float], ...]] = None, target: Union[NoneType, int, Tuple[int, ...], torch.Tensor, List[Tuple[int, ...]], List[int]] = None, additional_forward_args: Optional[object] = None, feature_mask: Union[NoneType, torch.Tensor, Tuple[torch.Tensor, ...]] = None, n_samples: int = 25, perturbations_per_eval: int = 1, return_input_shape: bool = True, show_progress: bool = False) -> ~TensorOrTupleOfTensorsGeneric
+== captum FeatureAblation.__init__(self, forward_func: Callable[..., Union[int, float, torch.Tensor, torch.jit.Future[torch.Tensor]]]) -> None
+== captum FeatureAblation.attribute(self, inputs: ~TensorOrTupleOfTensorsGeneric, baselines: Union[NoneType, torch.Tensor, int, float, Tuple[Union[torch.Tensor, int, float], ...]] = None, target: Union[NoneType, int, Tuple[int, ...], torch.Tensor, List[Tuple[int, ...]], List[int]] = None, additional_forward_args: Optional[object] = None, feature_mask: Union[NoneType, torch.Tensor, Tuple[torch.Tensor, ...]] = None, perturbations_per_eval: int = 1, show_progress: bool = False, **kwargs: Any) -> ~TensorOrTupleOfTensorsGeneric
+== captum Lime.__init__ source
+    def __init__(
+        self,
+        forward_func: Callable[..., Union[int, float, Tensor]],
+        interpretable_model: Optional[Model] = None,
+        # pyre-fixme[24]: Generic type `Callable` expects 2 type parameters.
+        similarity_func: Optional[Callable] = None,
+        # pyre-fixme[24]: Generic type `Callable` expects 2 type parameters.
+        perturb_func: Optional[Callable] = None,
+    ) -> None:
+        r"""
+
+        Args:
+
+
+            forward_func (Callable): The forward function of the model or any
+                    modification of it
+            interpretable_model (Model, optional): Model object to train
+                    interpretable model.
+
+                    This argument is optional and defaults to SkLearnLasso(alpha=0.01),
+                    which is a wrapper around the Lasso linear model in SkLearn.
+                    This requires having sklearn version >= 0.23 available.
+
+                    Other predefined interpretable linear models are provided in
+                    captum._utils.models.linear_model.
+
+                    Alternatively, a custom model object must provide a `fit` method to
+                    train the model, given a dataloader, with batches containing
+                    three tensors:
+
+                    - interpretable_inputs: Tensor
+                      [2D num_samples x num_interp_features],
+                    - expected_outputs: Tensor [1D num_samples],
+                    - weights: Tensor [1D num_samples]
+
+                    The model object must also provide a `representation` method to
+                    access the appropriate coefficients or representation of the
+                    interpretable model after fitting.
+
+                    Note that calling fit multiple times should retrain the
+                    interpretable model, each attribution call reuses
+                    the same given interpretable model object.
+            similarity_func (Callable, optional): Function which takes a single sample
+                    along with its corresponding interpretable representation
+                    and returns the weight of the interpretable sample for
+                    training the interpretable model.
+                    This is often referred to as a similarity kernel.
+
+                    This argument is optional and defaults to a function which
+                    applies an exponential kernel to the cosine distance between
+                    the original input and perturbed input, with a kernel width
+                    of 1.0.
+
+                    A similarity function applying an exponential
+                    kernel to cosine / euclidean distances can be constructed
+                    using the provided get_exp_kernel_similarity_function in
+                    captum.attr._core.lime.
+
+                    Alternately, a custom callable can also be provided.
+                    The expected signature of this callable is:
+
+                    >>> def similarity_func(
+                    >>>    original_input: Tensor or tuple[Tensor, ...],
+                    >>>    perturbed_input: Tensor or tuple[Tensor, ...],
+                    >>>    perturbed_interpretable_input:
+                    >>>        Tensor [2D 1 x num_interp_features],
+                    >>>    **kwargs: Any
+                    >>> ) -> float or Tensor containing float scalar
+
+                    perturbed_input and original_input will be the same type and
+                    contain tensors of the same shape, with original_input
+                    being the same as the input provided when calling attribute.
+
+                    kwargs includes baselines, feature_mask, num_interp_features
+                    (integer, determined from feature mask).
+            perturb_func (Callable, optional): Function which returns a single
+                    sampled input, which is a binary vector of length
+                    num_interp_features, or a generator of such tensors.
+
+                    This function is optional, the default function returns
+                    a binary vector where each element is selected
+                    independently and uniformly at random. Custom
+                    logic for selecting sampled binary vectors can
+                    be implemented by providing a function with the
+                    following expected signature:
+
+                    >>> perturb_func(
+                    >>>    original_input: Tensor or tuple[Tensor, ...],
+                    >>>    **kwargs: Any
+                    >>> ) -> Tensor [Binary 2D Tensor 1 x num_interp_features]
+                    >>>  or generator yielding such tensors
+
+                    kwargs includes baselines, feature_mask, num_interp_features
+                    (integer, determined from feature mask).
+
+        """
+        if interpretable_model is None:
+            interpretable_model = SkLearnLasso(alpha=0.01)
+
+        if similarity_func is None:
+            similarity_func = get_exp_kernel_similarity_function()
+
+        if perturb_func is None:
+            perturb_func = default_perturb_func
+
+        LimeBase.__init__(
+            self,
+            forward_func,
+            interpretable_model,
+            similarity_func,
+            perturb_func,
+            True,
+            default_from_interp_rep_transform,
+            None,
+        )
+
+captum version 0.9.0
+== skimage 0.25.2 slic(image, n_segments=100, compactness=10.0, max_num_iter=10, sigma=0, spacing=None, convert2lab=None, enforce_connectivity=True, min_size_factor=0.5, max_size_factor=3, slic_zero=False, start_label=1, mask=None, *, channel_axis=-1)
+===== quantus file metrics/robustness/avg_sensitivity.py
+"""This module contains the implementation of the Avg-Sensitivity metric."""
+
+# This file is part of Quantus.
+# Quantus is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# Quantus is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+# You should have received a copy of the GNU Lesser General Public License along with Quantus. If not, see <https://www.gnu.org/licenses/>.
+# Quantus project URL: <https://github.com/understandable-machine-intelligence-lab/Quantus>.
+
+import sys
+from typing import Any, Callable, Dict, List, Optional
+
+import numpy as np
+
+from quantus.functions import norm_func
+from quantus.functions.perturb_func import batch_uniform_noise
+from quantus.functions.similarity_func import difference
+from quantus.helpers import asserts, warn
+from quantus.helpers.enums import (
+    DataType,
+    EvaluationCategory,
+    ModelType,
+    ScoreDirection,
+)
+from quantus.helpers.model.model_interface import ModelInterface
+from quantus.helpers.perturbation_utils import (
+    make_changed_prediction_indices_func,
+    make_perturb_func,
+)
+from quantus.metrics.base import Metric
+
+# This file is part of Quantus.
+# Quantus is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# Quantus is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+# You should have received a copy of the GNU Lesser General Public License along with Quantus. If not, see <https://www.gnu.org/licenses/>.
+# Quantus project URL: <https://github.com/understandable-machine-intelligence-lab/Quantus>.
+
+
+if sys.version_info >= (3, 8):
+    from typing import final
+else:
+    from typing_extensions import final
+
+
+@final
+class AvgSensitivity(Metric[List[float]]):
+    """
+    Implementation of Avg-Sensitivity by Yeh at el., 2019.
+
+    Using Monte Carlo sampling-based approximation while measuring how explanations
+    change under slight perturbation - the average sensitivity is captured.
+
+    References:
+        1) Chih-Kuan Yeh et al. "On the (in) fidelity and sensitivity for explanations."
+        NeurIPS (2019): 10965-10976.
+        2) Umang Bhatt et al.: "Evaluating and aggregating
+        feature-based model explanations."  IJCAI (2020): 3016-3022.
+
+    Attributes:
+        -  _name: The name of the metric.
+        - _data_applicability: The data types that the metric implementation currently supports.
+        - _models: The model types that this metric can work with.
+        - score_direction: How to interpret the scores, whether higher/ lower values are considered better.
+        - evaluation_category: What property/ explanation quality that this metric measures.
+    """
+
+    name = "Avg-Sensitivity"
+    data_applicability = {DataType.IMAGE, DataType.TIMESERIES, DataType.TABULAR}
+    model_applicability = {ModelType.TORCH, ModelType.TF}
+    score_direction = ScoreDirection.LOWER
+    evaluation_category = EvaluationCategory.ROBUSTNESS
+
+    def __init__(
+        self,
+        similarity_func: Optional[Callable] = None,
+        norm_numerator: Optional[Callable] = None,
+        norm_denominator: Optional[Callable] = None,
+        nr_samples: int = 200,
+        abs: bool = False,
+        normalise: bool = False,
+        normalise_func: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+        normalise_func_kwargs: Optional[Dict[str, Any]] = None,
+        perturb_func: Callable = batch_uniform_noise,
+        lower_bound: float = 0.2,
+        upper_bound: Optional[float] = None,
+        perturb_func_kwargs: Optional[Dict[str, Any]] = None,
+        return_aggregate: bool = False,
+        aggregate_func: Optional[Callable] = None,
+        default_plot_func: Optional[Callable] = None,
+        disable_warnings: bool = False,
+        display_progressbar: bool = False,
+        return_nan_when_prediction_changes: bool = False,
+        **kwargs,
+    ):
+        """
+        Parameters
+        ----------
+        similarity_func: callable
+            Similarity function applied to compare input and perturbed input.
+            If None, the default value is used, default=difference.
+        norm_numerator: callable
+            Function for norm calculations on the numerator.
+            If None, the default value is used, default=fro_norm
+        norm_denominator: callable
+            Function for norm calculations on the denominator.
+            If None, the default value is used, default=fro_norm
+        nr_samples: integer
+            The number of samples iterated, default=200.
+        normalise: boolean
+            Indicates whether normalise operation is applied on the attribution, default=True.
+        normalise_func: callable
+            Attribution normalisation function applied in case normalise=True.
+            If normalise_func=None, the default value is used, default=normalise_by_max.
+        normalise_func_kwargs: dict
+            Keyword arguments to be passed to normalise_func on call, default={}.
+        perturb_func: callable
+            Input perturbation function. If None, the default value is used,
+            default=gaussian_noise.
+        perturb_std: float
+            The amount of noise added, default=0.1.
+        perturb_mean: float
+            The mean of noise added, default=0.0.
+        perturb_func_kwargs: dict
+            Keyword arguments to be passed to perturb_func, default={}.
+        return_aggregate: boolean
+            Indicates if an aggregated score should be computed over all instances.
+        aggregate_func: callable
+            Callable that aggregates the scores given an evaluation call.
+        default_plot_func: callable
+            Callable that plots the metrics result.
+        disable_warnings: boolean
+            Indicates whether the warnings are printed, default=False.
+        display_progressbar: boolean
+            Indicates whether a tqdm-progress-bar is printed, default=False.
+        return_nan_when_prediction_changes: boolean
+            When set to true, the metric will be evaluated to NaN if the prediction changes after the perturbation is applied.
+        kwargs: optional
+            Keyword arguments.
+        """
+        super().__init__(
+            abs=abs,
+            normalise=normalise,
+            normalise_func=normalise_func,
+            normalise_func_kwargs=normalise_func_kwargs,
+            return_aggregate=return_aggregate,
+            aggregate_func=aggregate_func,
+            default_plot_func=default_plot_func,
+            display_progressbar=display_progressbar,
+            disable_warnings=disable_warnings,
+            **kwargs,
+        )
+
+        # Save metric-specific attributes.
+        self.nr_samples = nr_samples
+
+        if similarity_func is None:
+            similarity_func = difference
+        self.similarity_func = similarity_func
+
+        if norm_numerator is None:
+            norm_numerator = norm_func.fro_norm
+        self.norm_numerator = norm_numerator
+
+        if norm_denominator is None:
+            norm_denominator = norm_func.fro_norm
+        self.norm_denominator = norm_denominator
+        self.changed_prediction_indices = make_changed_prediction_indices_func(return_nan_when_prediction_changes)
+        self.mean_func = np.mean if return_nan_when_prediction_changes else np.nanmean
+        self.perturb_func = make_perturb_func(
+            perturb_func,
+            perturb_func_kwargs,
+            lower_bound=lower_bound,
+            upper_bound=upper_bound,
+        )
+
+        # Asserts and warnings.
+        if not self.disable_warnings:
+            warn.warn_parameterisation(
+                metric_name=self.__class__.__name__,
+                sensitive_params=(
+                    "amount of noise added 'lower_bound' and 'upper_bound', the number of samples "
+                    "iterated over 'nr_samples', the function to perturb the input "
+                    "'perturb_func', the similarity metric 'similarity_func' as well as "
+                    "norm calculations on the numerator and denominator of the sensitivity"
+                    " equation i.e., 'norm_numerator' and 'norm_denominator'"
+                ),
+                citation=(
+                    "Yeh, Chih-Kuan, et al. 'On the (in) fidelity and sensitivity for explanations"
+                    ".' arXiv preprint arXiv:1901.09392 (2019)"
+                ),
+            )
+            warn.warn_noise_zero(noise=lower_bound)
+
+    def __call__(
+        self,
+        model,
+        x_batch: np.ndarray,
+        y_batch: np.ndarray,
+        a_batch: Optional[np.ndarray] = None,
+        s_batch: Optional[np.ndarray] = None,
+        channel_first: Optional[bool] = None,
+        explain_func: Optional[Callable] = None,
+        explain_func_kwargs: Optional[Dict] = None,
+        model_predict_kwargs: Optional[Dict] = None,
+        softmax: Optional[bool] = False,
+        device: Optional[str] = None,
+        batch_size: int = 64,
+        **kwargs,
+    ) -> List[float]:
+        """
+        This implementation represents the main logic of the metric and makes the class object callable.
+        It completes instance-wise evaluation of explanations (a_batch) with respect to input data (x_batch),
+        output labels (y_batch) and a torch or tensorflow model (model).
+
+        Calls general_preprocess() with all relevant arguments, calls
+        () on each instance, and saves results to evaluation_scores.
+        Calls custom_postprocess() afterwards. Finally returns evaluation_scores.
+
+        Parameters
+        ----------
+        model: torch.nn.Module, tf.keras.Model
+            A torch or tensorflow model that is subject to explanation.
+        x_batch: np.ndarray
+            A np.ndarray which contains the input data that are explained.
+        y_batch: np.ndarray
+            A np.ndarray which contains the output labels that are explained.
+        a_batch: np.ndarray, optional
+            A np.ndarray which contains pre-computed attributions i.e., explanations.
+        s_batch: np.ndarray, optional
+            A np.ndarray which contains segmentation masks that matches the input.
+        channel_first: boolean, optional
+            Indicates of the image dimensions are channel first, or channel last.
+            Inferred from the input shape if None.
+        explain_func: callable
+            Callable generating attributions.
+        explain_func_kwargs: dict, optional
+            Keyword arguments to be passed to explain_func on call.
+        model_predict_kwargs: dict, optional
+            Keyword arguments to be passed to the model's predict method.
+        softmax: boolean
+            Indicates whether to use softmax probabilities or logits in model prediction.
+            This is used for this __call__ only and won't be saved as attribute. If None, self.softmax is used.
+        device: string
+            Indicated the device on which a torch.Tensor is or will be allocated: "cpu" or "gpu".
+        kwargs: optional
+            Keyword arguments.
+
+        Returns
+        -------
+        evaluation_scores: list
+            a list of Any with the evaluation scores of the concerned batch.
+
+        Examples:
+        --------
+            # Minimal imports.
+            >> import quantus
+            >> from quantus import LeNet
+            >> import torch
+
+            # Enable GPU.
+            >> device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+
+            # Load a pre-trained LeNet classification model (architecture at quantus/helpers/models).
+            >> model = LeNet()
+            >> model.load_state_dict(torch.load("tutorials/assets/pytests/mnist_model"))
+
+            # Load MNIST datasets and make loaders.
+            >> test_set = torchvision.datasets.MNIST(root='./sample_data', download=True)
+            >> test_loader = torch.utils.data.DataLoader(test_set, batch_size=24)
+
+            # Load a batch of inputs and outputs to use for XAI evaluation.
+            >> x_batch, y_batch = iter(test_loader).next()
+            >> x_batch, y_batch = x_batch.cpu().numpy(), y_batch.cpu().numpy()
+
+            # Generate Saliency attributions of the test set batch of the test set.
+            >> a_batch_saliency = Saliency(model).attribute(inputs=x_batch, target=y_batch, abs=True).sum(axis=1)
+            >> a_batch_saliency = a_batch_saliency.cpu().numpy()
+
+            # Initialise the metric and evaluate explanations by calling the metric instance.
+            >> metric = Metric(abs=True, normalise=False)
+            >> scores = metric(model=model, x_batch=x_batch, y_batch=y_batch, a_batch=a_batch_saliency)
+        """
+        return super().__call__(
+            model=model,
+            x_batch=x_batch,
+            y_batch=y_batch,
+            a_batch=a_batch,
+            s_batch=s_batch,
+            custom_batch=None,
+            channel_first=channel_first,
+            explain_func=explain_func,
+            explain_func_kwargs=explain_func_kwargs,
+            softmax=softmax,
+            device=device,
+            model_predict_kwargs=model_predict_kwargs,
+            batch_size=batch_size,
+            **kwargs,
+        )
+
+    def evaluate_batch(
+        self,
+        model: ModelInterface,
+        x_batch: np.ndarray,
+        y_batch: np.ndarray,
+        a_batch: np.ndarray,
+        **kwargs,
+    ) -> np.ndarray:
+        """
+        Evaluates model and attributes on a single data batch and returns the batched evaluation result.
+
+        Parameters
+        ----------
+        model: ModelInterface
+            A ModelInteface that is subject to explanation.
+        x_batch: np.ndarray
+            The input to be evaluated on an instance-basis.
+        y_batch: np.ndarray
+            The output to be evaluated on an instance-basis.
+        a_batch: np.ndarray
+            The explanation to be evaluated on an instance-basis.
+        kwargs:
+            Unused.
+
+        Returns
+        -------
+        scores_batch: np.ndarray
+            The batched evaluation results.
+        """
+        batch_size = x_batch.shape[0]
+        a_batch = a_batch.reshape(batch_size, -1)
+        similarities = np.zeros((batch_size, self.nr_samples)) * np.nan
+        for step_id in range(self.nr_samples):
+            # Perturb input.
+            x_perturbed = self.perturb_func(
+                arr=x_batch.reshape(batch_size, -1),
+                indices=np.tile(np.arange(0, x_batch[0].size), (batch_size, 1)),
+            )
+            x_perturbed = x_perturbed.reshape(*x_batch.shape)
+
+            changed_prediction_indices = self.changed_prediction_indices(model, x_batch, x_perturbed)
+
+            for x_instance, x_instance_perturbed in zip(x_batch, x_perturbed):
+                warn.warn_perturbation_caused_no_change(
+                    x=x_instance,
+                    x_perturbed=x_instance_perturbed,
+                )
+
+            # Generate explanation based on perturbed input x.
+            a_perturbed = self.explain_batch(model, x_perturbed, y_batch)
+            a_perturbed = a_perturbed.reshape(batch_size, -1)
+
+            # Measure similarity.
+            sensitivities = self.similarity_func(a=a_batch, b=a_perturbed)
+            numerator = self.norm_numerator(a=sensitivities)
+            denominator = self.norm_denominator(a=a_batch)
+            similarities[:, step_id] = numerator / denominator
+            similarities[changed_prediction_indices, step_id] = np.nan
+
+        return self.mean_func(similarities, axis=1)
+
+    def custom_preprocess(self, **kwargs) -> None:
+        """
+        Implementation of custom_preprocess_batch.
+
+        Parameters
+        ----------
+        kwargs:
+            Unused.
+
+        Returns
+        -------
+        None
+        """
+        # Additional explain_func assert, as the one in prepare() won't be
+        # executed when a_batch != None.
+        asserts.assert_explain_func(explain_func=self.explain_func)
+
+===== quantus file metrics/robustness/max_sensitivity.py
+"""This module contains the implementation of the Max-Sensitivity metric."""
+
+# This file is part of Quantus.
+# Quantus is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# Quantus is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+# You should have received a copy of the GNU Lesser General Public License along with Quantus. If not, see <https://www.gnu.org/licenses/>.
+# Quantus project URL: <https://github.com/understandable-machine-intelligence-lab/Quantus>.
+
+import sys
+from typing import Any, Callable, Dict, List, Optional
+
+import numpy as np
+from quantus.functions import norm_func
+from quantus.functions.perturb_func import batch_uniform_noise
+from quantus.functions.similarity_func import difference
+from quantus.helpers import asserts, warn
+from quantus.helpers.enums import (
+    DataType,
+    EvaluationCategory,
+    ModelType,
+    ScoreDirection,
+)
+from quantus.helpers.model.model_interface import ModelInterface
+from quantus.helpers.perturbation_utils import (
+    make_changed_prediction_indices_func,
+    make_perturb_func,
+)
+from quantus.metrics.base import Metric
+
+if sys.version_info >= (3, 8):
+    from typing import final
+else:
+    from typing_extensions import final
+
+
+class MaxSensitivity(Metric[List[float]]):
+    """
+    Implementation of Max-Sensitivity by Yeh at el., 2019.
+
+    Using Monte Carlo sampling-based approximation while measuring how explanations
+    change under slight perturbation - the maximum sensitivity is captured.
+
+    References:
+        1) Chih-Kuan Yeh et al. "On the (in) fidelity and sensitivity for explanations."
+        NeurIPS (2019): 10965-10976.
+        2) Umang Bhatt et al.: "Evaluating and aggregating
+        feature-based model explanations."  IJCAI (2020): 3016-3022.
+
+    Attributes:
+        -  _name: The name of the metric.
+        - _data_applicability: The data types that the metric implementation currently supports.
+        - _models: The model types that this metric can work with.
+        - score_direction: How to interpret the scores, whether higher/ lower values are considered better.
+        - evaluation_category: What property/ explanation quality that this metric measures.
+    """
+
+    name = "Max-Sensitivity"
+    data_applicability = {DataType.IMAGE, DataType.TIMESERIES, DataType.TABULAR}
+    model_applicability = {ModelType.TORCH, ModelType.TF}
+    score_direction = ScoreDirection.LOWER
+    evaluation_category = EvaluationCategory.ROBUSTNESS
+
+    def __init__(
+        self,
+        similarity_func: Optional[Callable] = None,
+        norm_numerator: Optional[Callable] = None,
+        norm_denominator: Optional[Callable] = None,
+        nr_samples: int = 200,
+        abs: bool = False,
+        normalise: bool = False,
+        normalise_func: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+        normalise_func_kwargs: Optional[Dict[str, Any]] = None,
+        perturb_func: Optional[Callable] = None,
+        lower_bound: float = 0.2,
+        upper_bound: Optional[float] = None,
+        perturb_func_kwargs: Optional[Dict[str, Any]] = None,
+        return_aggregate: bool = False,
+        aggregate_func: Optional[Callable] = None,
+        default_plot_func: Optional[Callable] = None,
+        disable_warnings: bool = False,
+        display_progressbar: bool = False,
+        return_nan_when_prediction_changes: bool = False,
+        **kwargs,
+    ):
+        """
+        Parameters
+        ----------
+        similarity_func: callable
+            Similarity function applied to compare input and perturbed input.
+            If None, the default value is used, default=difference.
+        norm_numerator: callable
+            Function for norm calculations on the numerator.
+            If None, the default value is used, default=fro_norm
+        norm_denominator: callable
+            Function for norm calculations on the denominator.
+            If None, the default value is used, default=fro_norm
+        nr_samples: integer
+            The number of samples iterated, default=200.
+        normalise: boolean
+            Indicates whether normalise operation is applied on the attribution, default=True.
+        normalise_func: callable
+            Attribution normalisation function applied in case normalise=True.
+            If normalise_func=None, the default value is used, default=normalise_by_max.
+        normalise_func_kwargs: dict
+            Keyword arguments to be passed to normalise_func on call, default={}.
+        perturb_func: callable
+            Input perturbation function. If None, the default value is used,
+            default=gaussian_noise.
+        lower_bound: float
+            The lower bound of the noise.
+        upper_bound: float, optional
+            The upper bound of the noise.
+        perturb_func_kwargs: dict
+            Keyword arguments to be passed to perturb_func, default={}.
+        return_aggregate: boolean
+            Indicates if an aggregated score should be computed over all instances.
+        aggregate_func: callable
+            Callable that aggregates the scores given an evaluation call.
+        default_plot_func: callable
+            Callable that plots the metrics result.
+        disable_warnings: boolean
+            Indicates whether the warnings are printed, default=False.
+        display_progressbar: boolean
+            Indicates whether a tqdm-progress-bar is printed, default=False.
+        return_nan_when_prediction_changes: boolean
+            When set to true, the metric will be evaluated to NaN if the prediction changes after the perturbation is applied.
+        kwargs: optional
+            Keyword arguments.
+        """
+        super().__init__(
+            abs=abs,
+            normalise=normalise,
+            normalise_func=normalise_func,
+            normalise_func_kwargs=normalise_func_kwargs,
+            return_aggregate=return_aggregate,
+            aggregate_func=aggregate_func,
+            default_plot_func=default_plot_func,
+            display_progressbar=display_progressbar,
+            disable_warnings=disable_warnings,
+            **kwargs,
+        )
+
+        if perturb_func is None:
+            perturb_func = batch_uniform_noise
+
+        # Save metric-specific attributes.
+        self.nr_samples = nr_samples
+
+        if similarity_func is None:
+            similarity_func = difference
+        self.similarity_func = similarity_func
+
+        if norm_numerator is None:
+            norm_numerator = norm_func.fro_norm
+        self.norm_numerator = norm_numerator
+
+        if norm_denominator is None:
+            norm_denominator = norm_func.fro_norm
+
+        self.norm_denominator = norm_denominator
+        self.perturb_func = make_perturb_func(
+            perturb_func,
+            perturb_func_kwargs,
+            lower_bound=lower_bound,
+            upper_bound=upper_bound,
+        )
+        self.changed_prediction_indices_func = make_changed_prediction_indices_func(return_nan_when_prediction_changes)
+        self.max_func = np.max if return_nan_when_prediction_changes else np.nanmax
+
+        # Asserts and warnings.
+        if not self.disable_warnings:
+            warn.warn_parameterisation(
+                metric_name=self.__class__.__name__,
+                sensitive_params=(
+                    "amount of noise added 'lower_bound' and 'upper_bound', the number of samples "
+                    "iterated over 'nr_samples', the function to perturb the input "
+                    "'perturb_func', the similarity metric 'similarity_func' as well as "
+                    "norm calculations on the numerator and denominator of the sensitivity"
+                    " equation i.e., 'norm_numerator' and 'norm_denominator'"
+                ),
+                citation=(
+                    "Yeh, Chih-Kuan, et al. 'On the (in) fidelity and sensitivity for explanations"
+                    ".' arXiv preprint arXiv:1901.09392 (2019)"
+                ),
+            )
+            warn.warn_noise_zero(noise=lower_bound)
+
+    def __call__(
+        self,
+        model,
+        x_batch: np.ndarray,
+        y_batch: np.ndarray,
+        a_batch: Optional[np.ndarray] = None,
+        s_batch: Optional[np.ndarray] = None,
+        channel_first: Optional[bool] = None,
+        explain_func: Optional[Callable] = None,
+        explain_func_kwargs: Optional[Dict] = None,
+        model_predict_kwargs: Optional[Dict] = None,
+        softmax: Optional[bool] = False,
+        device: Optional[str] = None,
+        batch_size: int = 64,
+        **kwargs,
+    ) -> List[float]:
+        """
+        This implementation represents the main logic of the metric and makes the class object callable.
+        It completes instance-wise evaluation of explanations (a_batch) with respect to input data (x_batch),
+        output labels (y_batch) and a torch or tensorflow model (model).
+
+        Calls general_preprocess() with all relevant arguments, calls
+        () on each instance, and saves results to evaluation_scores.
+        Calls custom_postprocess() afterwards. Finally returns evaluation_scores.
+
+        Parameters
+        ----------
+        model: torch.nn.Module, tf.keras.Model
+            A torch or tensorflow model that is subject to explanation.
+        x_batch: np.ndarray
+            A np.ndarray which contains the input data that are explained.
+        y_batch: np.ndarray
+            A np.ndarray which contains the output labels that are explained.
+        a_batch: np.ndarray, optional
+            A np.ndarray which contains pre-computed attributions i.e., explanations.
+        s_batch: np.ndarray, optional
+            A np.ndarray which contains segmentation masks that matches the input.
+        channel_first: boolean, optional
+            Indicates of the image dimensions are channel first, or channel last.
+            Inferred from the input shape if None.
+        explain_func: callable
+            Callable generating attributions.
+        explain_func_kwargs: dict, optional
+            Keyword arguments to be passed to explain_func on call.
+        model_predict_kwargs: dict, optional
+            Keyword arguments to be passed to the model's predict method.
+        softmax: boolean
+            Indicates whether to use softmax probabilities or logits in model prediction.
+            This is used for this __call__ only and won't be saved as attribute. If None, self.softmax is used.
+        device: string
+            Indicated the device on which a torch.Tensor is or will be allocated: "cpu" or "gpu".
+        kwargs: optional
+            Keyword arguments.
+
+        Returns
+        -------
+        evaluation_scores: list
+            a list of Any with the evaluation scores of the concerned batch.
+
+        Examples:
+        --------
+            # Minimal imports.
+            >> import quantus
+            >> from quantus import LeNet
+            >> import torch
+
+            # Enable GPU.
+            >> device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+
+            # Load a pre-trained LeNet classification model (architecture at quantus/helpers/models).
+            >> model = LeNet()
+            >> model.load_state_dict(torch.load("tutorials/assets/pytests/mnist_model"))
+
+            # Load MNIST datasets and make loaders.
+            >> test_set = torchvision.datasets.MNIST(root='./sample_data', download=True)
+            >> test_loader = torch.utils.data.DataLoader(test_set, batch_size=24)
+
+            # Load a batch of inputs and outputs to use for XAI evaluation.
+            >> x_batch, y_batch = iter(test_loader).next()
+            >> x_batch, y_batch = x_batch.cpu().numpy(), y_batch.cpu().numpy()
+
+            # Generate Saliency attributions of the test set batch of the test set.
+            >> a_batch_saliency = Saliency(model).attribute(inputs=x_batch, target=y_batch, abs=True).sum(axis=1)
+            >> a_batch_saliency = a_batch_saliency.cpu().numpy()
+
+            # Initialise the metric and evaluate explanations by calling the metric instance.
+            >> metric = Metric(abs=True, normalise=False)
+            >> scores = metric(model=model, x_batch=x_batch, y_batch=y_batch, a_batch=a_batch_saliency)
+        """
+        return super().__call__(
+            model=model,
+            x_batch=x_batch,
+            y_batch=y_batch,
+            a_batch=a_batch,
+            s_batch=s_batch,
+            custom_batch=None,
+            channel_first=channel_first,
+            explain_func=explain_func,
+            explain_func_kwargs=explain_func_kwargs,
+            softmax=softmax,
+            device=device,
+            model_predict_kwargs=model_predict_kwargs,
+            batch_size=batch_size,
+            **kwargs,
+        )
+
+    def evaluate_batch(
+        self,
+        model: ModelInterface,
+        x_batch: np.ndarray,
+        y_batch: np.ndarray,
+        a_batch: np.ndarray,
+        **kwargs,
+    ) -> np.ndarray:
+        """
+        Evaluates model and attributes on a single data batch and returns the batched evaluation result.
+
+        Parameters
+        ----------
+        model: ModelInterface
+            A ModelInteface that is subject to explanation.
+        x_batch: np.ndarray
+            The input to be evaluated on an instance-basis.
+        y_batch: np.ndarray
+            The output to be evaluated on an instance-basis.
+        a_batch: np.ndarray
+            The explanation to be evaluated on an instance-basis.
+        kwargs:
+            Unused.
+
+        Returns
+        -------
+        scores_batch: np.ndarray
+            The batched evaluation results.
+        """
+        batch_size = x_batch.shape[0]
+        a_batch = a_batch.reshape(batch_size, -1)
+        similarities = np.zeros((batch_size, self.nr_samples)) * np.nan
+        for step_id in range(self.nr_samples):
+            # Perturb input.
+            x_perturbed = self.perturb_func(
+                arr=x_batch.reshape(batch_size, -1),
+                indices=np.tile(np.arange(0, x_batch[0].size), (batch_size, 1)),
+            )
+            x_perturbed = x_perturbed.reshape(*x_batch.shape)
+
+            changed_prediction_indices = self.changed_prediction_indices_func(model, x_batch, x_perturbed)
+
+            for x_instance, x_instance_perturbed in zip(x_batch, x_perturbed):
+                warn.warn_perturbation_caused_no_change(
+                    x=x_instance,
+                    x_perturbed=x_instance_perturbed,
+                )
+
+            # Generate explanation based on perturbed input x.
+            a_perturbed = self.explain_batch(model, x_perturbed, y_batch)
+            a_perturbed = a_perturbed.reshape(batch_size, -1)
+
+            # Measure similarity for each instance separately.
+            sensitivities = self.similarity_func(a=a_batch, b=a_perturbed)
+            numerator = self.norm_numerator(a=sensitivities)
+            denominator = self.norm_denominator(a=a_batch)
+            similarities[:, step_id] = numerator / denominator
+            similarities[changed_prediction_indices, step_id] = np.nan
+
+        return self.max_func(similarities, axis=1)
+
+    def custom_preprocess(
+        self,
+        **kwargs,
+    ) -> None:
+        """
+        Implementation of custom_preprocess_batch.
+
+        Parameters
+        ----------
+        kwargs:
+            Unused.
+
+        Returns
+        -------
+        None
+        """
+        # Additional explain_func assert, as the one in prepare() won't be
+        # executed when a_batch != None.
+        asserts.assert_explain_func(explain_func=self.explain_func)
+
+===== quantus file functions/norm_func.py
+"""This module contains a collection of norm functions i.e., ways to measure the norm of a input- (or explanation) vector."""
+
+# This file is part of Quantus.
+# Quantus is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# Quantus is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+# You should have received a copy of the GNU Lesser General Public License along with Quantus. If not, see <https://www.gnu.org/licenses/>.
+# Quantus project URL: <https://github.com/understandable-machine-intelligence-lab/Quantus>.
+
+import numpy as np
+
+
+def fro_norm(a: np.array) -> float:
+    """
+    Calculate Frobenius norm for an array.
+
+    Parameters
+    ----------
+    a: np.ndarray
+         The array to calculate the Frobenius on. If 2D, the array is assumed to be batched.
+
+    Returns
+    -------
+    float
+        The norm.
+    """
+    assert a.ndim == 1 or a.ndim == 2, "Check that 'fro_norm' receives a 1D or 2D array."
+    return np.linalg.norm(a, axis=-1)
+
+
+def l2_norm(a: np.array) -> float:
+    """
+    Calculate L2 norm for an array.
+
+    Parameters
+    ----------
+    a: np.ndarray
+         The array to calculate the L2 on. If 2D, the array is assumed to be batched.
+
+    Returns
+    -------
+    float
+        The norm.
+    """
+    assert a.ndim == 1 or a.ndim == 2, "Check that 'l2_norm' receives a 1D array."
+    return np.linalg.norm(a, axis=-1)
+
+
+def linf_norm(a: np.array) -> float:
+    """
+    Calculate L-inf norm for an array.
+
+    Parameters
+    ----------
+    a: np.ndarray
+         The array to calculate the L-inf on. If 2D, the array is assumed to be batched.
+
+    Returns
+    -------
+    float
+        The norm.
+    """
+    assert a.ndim == 1 or a.ndim == 2, "Check that 'linf_norm' receives a 1D or 2D array."
+    return np.linalg.norm(a, ord=np.inf, axis=-1)
+
+===== quantus file functions/perturb_func.py
+"""This modules holds a collection of perturbation functions i.e., ways to perturb an input or an explanation."""
+
+# This file is part of Quantus.
+# Quantus is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# Quantus is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+# You should have received a copy of the GNU Lesser General Public License along with Quantus. If not, see <https://www.gnu.org/licenses/>.
+# Quantus project URL: <https://github.com/understandable-machine-intelligence-lab/Quantus>.
+
+
+import copy
+import random
+import warnings
+from typing import Any, Callable, Sequence, Tuple, Union, Optional
+import cv2
+import numpy as np
+from scipy.sparse import lil_matrix, csc_matrix
+from scipy.sparse.linalg import spsolve
+
+from quantus.helpers.utils import (
+    get_baseline_value,
+    blur_at_indices,
+    expand_indices,
+    get_leftover_shape,
+    offset_coordinates,
+)
+
+
+def perturb_batch(
+    perturb_func: Callable,
+    arr: np.ndarray,
+    indices: Optional[np.ndarray] = None,
+    inplace: bool = False,
+    **kwargs,
+) -> Union[np.ndarray, None]:
+    """
+    Use a perturb function and make perturbation on the full batch.
+
+    Parameters
+    ----------
+    perturb_func: callable
+        Input perturbation function.
+     arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    inplace: boolean
+        Indicates if the array should be copied or not.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    None, array
+    """
+    if indices is not None:
+        assert arr.shape[0] == len(indices), "arr and indices need same number of batches"
+
+    if not inplace:
+        arr = arr.copy()
+
+    # Run perturbation.
+    for i in range(len(arr)):
+        if indices is not None:
+            arr[i] = perturb_func(arr=arr[i], indices=indices[i][1:], **kwargs)
+        else:
+            arr[i] = perturb_func(arr=arr[i], **kwargs)
+
+    if not inplace:
+        return arr
+
+    return None
+
+
+def baseline_replacement_by_indices(
+    arr: np.array,
+    indices: Tuple[slice, ...],  # Alt. Union[int, Sequence[int], Tuple[np.array]],
+    indexed_axes: Sequence[int],
+    perturb_baseline: Union[float, int, str, np.array],
+    **kwargs,
+) -> np.array:
+    """
+    Replace indices in an array by a given baseline.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    indexed_axes: sequence
+        The dimensions of arr that are indexed. These need to be consecutive,
+                  and either include the first or last dimension of array.
+    perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+    indices = expand_indices(arr, indices, indexed_axes)
+    baseline_shape = get_leftover_shape(arr, indexed_axes)
+
+    arr_perturbed = copy.copy(arr)
+
+    # Get the baseline value.
+    baseline_value = get_baseline_value(value=perturb_baseline, arr=arr, return_shape=tuple(baseline_shape), **kwargs)
+
+    # Perturb the array.
+    arr_perturbed[indices] = np.expand_dims(baseline_value, axis=tuple(indexed_axes))
+
+    return arr_perturbed
+
+
+def batch_baseline_replacement_by_indices(
+    arr: np.array,
+    indices: np.array,
+    perturb_baseline: Union[float, int, str, np.array],
+    **kwargs,
+) -> np.array:
+    """
+    Replace indices in an array by a given baseline.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+        Array to be perturbed. Shape N x F, where N is batch size and F is number of features.
+    indices: np.ndarray
+        Indices of the array to perturb. Shape N x I, where N is batch size and I is the number of indices to perturb.
+    perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    # Assert dimensions
+    assert (
+        len(arr.shape) == 2
+    ), "The array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the features"
+    assert (
+        len(indices.shape) == 2
+    ), "The indices array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the indices to perturb"
+
+    batch_size = arr.shape[0]
+    arr_perturbed = copy.copy(arr)
+
+    # Get the baseline value.
+    baseline_value = get_baseline_value(
+        value=perturb_baseline,
+        arr=arr,
+        return_shape=tuple(indices.shape),
+        batched=True,
+        **kwargs,
+    )
+
+    # Perturb the array.
+    arr_perturbed[np.arange(batch_size)[:, None], indices] = baseline_value
+
+    return arr_perturbed
+
+
+def baseline_replacement_by_mask(
+    arr: np.array,
+    mask: np.array,
+    perturb_baseline: Union[float, int, str, np.array],
+    **kwargs,
+) -> np.array:
+    """
+    Replace indices in an array by a given baseline.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+        Array to be perturbed. Shape is arbitrary.
+    mask: np.ndarray
+        Boolean mask of the array to perturb. Shape must be the same as the arr.
+    perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    # Assert dimensions
+    assert arr.shape == mask.shape, "The shape of arr must be the same as the mask shape"
+
+    arr_perturbed = copy.copy(arr)
+
+    # Get the baseline value.
+    baseline_value = get_baseline_value(
+        value=perturb_baseline,
+        arr=arr,
+        return_shape=tuple(arr.shape),
+        **kwargs,
+    )
+
+    # Perturb the array.
+    arr_perturbed = np.where(mask, baseline_value, arr_perturbed)
+
+    return arr_perturbed
+
+
+def baseline_replacement_by_shift(
+    arr: np.array,
+    indices: Tuple[slice, ...],  # Alt. Union[int, Sequence[int], Tuple[np.array]],
+    indexed_axes: Sequence[int],
+    input_shift: Union[float, int, str, np.array],
+    **kwargs,
+) -> np.array:
+    """
+    Shift values at indices in an image.
+
+    Parameters
+    ----------
+        arr: np.ndarray
+             Array to be perturbed.
+        indices: int, sequence, tuple
+            Array-like, with a subset shape of arr.
+        indexed_axes: sequence
+            The dimensions of arr that are indexed.
+            These need to be consecutive, and either include the first or last dimension of array.
+        input_shift: float, int, str, np.ndarray
+            Value to shift arr at indices with.
+        kwargs: optional
+            Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    indices = expand_indices(arr, indices, indexed_axes)
+    baseline_shape = get_leftover_shape(arr, indexed_axes)
+
+    arr_perturbed = copy.copy(arr)
+
+    # Get the baseline value.
+    baseline_value = get_baseline_value(value=input_shift, arr=arr, return_shape=tuple(baseline_shape), **kwargs)
+
+    # Shift the input.
+    arr_shifted = copy.copy(arr_perturbed)
+    arr_shifted = np.add(
+        arr_shifted,
+        np.full(
+            shape=arr_shifted.shape,
+            fill_value=np.expand_dims(baseline_value, axis=tuple(indexed_axes)),
+            dtype=float,
+        ),
+    )
+
+    arr_perturbed[indices] = arr_shifted[indices]
+    return arr_perturbed
+
+
+def baseline_replacement_by_blur(
+    arr: np.array,
+    indices: Tuple[np.array],
+    indexed_axes: Sequence[int],
+    blur_kernel_size: Union[int, Sequence[int]] = 15,
+    **kwargs,
+) -> np.array:
+    """
+    Replace array at indices by a blurred version, performed via convolution.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    indexed_axes: sequence
+        The dimensions of arr that are indexed. These need to be consecutive,
+                  and either include the first or last dimension of array.
+    blur_kernel_size: int, sequence
+            Controls the kernel-size of that convolution (Default is 15).
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    exp_indices = expand_indices(arr, indices, indexed_axes)
+
+    # Expand blur_kernel_size.
+    if isinstance(blur_kernel_size, int):
+        blur_kernel_size = [blur_kernel_size for _ in indexed_axes]
+
+    assert len(blur_kernel_size) == len(indexed_axes)
+
+    # Create a kernel and expand dimensions to arr.ndim.
+    kernel = np.ones(blur_kernel_size, dtype=arr.dtype)
+    kernel *= 1.0 / np.prod(blur_kernel_size)
+
+    # Blur the array at indicies 8since otherwise n-d convolution can be quite computationally expensive),
+    # else it is equal to arr.
+    arr_perturbed = blur_at_indices(arr, kernel, exp_indices, indexed_axes)
+
+    return arr_perturbed
+
+
+def gaussian_noise(
+    arr: np.array,
+    indices: Tuple[slice, ...],  # Alt. Union[int, Sequence[int], Tuple[np.array]],
+    indexed_axes: Sequence[int],
+    perturb_mean: float = 0.0,
+    perturb_std: float = 0.01,
+    **kwargs,
+) -> np.array:
+    """
+    Add gaussian noise to the input at indices.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    indexed_axes: sequence
+        The dimensions of arr that are indexed.
+        These need to be consecutive, and either include the first or last dimension of array.
+    perturb_mean (float):
+        The mean for gaussian noise.
+    perturb_std (float):
+        The standard deviation for gaussian noise.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    indices = expand_indices(arr, indices, indexed_axes)
+    noise = np.random.normal(loc=perturb_mean, scale=perturb_std, size=arr.shape)
+
+    arr_perturbed = copy.copy(arr)
+    arr_perturbed[indices] = (arr_perturbed + noise)[indices]
+
+    return arr_perturbed
+
+
+def batch_gaussian_noise(
+    arr: np.array,
+    indices: np.array,
+    perturb_mean: float = 0.0,
+    perturb_std: float = 0.01,
+    **kwargs,
+) -> np.array:
+    """
+    Add gaussian noise to the input at indices.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    perturb_mean (float):
+        The mean for gaussian noise.
+    perturb_std (float):
+        The standard deviation for gaussian noise.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+    # Assert dimensions
+    assert (
+        len(arr.shape) == 2
+    ), "The array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the features"
+    assert (
+        len(indices.shape) == 2
+    ), "The indices array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the indices to perturb"
+
+    batch_size = arr.shape[0]
+    arr_perturbed = copy.copy(arr)
+
+    # Sample the noise.
+    noise = np.random.normal(loc=perturb_mean, scale=perturb_std, size=arr.shape)
+
+    # Perturb the array.
+    arr_perturbed[np.arange(batch_size)[:, None], indices] = (arr_perturbed + noise)[
+        np.arange(batch_size)[:, None], indices
+    ]
+
+    return arr_perturbed
+
+
+def uniform_noise(
+    arr: np.array,
+    indices: Tuple[slice, ...],  # Alt. Union[int, Sequence[int], Tuple[np.array]],
+    indexed_axes: Sequence[int],
+    lower_bound: float = 0.02,
+    upper_bound: Union[None, float] = None,
+    **kwargs,
+) -> np.array:
+    """
+    Add noise to the input at indices as sampled uniformly random from [-lower_bound, lower_bound].
+    if upper_bound is None, and [lower_bound, upper_bound] otherwise.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    indexed_axes: sequence
+        The dimensions of arr that are indexed. These need to be consecutive,
+                  and either include the first or last dimension of array.
+    lower_bound: float
+            The lower bound for uniform sampling.
+    upper_bound: float, optional
+            The upper bound for uniform sampling.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    indices = expand_indices(arr, indices, indexed_axes)
+
+    if upper_bound is None:
+        noise = np.random.uniform(low=-lower_bound, high=lower_bound, size=arr.shape)
+    else:
+        assert (
+            upper_bound > lower_bound
+        ), "Parameter 'upper_bound' needs to be larger than 'lower_bound', " "but {} <= {}".format(
+            upper_bound, lower_bound
+        )
+        noise = np.random.uniform(low=lower_bound, high=upper_bound, size=arr.shape)
+
+    arr_perturbed = copy.copy(arr)
+    arr_perturbed[indices] = (arr_perturbed + noise)[indices]
+
+    return arr_perturbed
+
+
+def batch_uniform_noise(
+    arr: np.array,
+    indices: np.array,
+    lower_bound: float = 0.02,
+    upper_bound: Union[None, float] = None,
+    **kwargs,
+) -> np.array:
+    """
+    Add noise to the input at indices as sampled uniformly random from [-lower_bound, lower_bound].
+    if upper_bound is None, and [lower_bound, upper_bound] otherwise.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    lower_bound: float
+            The lower bound for uniform sampling.
+    upper_bound: float, optional
+            The upper bound for uniform sampling.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    # Assert dimensions
+    assert (
+        len(arr.shape) == 2
+    ), "The array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the features"
+    assert (
+        len(indices.shape) == 2
+    ), "The indices array must be 2-dimensional, first dimension corresponding to the batch size, and the second to the indices to perturb"
+
+    batch_size = arr.shape[0]
+    arr_perturbed = copy.copy(arr)
+
+    # Sample the noise.
+    if upper_bound is None:
+        noise = np.random.uniform(low=-lower_bound, high=lower_bound, size=arr.shape)
+    else:
+        assert (
+            upper_bound > lower_bound
+        ), "Parameter 'upper_bound' needs to be larger than 'lower_bound', " "but {} <= {}".format(
+            upper_bound, lower_bound
+        )
+        noise = np.random.uniform(low=lower_bound, high=upper_bound, size=arr.shape)
+
+    # Perturb the array.
+    arr_perturbed[np.arange(batch_size)[:, None], indices] = (arr_perturbed + noise)[
+        np.arange(batch_size)[:, None], indices
+    ]
+
+    return arr_perturbed
+
+
+def rotation(arr: np.array, perturb_angle: float = 10, **kwargs) -> np.array:
+    """
+     Rotate array by some given angle, assumes image type data and channel first layout.
+
+     Parameters
+     ----------
+     arr: np.ndarray
+         Array to be perturbed.
+     perturb_angle: float
+        The angle to perturb.
+     kwargs: optional
+        Keyword arguments.
+
+    Returns
+     -------
+     arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    if arr.ndim != 3:
+        raise ValueError(
+            "perturb func 'rotation' requires image-type data." "Check that this perturb_func receives a 3D array."
+        )
+
+    matrix = cv2.getRotationMatrix2D(
+        center=(arr.shape[1] / 2, arr.shape[2] / 2),
+        angle=perturb_angle,
+        scale=1,
+    )
+    arr_perturbed = cv2.warpAffine(
+        np.moveaxis(arr, 0, 2),
+        matrix,
+        (arr.shape[1], arr.shape[2]),
+    )
+    arr_perturbed = np.moveaxis(arr_perturbed, 2, 0)
+    return arr_perturbed
+
+
+def translation_x_direction(
+    arr: np.array,
+    perturb_baseline: Union[float, int, str, np.array],
+    perturb_dx: int = 10,
+    **kwargs,
+) -> np.array:
+    """
+     Translate array by some given value in the x-direction, assumes image type data and channel first layout.
+
+     Parameters
+     ----------
+     arr: np.ndarray
+         Array to be perturbed.
+     perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+     perturb_dx: integer
+        The translation length in features, e.g., pixels.
+     kwargs: optional
+        Keyword arguments.
+
+    Returns
+     -------
+     arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    if arr.ndim != 3:
+        raise ValueError(
+            "perturb func 'translation_x_direction' requires image-type data."
+            "Check that this perturb_func receives a 3D array."
+        )
+
+    matrix = np.float32([[1, 0, perturb_dx], [0, 1, 0]])
+    arr_perturbed = cv2.warpAffine(
+        np.moveaxis(arr, 0, -1),
+        matrix,
+        (arr.shape[1], arr.shape[2]),
+        borderValue=float(
+            get_baseline_value(
+                value=perturb_baseline,
+                arr=arr,
+                return_shape=(arr.shape[0]),
+                **kwargs,
+            )[0]
+        ),
+    )
+    arr_perturbed = np.moveaxis(arr_perturbed, -1, 0)
+    return arr_perturbed
+
+
+def translation_y_direction(
+    arr: np.array,
+    perturb_baseline: Union[float, int, str, np.array],
+    perturb_dy: int = 10,
+    **kwargs,
+) -> np.array:
+    """
+     Translate array by some given value in the y-direction, assumes image type data and channel first layout.
+
+     Parameters
+     ----------
+     arr: np.ndarray
+         Array to be perturbed.
+     perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+     perturb_dy: integer
+        The translation length in features, e.g., pixels.
+     kwargs: optional
+        Keyword arguments.
+
+    Returns
+     -------
+     arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+
+    if arr.ndim != 3:
+        raise ValueError(
+            "perturb func 'translation_y_direction' requires image-type data."
+            "Check that this perturb_func receives a 3D array."
+        )
+
+    matrix = np.float32([[1, 0, 0], [0, 1, perturb_dy]])
+    arr_perturbed = cv2.warpAffine(
+        np.moveaxis(arr, 0, 2),
+        matrix,
+        (arr.shape[1], arr.shape[2]),
+        borderValue=get_baseline_value(
+            value=perturb_baseline,
+            arr=arr,
+            return_shape=(arr.shape[0]),
+            **kwargs,
+        ),
+    )
+    arr_perturbed = np.moveaxis(arr_perturbed, 2, 0)
+    return arr_perturbed
+
+
+def batched_translation(
+    arr: np.array,
+    perturb_baseline: Union[float, int, str, np.array],
+    perturb_dx: int = 10,
+    direction: str = "x",
+    **kwargs,
+) -> np.array:
+    """
+     Translate array by some given value in the x or y direction, assumes image type data and channel first layout.
+
+     Parameters
+     ----------
+     arr: np.ndarray
+         Array to be perturbed.
+     perturb_baseline: float, int, str, np.ndarray
+        The baseline values to replace arr at indices with.
+     perturb_dy: integer
+        The translation length in features, e.g., pixels.
+     kwargs: optional
+        Keyword arguments.
+
+    Returns
+     -------
+     arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+    assert direction in {"x", "y"}, "direction must be one of {'x', 'y'}"
+    assert len(arr.shape) == 4, "Input arr must be a batch of 3D images"
+
+    arr_shape = arr.shape
+    batch_size, _, height, width = arr_shape
+    translated_axis = 3 if direction == "x" else 2
+
+    arr = arr.reshape(batch_size, -1)
+    translation_padding = get_baseline_value(
+        value=perturb_baseline,
+        arr=arr,
+        return_shape=tuple(arr.shape),
+        batched=True,
+    )
+    arr = arr.reshape(*arr_shape)
+    translation_padding = translation_padding.reshape(*arr_shape)
+    translation_padding = np.take(translation_padding, np.arange(-abs(perturb_dx), 0), axis=translated_axis)
+
+    original_dims = width if direction == "x" else height
+    if perturb_dx < 0:
+        x_batch_padded = np.concatenate([arr, translation_padding], axis=translated_axis)
+        x_batch_perturbed = np.take(x_batch_padded, np.arange(-original_dims, 0), axis=translated_axis)
+    else:
+        x_batch_padded = np.concatenate([translation_padding, arr], axis=translated_axis)
+        x_batch_perturbed = np.take(x_batch_padded, np.arange(original_dims), axis=translated_axis)
+    return x_batch_perturbed
+
+
+def noisy_linear_imputation(
+    arr: np.array,
+    indices: Union[Sequence[int], Tuple[np.array]],
+    noise: float = 0.01,
+    **kwargs,
+) -> np.array:
+    """
+    Calculates noisy linear imputation for the given array and a list of indices indicating
+    which elements are not included in the mask.
+        Adapted from: https://github.com/tleemann/road_evaluation.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    indices: int, sequence, tuple
+        Array-like, with a subset shape of arr.
+    indexed_axes: sequence
+        The dimensions of arr that are indexed. These need to be consecutive,
+                  and either include the first or last dimension of array.
+    noise: float
+        The amount of noise added.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr_perturbed: np.ndarray
+         The array which some of its indices have been perturbed.
+    """
+    offset_weight = [
+        ((1, 1), 1 / 12),
+        ((0, 1), 1 / 6),
+        ((-1, 1), 1 / 12),
+        ((1, -1), 1 / 12),
+        ((0, -1), 1 / 6),
+        ((-1, -1), 1 / 12),
+        ((1, 0), 1 / 6),
+        ((-1, 0), 1 / 6),
+    ]
+    arr_flat = arr.reshape((arr.shape[0], -1))
+
+    mask = np.ones(arr_flat.shape[1])
+    mask[indices] = 0
+
+    ind_to_var_ids = np.zeros(arr_flat.shape[1], dtype=int)
+    ind_to_var_ids[indices] = np.arange(len(indices))
+
+    # Equation system left-hand side.
+    a = lil_matrix((len(indices), len(indices)))
+
+    # Equation system right-hand side.
+    b = np.zeros((len(indices), arr.shape[0]))
+
+    sum_neighbors = np.ones(len(indices))
+
+    for n in offset_weight:
+        offset, weight = n[0], n[1]
+        off_coords, valid = offset_coordinates(indices, offset, arr.shape)
+        valid_ids = np.argwhere(valid == 1).flatten()
+
+        # Add weighted values to vector b.
+        in_off_coord = off_coords[mask[off_coords] == 1]
+        in_off_coord_ids = valid_ids[mask[off_coords] == 1]
+        b[in_off_coord_ids, :] -= weight * arr_flat[:, in_off_coord].T
+
+        # Add weights to a.
+        out_off_coord = off_coords[mask[off_coords] != 1]
+        out_off_coord_ids = valid_ids[mask[off_coords] != 1]
+        variable_ids = ind_to_var_ids[out_off_coord]
+        a[out_off_coord_ids, variable_ids] = weight
+
+        # Reduce weight for invalid coordinates.
+        sum_neighbors[np.argwhere(valid == 0).flatten()] = sum_neighbors[np.argwhere(valid == 0).flatten()] - weight
+
+    a[np.arange(len(indices)), np.arange(len(indices))] = -sum_neighbors
+
+    # Solve the system of equations.
+    res = np.transpose(spsolve(csc_matrix(a), b))
+
+    # Fill the values with the solution of the system.
+    arr_flat_copy = np.copy(arr.reshape((arr.shape[0], -1)))
+    arr_flat_copy[:, indices] = res + noise * np.random.randn(*res.shape)
+
+    return arr_flat_copy.reshape(*arr.shape)
+
+
+def no_perturbation(arr: np.array, **kwargs) -> np.array:
+    """
+    Apply no perturbation to input.
+
+    Parameters
+    ----------
+    arr: np.ndarray
+         Array to be perturbed.
+    kwargs: optional
+        Keyword arguments.
+
+    Returns
+    -------
+    arr: np.ndarray
+         Array unperturbed.
+    """
+    return arr

@@ -1,0 +1,13 @@
+dataset,base_seed,predictor,n_perms,n_subset,max_abs_err,mean_abs_err,rmse,rel_mean_abs_err,per_sample_rank_match_frac,tau_sampled_vs_exact_subset,tau_primary1000_vs_exact_subset,top1_sampled_eq_exact_subset,top1_primary_eq_exact_subset,top2_sampled_eq_exact_subset,top2_primary_eq_exact_subset,top3_sampled_eq_exact_subset,top3_primary_eq_exact_subset,top4_sampled_eq_exact_subset,top4_primary_eq_exact_subset,top5_sampled_eq_exact_subset,top5_primary_eq_exact_subset
+electricity,0,uncalibrated,64,200,0.05774562965744455,0.00615348931010748,0.010107699612272491,0.07593443672653938,0.5,1.0,0.8095238095238095,True,True,True,False,True,False,True,True,True,True
+electricity,0,recalx,64,200,0.0455979022969169,0.005255728548180194,0.007435592555595602,0.09579510123012812,0.23,1.0,0.9047619047619048,True,True,True,True,True,False,True,True,True,True
+electricity,1,uncalibrated,64,200,0.06686129712486978,0.007372861489849698,0.011639994758828699,0.08789063565783362,0.435,1.0,1.0,True,True,True,True,True,True,True,True,True,True
+electricity,1,recalx,64,200,0.04871353507606824,0.005399924575673574,0.007622916781462049,0.09721816406164809,0.245,1.0,1.0,True,True,True,True,True,True,True,True,True,True
+electricity,2,uncalibrated,64,200,0.06569836602268447,0.007211250133294939,0.011369267807919478,0.0828336348194897,0.445,1.0,0.9047619047619048,True,True,True,False,True,True,True,True,True,True
+electricity,2,recalx,64,200,0.05469818662205972,0.005296541983289269,0.007777108271922023,0.09684673092818616,0.23,1.0,1.0,True,True,True,True,True,True,True,True,True,True
+credit,0,uncalibrated,64,200,0.04050463017967729,0.00423122149791276,0.007709805421942094,0.07273386896482083,0.24,1.0,1.0,True,True,True,True,True,True,True,True,True,True
+credit,0,recalx,64,200,0.033805868006727,0.0043369589809638676,0.006404087276225592,0.12345706686872258,0.015,0.9555555555555556,0.9111111111111111,True,True,True,True,True,True,True,True,True,True
+credit,1,uncalibrated,64,200,0.04712985406885334,0.0043682261107634585,0.008083111426080765,0.07641597454785967,0.24,0.9555555555555556,0.8222222222222222,True,True,False,False,True,True,True,True,True,True
+credit,1,recalx,64,200,0.03474150856193124,0.004524432016089857,0.006713949091069457,0.12567883998439142,0.055,1.0,0.9111111111111111,True,True,True,True,True,True,True,False,True,True
+credit,2,uncalibrated,64,200,0.042373921546436266,0.004224100708298683,0.007655701769666474,0.07135449453594277,0.28,1.0,1.0,True,True,True,True,True,True,True,True,True,True
+credit,2,recalx,64,200,0.03379649705029712,0.0041986432994923365,0.006211444098611243,0.11780158181161536,0.025,1.0,1.0,True,True,True,True,True,True,True,True,True,True

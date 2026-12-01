@@ -1,0 +1,495 @@
+dataset,check,passed,detail,draw,budget,M,train_seed
+electricity,partitions disjoint; calibration ids unique and inside cal_pool,True,"{'train&model_sel': 0, 'train&cal_pool': 0, 'train&test': 0, 'model_sel&cal_pool': 0, 'model_sel&test': 0, 'cal_pool&test': 0, 'sizes': {'train': 23084, 'model_sel': 1924, 'cal_pool': 1924, 'test': 11542}}",,,,
+electricity,calibration draws nested across budgets,True,,0.0,,,
+electricity,calibration draws nested across budgets,True,,1.0,,,
+electricity,calibration draws nested across budgets,True,,2.0,,,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,50.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,50.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,200.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,200.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,500.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",0.0,500.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,50.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,50.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,200.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,200.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,500.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",1.0,500.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,50.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,50.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,200.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,200.0,10.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,500.0,5.0,
+electricity,"perturbed copies: ids preserved, masks/counts/bins consistent",True,"x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[3, 6]",2.0,500.0,10.0,
+electricity,training repeatable under fixed seed,True,0.00e+00,,,,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097], 'ts_pooled': [1.9378, 1.9378, 1.9378, 1.9378, 1.9378, 1.9378, 1.9378, 1.9378, 1.9378, 1.9378], 'recalx': [1.1097, 1.373, 1.2807, 1.0, 2.3722, 2.1104, 1.0, 2.1838, 4.5366, 63435.5644]}",0.0,50.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.93778903 T_onebin=1.93778903,0.0,50.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097, 1.1097], 'ts_pooled': [1.8978, 1.8978, 1.8978, 1.8978, 1.8978, 1.8978, 1.8978, 1.8978, 1.8978, 1.8978], 'recalx': [1.1097, 1.322, 1.4637, 1.0, 1.5226, 2.2259, 1.0, 2.7826, 4.3548, 63435.5644]}",0.0,50.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.89777404 T_onebin=1.89777404,0.0,50.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149], 'ts_pooled': [1.8848, 1.8848, 1.8848, 1.8848, 1.8848, 1.8848, 1.8848, 1.8848, 1.8848, 1.8848], 'recalx': [1.149, 1.3339, 1.4656, 1.0, 1.7262, 1.8265, 1.0, 2.9039, 4.4448, 63437.2316]}",0.0,200.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.88484933 T_onebin=1.88484933,0.0,200.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149, 1.149], 'ts_pooled': [1.8815, 1.8815, 1.8815, 1.8815, 1.8815, 1.8815, 1.8815, 1.8815, 1.8815, 1.8815], 'recalx': [1.149, 1.3071, 1.4341, 1.0, 1.7754, 1.8737, 1.0, 2.6621, 4.7063, 63435.9812]}",0.0,200.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.88149519 T_onebin=1.88149519,0.0,200.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502], 'ts_pooled': [1.7135, 1.7135, 1.7135, 1.7135, 1.7135, 1.7135, 1.7135, 1.7135, 1.7135, 1.7135], 'recalx': [1.0502, 1.1944, 1.3063, 1.0, 1.4622, 1.8265, 1.0, 2.2436, 4.1551, 63435.5644]}",0.0,500.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.71354092 T_onebin=1.71354092,0.0,500.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502, 1.0502], 'ts_pooled': [1.7202, 1.7202, 1.7202, 1.7202, 1.7202, 1.7202, 1.7202, 1.7202, 1.7202, 1.7202], 'recalx': [1.0502, 1.212, 1.2691, 1.0, 1.4759, 1.803, 1.0, 2.347, 4.1628, 63435.5644]}",0.0,500.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.72016271 T_onebin=1.72016271,0.0,500.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746], 'ts_pooled': [1.496, 1.496, 1.496, 1.496, 1.496, 1.496, 1.496, 1.496, 1.496, 1.496], 'recalx': [0.5746, 0.7149, 0.8979, 1.0, 1.4909, 1.5972, 1.0, 2.9457, 3.886, 63435.5644]}",1.0,50.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.49601493 T_onebin=1.49601493,1.0,50.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746, 0.5746], 'ts_pooled': [1.6255, 1.6255, 1.6255, 1.6255, 1.6255, 1.6255, 1.6255, 1.6255, 1.6255, 1.6255], 'recalx': [0.5746, 0.9311, 1.2301, 1.0, 1.4951, 1.8163, 1.0, 2.7996, 3.7886, 63435.5644]}",1.0,50.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.62550391 T_onebin=1.62550391,1.0,50.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905], 'ts_pooled': [1.6179, 1.6179, 1.6179, 1.6179, 1.6179, 1.6179, 1.6179, 1.6179, 1.6179, 1.6179], 'recalx': [0.7905, 1.001, 1.1964, 1.0, 1.348, 2.0214, 1.0, 2.0979, 4.6246, 63437.2316]}",1.0,200.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.61789490 T_onebin=1.61789490,1.0,200.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905, 0.7905], 'ts_pooled': [1.5721, 1.5721, 1.5721, 1.5721, 1.5721, 1.5721, 1.5721, 1.5721, 1.5721, 1.5721], 'recalx': [0.7905, 0.9417, 1.2065, 1.0, 1.352, 1.6313, 1.0, 2.2849, 3.9017, 63435.9812]}",1.0,200.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.57206271 T_onebin=1.57206271,1.0,200.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164], 'ts_pooled': [1.7123, 1.7123, 1.7123, 1.7123, 1.7123, 1.7123, 1.7123, 1.7123, 1.7123, 1.7123], 'recalx': [0.9164, 1.0514, 1.2961, 1.0, 1.5611, 1.8157, 1.0, 2.6226, 4.5982, 63435.5644]}",1.0,500.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.71226615 T_onebin=1.71226615,1.0,500.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164, 0.9164], 'ts_pooled': [1.7109, 1.7109, 1.7109, 1.7109, 1.7109, 1.7109, 1.7109, 1.7109, 1.7109, 1.7109], 'recalx': [0.9164, 1.1026, 1.2583, 1.0, 1.4414, 1.8792, 1.0, 2.5222, 4.802, 63435.5644]}",1.0,500.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.71089505 T_onebin=1.71089505,1.0,500.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742], 'ts_pooled': [1.6361, 1.6361, 1.6361, 1.6361, 1.6361, 1.6361, 1.6361, 1.6361, 1.6361, 1.6361], 'recalx': [0.6742, 0.9312, 1.0536, 1.0, 1.4859, 2.217, 1.0, 2.4993, 21.413, 63435.5644]}",2.0,50.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.63614661 T_onebin=1.63614661,2.0,50.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742, 0.6742], 'ts_pooled': [1.5622, 1.5622, 1.5622, 1.5622, 1.5622, 1.5622, 1.5622, 1.5622, 1.5622, 1.5622], 'recalx': [0.6742, 0.8753, 1.0587, 1.0, 1.3818, 2.14, 1.0, 2.5319, 4.7835, 63435.5644]}",2.0,50.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.56215356 T_onebin=1.56215356,2.0,50.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514], 'ts_pooled': [1.6529, 1.6529, 1.6529, 1.6529, 1.6529, 1.6529, 1.6529, 1.6529, 1.6529, 1.6529], 'recalx': [0.7514, 0.9894, 1.3087, 1.0, 1.5599, 1.8438, 1.0, 2.2431, 5.5413, 63437.2316]}",2.0,200.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.65291557 T_onebin=1.65291557,2.0,200.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514, 0.7514], 'ts_pooled': [1.6658, 1.6658, 1.6658, 1.6658, 1.6658, 1.6658, 1.6658, 1.6658, 1.6658, 1.6658], 'recalx': [0.7514, 1.04, 1.2305, 1.0, 1.514, 1.7402, 1.0, 2.5536, 6.0716, 63435.9812]}",2.0,200.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.66581506 T_onebin=1.66581506,2.0,200.0,10.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908], 'ts_pooled': [1.6608, 1.6608, 1.6608, 1.6608, 1.6608, 1.6608, 1.6608, 1.6608, 1.6608, 1.6608], 'recalx': [0.8908, 1.0693, 1.2465, 1.0, 1.4285, 1.7357, 1.0, 2.3563, 4.4622, 63435.5644]}",2.0,500.0,5.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.66080299 T_onebin=1.66080299,2.0,500.0,5.0,0.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908, 0.8908], 'ts_pooled': [1.6811, 1.6811, 1.6811, 1.6811, 1.6811, 1.6811, 1.6811, 1.6811, 1.6811, 1.6811], 'recalx': [0.8908, 1.0696, 1.2727, 1.0, 1.475, 1.8221, 1.0, 2.4701, 4.0561, 63435.5644]}",2.0,500.0,10.0,0.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,0.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,0.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.68110564 T_onebin=1.68110564,2.0,500.0,10.0,0.0
+electricity,classifier parameters unchanged during calibration,True,e36e1b2d5efdaab7,,,,0.0
+electricity,training repeatable under fixed seed,True,0.00e+00,,,,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854], 'ts_pooled': [1.745, 1.745, 1.745, 1.745, 1.745, 1.745, 1.745, 1.745, 1.745, 1.745], 'recalx': [0.9854, 1.2613, 1.1525, 1.0, 2.2725, 2.3107, 1.0, 2.1319, 3.7801, 44559.6548]}",0.0,50.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.74499975 T_onebin=1.74499975,0.0,50.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854, 0.9854], 'ts_pooled': [1.7045, 1.7045, 1.7045, 1.7045, 1.7045, 1.7045, 1.7045, 1.7045, 1.7045, 1.7045], 'recalx': [0.9854, 1.2328, 1.3588, 1.0, 1.4988, 2.1629, 1.0, 2.728, 3.7263, 44559.6548]}",0.0,50.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.70447218 T_onebin=1.70447218,0.0,50.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884], 'ts_pooled': [1.7565, 1.7565, 1.7565, 1.7565, 1.7565, 1.7565, 1.7565, 1.7565, 1.7565, 1.7565], 'recalx': [1.0884, 1.2943, 1.466, 1.0, 1.7006, 1.8095, 1.0, 3.0949, 3.9341, 44559.8976]}",0.0,200.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.75647456 T_onebin=1.75647456,0.0,200.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884, 1.0884], 'ts_pooled': [1.7344, 1.7344, 1.7344, 1.7344, 1.7344, 1.7344, 1.7344, 1.7344, 1.7344, 1.7344], 'recalx': [1.0884, 1.2726, 1.4054, 1.0, 1.7306, 1.905, 1.0, 2.5849, 4.0603, 44559.7155]}",0.0,200.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.73442553 T_onebin=1.73442553,0.0,200.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004], 'ts_pooled': [1.5658, 1.5658, 1.5658, 1.5658, 1.5658, 1.5658, 1.5658, 1.5658, 1.5658, 1.5658], 'recalx': [1.004, 1.1416, 1.2509, 1.0, 1.4456, 1.7678, 1.0, 2.1527, 3.7664, 44559.6548]}",0.0,500.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.56579212 T_onebin=1.56579212,0.0,500.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004, 1.004], 'ts_pooled': [1.5652, 1.5652, 1.5652, 1.5652, 1.5652, 1.5652, 1.5652, 1.5652, 1.5652, 1.5652], 'recalx': [1.004, 1.1702, 1.2283, 1.0, 1.4457, 1.7447, 1.0, 2.1873, 3.5299, 44559.6548]}",0.0,500.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.56517689 T_onebin=1.56517689,0.0,500.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858], 'ts_pooled': [1.3541, 1.3541, 1.3541, 1.3541, 1.3541, 1.3541, 1.3541, 1.3541, 1.3541, 1.3541], 'recalx': [0.5858, 0.6898, 0.8513, 1.0, 1.5843, 1.4675, 1.0, 2.7235, 3.4839, 44559.6548]}",1.0,50.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.35410400 T_onebin=1.35410400,1.0,50.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858, 0.5858], 'ts_pooled': [1.4637, 1.4637, 1.4637, 1.4637, 1.4637, 1.4637, 1.4637, 1.4637, 1.4637, 1.4637], 'recalx': [0.5858, 0.8821, 1.18, 1.0, 1.4616, 1.8596, 1.0, 2.3167, 3.2004, 44559.6548]}",1.0,50.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.46369565 T_onebin=1.46369565,1.0,50.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74], 'ts_pooled': [1.4613, 1.4613, 1.4613, 1.4613, 1.4613, 1.4613, 1.4613, 1.4613, 1.4613, 1.4613], 'recalx': [0.74, 0.9536, 1.1795, 1.0, 1.3407, 1.8855, 1.0, 2.0053, 3.8767, 44559.8976]}",1.0,200.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.46134817 T_onebin=1.46134817,1.0,200.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74, 0.74], 'ts_pooled': [1.4215, 1.4215, 1.4215, 1.4215, 1.4215, 1.4215, 1.4215, 1.4215, 1.4215, 1.4215], 'recalx': [0.74, 0.8831, 1.1558, 1.0, 1.352, 1.6157, 1.0, 2.2172, 3.3358, 44559.7155]}",1.0,200.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.42152706 T_onebin=1.42152706,1.0,200.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933], 'ts_pooled': [1.5614, 1.5614, 1.5614, 1.5614, 1.5614, 1.5614, 1.5614, 1.5614, 1.5614, 1.5614], 'recalx': [0.8933, 1.0358, 1.2821, 1.0, 1.5282, 1.7246, 1.0, 2.4215, 3.9671, 44559.6548]}",1.0,500.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.56135505 T_onebin=1.56135505,1.0,500.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933, 0.8933], 'ts_pooled': [1.5711, 1.5711, 1.5711, 1.5711, 1.5711, 1.5711, 1.5711, 1.5711, 1.5711, 1.5711], 'recalx': [0.8933, 1.0799, 1.2321, 1.0, 1.4227, 1.8742, 1.0, 2.3638, 4.2843, 44559.6548]}",1.0,500.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.57106039 T_onebin=1.57106039,1.0,500.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326], 'ts_pooled': [1.4396, 1.4396, 1.4396, 1.4396, 1.4396, 1.4396, 1.4396, 1.4396, 1.4396, 1.4396], 'recalx': [0.6326, 0.8722, 0.9433, 1.0, 1.3831, 2.0522, 1.0, 2.3771, 13.5636, 44559.6548]}",2.0,50.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.43961576 T_onebin=1.43961576,2.0,50.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326, 0.6326], 'ts_pooled': [1.4017, 1.4017, 1.4017, 1.4017, 1.4017, 1.4017, 1.4017, 1.4017, 1.4017, 1.4017], 'recalx': [0.6326, 0.7979, 0.9113, 1.0, 1.2916, 2.2485, 1.0, 2.46, 5.2732, 44559.6548]}",2.0,50.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.40173853 T_onebin=1.40173853,2.0,50.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243], 'ts_pooled': [1.4927, 1.4927, 1.4927, 1.4927, 1.4927, 1.4927, 1.4927, 1.4927, 1.4927, 1.4927], 'recalx': [0.7243, 0.9477, 1.292, 1.0, 1.5044, 1.6597, 1.0, 2.1174, 4.8762, 44559.8976]}",2.0,200.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.49267103 T_onebin=1.49267103,2.0,200.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243, 0.7243], 'ts_pooled': [1.5305, 1.5305, 1.5305, 1.5305, 1.5305, 1.5305, 1.5305, 1.5305, 1.5305, 1.5305], 'recalx': [0.7243, 0.9816, 1.1913, 1.0, 1.4705, 1.754, 1.0, 2.5328, 5.6372, 44559.7155]}",2.0,200.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.53048171 T_onebin=1.53048171,2.0,200.0,10.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634], 'ts_pooled': [1.5267, 1.5267, 1.5267, 1.5267, 1.5267, 1.5267, 1.5267, 1.5267, 1.5267, 1.5267], 'recalx': [0.8634, 1.0381, 1.2311, 1.0, 1.395, 1.7605, 1.0, 2.2835, 3.7125, 44559.6548]}",2.0,500.0,5.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.52669176 T_onebin=1.52669176,2.0,500.0,5.0,1.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634, 0.8634], 'ts_pooled': [1.5462, 1.5462, 1.5462, 1.5462, 1.5462, 1.5462, 1.5462, 1.5462, 1.5462, 1.5462], 'recalx': [0.8634, 1.0406, 1.2383, 1.0, 1.457, 1.7964, 1.0, 2.4183, 3.5506, 44559.6548]}",2.0,500.0,10.0,1.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,1.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,1.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.54617888 T_onebin=1.54617888,2.0,500.0,10.0,1.0
+electricity,classifier parameters unchanged during calibration,True,ab1197709b87b4a1,,,,1.0
+electricity,training repeatable under fixed seed,True,0.00e+00,,,,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416], 'ts_pooled': [1.7795, 1.7795, 1.7795, 1.7795, 1.7795, 1.7795, 1.7795, 1.7795, 1.7795, 1.7795], 'recalx': [1.0416, 1.3497, 1.2811, 1.0, 2.6242, 2.2653, 1.0, 2.5712, 3.6018, 32003.3206]}",0.0,50.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.77951566 T_onebin=1.77951566,0.0,50.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416, 1.0416], 'ts_pooled': [1.7247, 1.7247, 1.7247, 1.7247, 1.7247, 1.7247, 1.7247, 1.7247, 1.7247, 1.7247], 'recalx': [1.0416, 1.2864, 1.443, 1.0, 1.5623, 2.3533, 1.0, 3.0862, 4.6022, 32003.3206]}",0.0,50.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.72472119 T_onebin=1.72472119,0.0,50.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242], 'ts_pooled': [1.7782, 1.7782, 1.7782, 1.7782, 1.7782, 1.7782, 1.7782, 1.7782, 1.7782, 1.7782], 'recalx': [1.1242, 1.3352, 1.5558, 1.0, 1.8147, 2.018, 1.0, 3.3702, 4.7642, 32003.0953]}",0.0,200.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.77816780 T_onebin=1.77816780,0.0,200.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242, 1.1242], 'ts_pooled': [1.7699, 1.7699, 1.7699, 1.7699, 1.7699, 1.7699, 1.7699, 1.7699, 1.7699, 1.7699], 'recalx': [1.1242, 1.3295, 1.51, 1.0, 1.9149, 2.0795, 1.0, 2.8643, 4.8239, 32003.2643]}",0.0,200.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.76989237 T_onebin=1.76989237,0.0,200.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413], 'ts_pooled': [1.5961, 1.5961, 1.5961, 1.5961, 1.5961, 1.5961, 1.5961, 1.5961, 1.5961, 1.5961], 'recalx': [1.0413, 1.1961, 1.3317, 1.0, 1.5346, 1.9815, 1.0, 2.492, 4.1791, 32003.3206]}",0.0,500.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.59605011 T_onebin=1.59605011,0.0,500.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413, 1.0413], 'ts_pooled': [1.5896, 1.5896, 1.5896, 1.5896, 1.5896, 1.5896, 1.5896, 1.5896, 1.5896, 1.5896], 'recalx': [1.0413, 1.2295, 1.3171, 1.0, 1.5506, 1.9399, 1.0, 2.467, 3.852, 32003.3206]}",0.0,500.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.58963097 T_onebin=1.58963097,0.0,500.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536], 'ts_pooled': [1.2928, 1.2928, 1.2928, 1.2928, 1.2928, 1.2928, 1.2928, 1.2928, 1.2928, 1.2928], 'recalx': [0.6536, 0.7915, 0.879, 1.0, 1.4641, 1.4794, 1.0, 2.7346, 3.6743, 32003.3206]}",1.0,50.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.29275008 T_onebin=1.29275008,1.0,50.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536, 0.6536], 'ts_pooled': [1.4673, 1.4673, 1.4673, 1.4673, 1.4673, 1.4673, 1.4673, 1.4673, 1.4673, 1.4673], 'recalx': [0.6536, 0.9728, 1.2727, 1.0, 1.5058, 1.8429, 1.0, 2.704, 3.8902, 32003.3206]}",1.0,50.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.46727580 T_onebin=1.46727580,1.0,50.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814], 'ts_pooled': [1.5105, 1.5105, 1.5105, 1.5105, 1.5105, 1.5105, 1.5105, 1.5105, 1.5105, 1.5105], 'recalx': [0.814, 1.0159, 1.2916, 1.0, 1.4665, 2.0687, 1.0, 2.2941, 6.5483, 32003.0953]}",1.0,200.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.51046718 T_onebin=1.51046718,1.0,200.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814, 0.814], 'ts_pooled': [1.4664, 1.4664, 1.4664, 1.4664, 1.4664, 1.4664, 1.4664, 1.4664, 1.4664, 1.4664], 'recalx': [0.814, 0.971, 1.2741, 1.0, 1.4748, 1.8545, 1.0, 2.477, 3.8229, 32003.2643]}",1.0,200.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.46637364 T_onebin=1.46637364,1.0,200.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228], 'ts_pooled': [1.5951, 1.5951, 1.5951, 1.5951, 1.5951, 1.5951, 1.5951, 1.5951, 1.5951, 1.5951], 'recalx': [0.9228, 1.0822, 1.3475, 1.0, 1.6998, 1.9422, 1.0, 2.8914, 5.0058, 32003.3206]}",1.0,500.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.59508721 T_onebin=1.59508721,1.0,500.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228, 0.9228], 'ts_pooled': [1.5994, 1.5994, 1.5994, 1.5994, 1.5994, 1.5994, 1.5994, 1.5994, 1.5994, 1.5994], 'recalx': [0.9228, 1.1331, 1.332, 1.0, 1.539, 2.1167, 1.0, 2.7013, 5.5025, 32003.3206]}",1.0,500.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.59943878 T_onebin=1.59943878,1.0,500.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587], 'ts_pooled': [1.4784, 1.4784, 1.4784, 1.4784, 1.4784, 1.4784, 1.4784, 1.4784, 1.4784, 1.4784], 'recalx': [0.587, 0.8498, 1.0979, 1.0, 1.5991, 2.2194, 1.0, 2.8913, 38992971.5144, 32003.3206]}",2.0,50.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.47839003 T_onebin=1.47839003,2.0,50.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587, 0.587], 'ts_pooled': [1.4554, 1.4554, 1.4554, 1.4554, 1.4554, 1.4554, 1.4554, 1.4554, 1.4554, 1.4554], 'recalx': [0.587, 0.8861, 1.0173, 1.0, 1.548, 2.576, 1.0, 3.1083, 6.7083, 32003.3206]}",2.0,50.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.45535548 T_onebin=1.45535548,2.0,50.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069], 'ts_pooled': [1.5663, 1.5663, 1.5663, 1.5663, 1.5663, 1.5663, 1.5663, 1.5663, 1.5663, 1.5663], 'recalx': [0.8069, 1.0631, 1.4573, 1.0, 1.6868, 1.9569, 1.0, 2.2232, 6.3624, 32003.0953]}",2.0,200.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.56631342 T_onebin=1.56631342,2.0,200.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069, 0.8069], 'ts_pooled': [1.5903, 1.5903, 1.5903, 1.5903, 1.5903, 1.5903, 1.5903, 1.5903, 1.5903, 1.5903], 'recalx': [0.8069, 1.1128, 1.3275, 1.0, 1.6908, 1.9499, 1.0, 2.7701, 5.758, 32003.2643]}",2.0,200.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.59029819 T_onebin=1.59029819,2.0,200.0,10.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306], 'ts_pooled': [1.5761, 1.5761, 1.5761, 1.5761, 1.5761, 1.5761, 1.5761, 1.5761, 1.5761, 1.5761], 'recalx': [0.9306, 1.1255, 1.3502, 1.0, 1.5636, 1.9178, 1.0, 2.6378, 4.068, 32003.3206]}",2.0,500.0,5.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.57613540 T_onebin=1.57613540,2.0,500.0,5.0,2.0
+electricity,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306, 0.9306], 'ts_pooled': [1.5814, 1.5814, 1.5814, 1.5814, 1.5814, 1.5814, 1.5814, 1.5814, 1.5814, 1.5814], 'recalx': [0.9306, 1.1217, 1.3605, 1.0, 1.6021, 1.9687, 1.0, 2.7061, 3.5984, 32003.3206]}",2.0,500.0,10.0,2.0
+electricity,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,2.0
+electricity,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,2.0
+electricity,one-bin ReCalX == pooled temperature scaling,True,T_pooled=1.58143963 T_onebin=1.58143963,2.0,500.0,10.0,2.0
+electricity,classifier parameters unchanged during calibration,True,9b926f21aa681f50,,,,2.0
+credit,partitions disjoint; calibration ids unique and inside cal_pool,True,"{'train&model_sel': 0, 'train&cal_pool': 0, 'train&test': 0, 'model_sel&cal_pool': 0, 'model_sel&test': 0, 'cal_pool&test': 0, 'sizes': {'train': 10028, 'model_sel': 836, 'cal_pool': 836, 'test': 5014}}",,,,
+credit,calibration draws nested across budgets,True,,0.0,,,
+credit,calibration draws nested across budgets,True,,1.0,,,
+credit,calibration draws nested across budgets,True,,2.0,,,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,50.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,50.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,200.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,200.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,500.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],0.0,500.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,50.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,50.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,200.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,200.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,500.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],1.0,500.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,50.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,50.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,200.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,200.0,10.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,500.0,5.0,
+credit,"perturbed copies: ids preserved, masks/counts/bins consistent",True,x=True kept=True count=True bin=True ids_per_bin=True empty_bins=[],2.0,500.0,10.0,
+credit,training repeatable under fixed seed,True,0.00e+00,,,,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154], 'ts_pooled': [4.7443, 4.7443, 4.7443, 4.7443, 4.7443, 4.7443, 4.7443, 4.7443, 4.7443, 4.7443], 'recalx': [1.3154, 1.5292, 2.1862, 2.2342, 3.4854, 6.1831, 7.7707, 12.5775, 31.3123, 72.7511]}",0.0,50.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.74434189 T_onebin=4.74434189,0.0,50.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154, 1.3154], 'ts_pooled': [4.1721, 4.1721, 4.1721, 4.1721, 4.1721, 4.1721, 4.1721, 4.1721, 4.1721, 4.1721], 'recalx': [1.3154, 1.579, 1.7792, 2.0831, 3.1835, 3.6854, 5.2149, 12.926, 23.636, 105.4747]}",0.0,50.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.17210977 T_onebin=4.17210977,0.0,50.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676], 'ts_pooled': [3.6747, 3.6747, 3.6747, 3.6747, 3.6747, 3.6747, 3.6747, 3.6747, 3.6747, 3.6747], 'recalx': [1.1676, 1.1913, 1.4793, 1.904, 2.7472, 3.3796, 7.1354, 9.9656, 22.3493, 71.18]}",0.0,200.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.67467446 T_onebin=3.67467446,0.0,200.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676, 1.1676], 'ts_pooled': [3.686, 3.686, 3.686, 3.686, 3.686, 3.686, 3.686, 3.686, 3.686, 3.686], 'recalx': [1.1676, 1.2745, 1.4945, 2.154, 2.7818, 3.6058, 5.5089, 9.3905, 15.3458, 96.9697]}",0.0,200.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.68601376 T_onebin=3.68601376,0.0,200.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038], 'ts_pooled': [3.6104, 3.6104, 3.6104, 3.6104, 3.6104, 3.6104, 3.6104, 3.6104, 3.6104, 3.6104], 'recalx': [1.1038, 1.2343, 1.4325, 1.929, 2.5307, 3.6222, 5.9922, 9.72, 16.8679, 131.1846]}",0.0,500.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.61041254 T_onebin=3.61041254,0.0,500.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038, 1.1038], 'ts_pooled': [3.6019, 3.6019, 3.6019, 3.6019, 3.6019, 3.6019, 3.6019, 3.6019, 3.6019, 3.6019], 'recalx': [1.1038, 1.1991, 1.4903, 1.8209, 2.6079, 3.5049, 5.6949, 9.8444, 18.9536, 91.4173]}",0.0,500.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.60192822 T_onebin=3.60192822,0.0,500.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121], 'ts_pooled': [3.5483, 3.5483, 3.5483, 3.5483, 3.5483, 3.5483, 3.5483, 3.5483, 3.5483, 3.5483], 'recalx': [1.2121, 1.2551, 1.5755, 1.409, 2.4787, 2.5471, 8.857, 10.7364, 23.9478, 142.9333]}",1.0,50.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.54830444 T_onebin=3.54830444,1.0,50.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121, 1.2121], 'ts_pooled': [3.5148, 3.5148, 3.5148, 3.5148, 3.5148, 3.5148, 3.5148, 3.5148, 3.5148, 3.5148], 'recalx': [1.2121, 1.3563, 1.3704, 1.9162, 2.7704, 3.5099, 6.6777, 5.6033, 12.7755, 63.8969]}",1.0,50.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.51482700 T_onebin=3.51482700,1.0,50.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887], 'ts_pooled': [3.5051, 3.5051, 3.5051, 3.5051, 3.5051, 3.5051, 3.5051, 3.5051, 3.5051, 3.5051], 'recalx': [1.0887, 1.2487, 1.4926, 1.7938, 2.6452, 3.425, 5.5305, 9.6318, 16.7352, 74.9579]}",1.0,200.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.50507363 T_onebin=3.50507363,1.0,200.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887, 1.0887], 'ts_pooled': [3.5546, 3.5546, 3.5546, 3.5546, 3.5546, 3.5546, 3.5546, 3.5546, 3.5546, 3.5546], 'recalx': [1.0887, 1.2127, 1.5084, 2.0211, 2.4583, 4.0376, 5.7125, 8.0563, 17.6196, 92.4247]}",1.0,200.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.55460662 T_onebin=3.55460662,1.0,200.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492], 'ts_pooled': [3.6109, 3.6109, 3.6109, 3.6109, 3.6109, 3.6109, 3.6109, 3.6109, 3.6109, 3.6109], 'recalx': [1.0492, 1.1447, 1.4609, 1.9011, 2.4731, 3.9009, 5.9365, 9.2748, 19.2423, 165.8276]}",1.0,500.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.61085702 T_onebin=3.61085702,1.0,500.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492, 1.0492], 'ts_pooled': [3.5893, 3.5893, 3.5893, 3.5893, 3.5893, 3.5893, 3.5893, 3.5893, 3.5893, 3.5893], 'recalx': [1.0492, 1.1517, 1.4361, 1.8615, 2.5331, 3.8139, 5.8309, 10.1022, 19.585, 154.4965]}",1.0,500.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.58926562 T_onebin=3.58926562,1.0,500.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168], 'ts_pooled': [3.5014, 3.5014, 3.5014, 3.5014, 3.5014, 3.5014, 3.5014, 3.5014, 3.5014, 3.5014], 'recalx': [1.1168, 1.1571, 1.6925, 1.762, 2.8026, 3.0127, 7.741, 9.4855, 14.0305, 218.9221]}",2.0,50.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.50144385 T_onebin=3.50144385,2.0,50.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168, 1.1168], 'ts_pooled': [3.4157, 3.4157, 3.4157, 3.4157, 3.4157, 3.4157, 3.4157, 3.4157, 3.4157, 3.4157], 'recalx': [1.1168, 1.2235, 1.6884, 1.8244, 2.7616, 3.0248, 5.2146, 9.725, 15.5062, 61.7904]}",2.0,50.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.41567593 T_onebin=3.41567593,2.0,50.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301], 'ts_pooled': [4.0775, 4.0775, 4.0775, 4.0775, 4.0775, 4.0775, 4.0775, 4.0775, 4.0775, 4.0775], 'recalx': [1.3301, 1.4, 1.5811, 2.3184, 2.9522, 4.4577, 6.2597, 10.1442, 17.8827, 108.9397]}",2.0,200.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.07753266 T_onebin=4.07753266,2.0,200.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301, 1.3301], 'ts_pooled': [4.0392, 4.0392, 4.0392, 4.0392, 4.0392, 4.0392, 4.0392, 4.0392, 4.0392, 4.0392], 'recalx': [1.3301, 1.4283, 1.6467, 2.0784, 3.092, 4.057, 5.9187, 9.8113, 18.3734, 153.5064]}",2.0,200.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.03921741 T_onebin=4.03921741,2.0,200.0,10.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398], 'ts_pooled': [3.8499, 3.8499, 3.8499, 3.8499, 3.8499, 3.8499, 3.8499, 3.8499, 3.8499, 3.8499], 'recalx': [1.1398, 1.2716, 1.5547, 2.0495, 2.6883, 3.9977, 5.983, 9.5904, 21.8566, 89.7648]}",2.0,500.0,5.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.84994315 T_onebin=3.84994315,2.0,500.0,5.0,0.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398, 1.1398], 'ts_pooled': [3.8447, 3.8447, 3.8447, 3.8447, 3.8447, 3.8447, 3.8447, 3.8447, 3.8447, 3.8447], 'recalx': [1.1398, 1.2311, 1.5612, 2.0392, 2.6584, 4.0341, 5.632, 10.3988, 19.2557, 133.0042]}",2.0,500.0,10.0,0.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,0.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,0.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.84473972 T_onebin=3.84473972,2.0,500.0,10.0,0.0
+credit,classifier parameters unchanged during calibration,True,3d3db27e30484a22,,,,0.0
+credit,training repeatable under fixed seed,True,0.00e+00,,,,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659], 'ts_pooled': [4.9294, 4.9294, 4.9294, 4.9294, 4.9294, 4.9294, 4.9294, 4.9294, 4.9294, 4.9294], 'recalx': [1.2659, 1.483, 2.1833, 2.369, 3.6991, 7.1581, 8.8889, 16.5923, 54.4306, 87.0654]}",0.0,50.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.92939151 T_onebin=4.92939151,0.0,50.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659, 1.2659], 'ts_pooled': [4.2873, 4.2873, 4.2873, 4.2873, 4.2873, 4.2873, 4.2873, 4.2873, 4.2873, 4.2873], 'recalx': [1.2659, 1.5151, 1.7515, 2.1164, 3.5009, 4.0121, 5.9216, 16.4526, 29.3546, 120.8514]}",0.0,50.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.28728558 T_onebin=4.28728558,0.0,50.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946], 'ts_pooled': [3.6691, 3.6691, 3.6691, 3.6691, 3.6691, 3.6691, 3.6691, 3.6691, 3.6691, 3.6691], 'recalx': [1.0946, 1.1203, 1.4498, 1.8578, 2.7537, 3.5221, 7.8612, 11.7615, 28.2198, 114.9429]}",0.0,200.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.66911212 T_onebin=3.66911212,0.0,200.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946, 1.0946], 'ts_pooled': [3.6961, 3.6961, 3.6961, 3.6961, 3.6961, 3.6961, 3.6961, 3.6961, 3.6961, 3.6961], 'recalx': [1.0946, 1.2005, 1.4478, 2.1567, 2.8062, 3.7802, 6.0383, 10.6684, 20.7152, 205.2237]}",0.0,200.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.69607449 T_onebin=3.69607449,0.0,200.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077], 'ts_pooled': [3.6648, 3.6648, 3.6648, 3.6648, 3.6648, 3.6648, 3.6648, 3.6648, 3.6648, 3.6648], 'recalx': [1.077, 1.2162, 1.4114, 1.946, 2.5644, 3.9116, 6.6041, 10.7928, 20.2181, 177.5962]}",0.0,500.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.66482265 T_onebin=3.66482265,0.0,500.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077, 1.077], 'ts_pooled': [3.6823, 3.6823, 3.6823, 3.6823, 3.6823, 3.6823, 3.6823, 3.6823, 3.6823, 3.6823], 'recalx': [1.077, 1.1818, 1.4765, 1.8568, 2.6765, 3.7694, 6.3251, 11.2367, 24.0521, 131.6644]}",0.0,500.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.68229788 T_onebin=3.68229788,0.0,500.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316], 'ts_pooled': [3.7739, 3.7739, 3.7739, 3.7739, 3.7739, 3.7739, 3.7739, 3.7739, 3.7739, 3.7739], 'recalx': [1.2316, 1.3413, 1.605, 1.5479, 2.6336, 2.9476, 9.7183, 11.6306, 25.4259, 103.7009]}",1.0,50.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.77386117 T_onebin=3.77386117,1.0,50.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316, 1.2316], 'ts_pooled': [3.7768, 3.7768, 3.7768, 3.7768, 3.7768, 3.7768, 3.7768, 3.7768, 3.7768, 3.7768], 'recalx': [1.2316, 1.3853, 1.4344, 2.0891, 3.0407, 3.824, 7.383, 6.341, 15.0098, 76.4908]}",1.0,50.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.77677467 T_onebin=3.77677467,1.0,50.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895], 'ts_pooled': [3.6373, 3.6373, 3.6373, 3.6373, 3.6373, 3.6373, 3.6373, 3.6373, 3.6373, 3.6373], 'recalx': [1.0895, 1.2258, 1.5025, 1.8154, 2.7866, 3.7093, 6.1686, 11.5555, 20.7647, 131.7162]}",1.0,200.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.63734644 T_onebin=3.63734644,1.0,200.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895, 1.0895], 'ts_pooled': [3.7159, 3.7159, 3.7159, 3.7159, 3.7159, 3.7159, 3.7159, 3.7159, 3.7159, 3.7159], 'recalx': [1.0895, 1.2147, 1.5199, 2.1207, 2.5921, 4.4497, 6.5356, 9.3925, 21.0684, 103.6536]}",1.0,200.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.71586456 T_onebin=3.71586456,1.0,200.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403], 'ts_pooled': [3.7136, 3.7136, 3.7136, 3.7136, 3.7136, 3.7136, 3.7136, 3.7136, 3.7136, 3.7136], 'recalx': [1.0403, 1.145, 1.4452, 1.9049, 2.5591, 4.3133, 6.8133, 10.7282, 26.4189, 149.9894]}",1.0,500.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.71360088 T_onebin=3.71360088,1.0,500.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403, 1.0403], 'ts_pooled': [3.6939, 3.6939, 3.6939, 3.6939, 3.6939, 3.6939, 3.6939, 3.6939, 3.6939, 3.6939], 'recalx': [1.0403, 1.1512, 1.4437, 1.9142, 2.6302, 4.1398, 6.4407, 11.6132, 23.1663, 173.3867]}",1.0,500.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.69388875 T_onebin=3.69388875,1.0,500.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011], 'ts_pooled': [3.505, 3.505, 3.505, 3.505, 3.505, 3.505, 3.505, 3.505, 3.505, 3.505], 'recalx': [1.1011, 1.1457, 1.7246, 1.7485, 2.7369, 3.073, 8.1253, 10.0414, 16.1007, 263.7142]}",2.0,50.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.50501094 T_onebin=3.50501094,2.0,50.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011, 1.1011], 'ts_pooled': [3.4301, 3.4301, 3.4301, 3.4301, 3.4301, 3.4301, 3.4301, 3.4301, 3.4301, 3.4301], 'recalx': [1.1011, 1.1947, 1.6683, 1.827, 2.8204, 3.1731, 5.2073, 10.6675, 17.5166, 70.3787]}",2.0,50.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.43009115 T_onebin=3.43009115,2.0,50.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165], 'ts_pooled': [4.1519, 4.1519, 4.1519, 4.1519, 4.1519, 4.1519, 4.1519, 4.1519, 4.1519, 4.1519], 'recalx': [1.3165, 1.3724, 1.5555, 2.4056, 3.0352, 4.6959, 6.7177, 11.684, 21.2129, 150.7971]}",2.0,200.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.15188351 T_onebin=4.15188351,2.0,200.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165, 1.3165], 'ts_pooled': [4.1355, 4.1355, 4.1355, 4.1355, 4.1355, 4.1355, 4.1355, 4.1355, 4.1355, 4.1355], 'recalx': [1.3165, 1.4112, 1.6718, 2.1127, 3.2136, 4.4071, 6.5031, 11.0197, 20.6503, 226.3065]}",2.0,200.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.13553108 T_onebin=4.13553108,2.0,200.0,10.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173], 'ts_pooled': [3.8997, 3.8997, 3.8997, 3.8997, 3.8997, 3.8997, 3.8997, 3.8997, 3.8997, 3.8997], 'recalx': [1.1173, 1.2434, 1.5277, 2.0677, 2.7374, 4.2872, 6.5269, 11.1102, 25.5713, 154.7682]}",2.0,500.0,5.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.89974208 T_onebin=3.89974208,2.0,500.0,5.0,1.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173, 1.1173], 'ts_pooled': [3.9119, 3.9119, 3.9119, 3.9119, 3.9119, 3.9119, 3.9119, 3.9119, 3.9119, 3.9119], 'recalx': [1.1173, 1.2119, 1.5441, 2.068, 2.7728, 4.2527, 6.1924, 12.2912, 22.6781, 172.1048]}",2.0,500.0,10.0,1.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,1.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,1.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.91194431 T_onebin=3.91194431,2.0,500.0,10.0,1.0
+credit,classifier parameters unchanged during calibration,True,146c36e5356adeda,,,,1.0
+credit,training repeatable under fixed seed,True,0.00e+00,,,,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896], 'ts_pooled': [4.6801, 4.6801, 4.6801, 4.6801, 4.6801, 4.6801, 4.6801, 4.6801, 4.6801, 4.6801], 'recalx': [1.2896, 1.4832, 2.1364, 2.2753, 3.6089, 6.1376, 7.47, 13.088, 31.9023, 68.8151]}",0.0,50.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.68010098 T_onebin=4.68010098,0.0,50.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896, 1.2896], 'ts_pooled': [4.1282, 4.1282, 4.1282, 4.1282, 4.1282, 4.1282, 4.1282, 4.1282, 4.1282, 4.1282], 'recalx': [1.2896, 1.5554, 1.772, 2.1021, 3.303, 3.8273, 5.2431, 12.3077, 22.8597, 91.6001]}",0.0,50.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,50.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,50.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=4.12822602 T_onebin=4.12822602,0.0,50.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538], 'ts_pooled': [3.5814, 3.5814, 3.5814, 3.5814, 3.5814, 3.5814, 3.5814, 3.5814, 3.5814, 3.5814], 'recalx': [1.1538, 1.1831, 1.4912, 1.8848, 2.7272, 3.4066, 6.7984, 9.6141, 21.2097, 73.1043]}",0.0,200.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.58143341 T_onebin=3.58143341,0.0,200.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538, 1.1538], 'ts_pooled': [3.5902, 3.5902, 3.5902, 3.5902, 3.5902, 3.5902, 3.5902, 3.5902, 3.5902, 3.5902], 'recalx': [1.1538, 1.2456, 1.4879, 2.151, 2.7734, 3.573, 5.4877, 8.7626, 15.4624, 111.2152]}",0.0,200.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,200.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,200.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.59023177 T_onebin=3.59023177,0.0,200.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136], 'ts_pooled': [3.5206, 3.5206, 3.5206, 3.5206, 3.5206, 3.5206, 3.5206, 3.5206, 3.5206, 3.5206], 'recalx': [1.1136, 1.2516, 1.4391, 1.9306, 2.4773, 3.637, 5.7717, 9.0562, 15.6744, 122.272]}",0.0,500.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.52056640 T_onebin=3.52056640,0.0,500.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136, 1.1136], 'ts_pooled': [3.5192, 3.5192, 3.5192, 3.5192, 3.5192, 3.5192, 3.5192, 3.5192, 3.5192, 3.5192], 'recalx': [1.1136, 1.2166, 1.4956, 1.8217, 2.5878, 3.4706, 5.5509, 9.2222, 17.6179, 90.8796]}",0.0,500.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,0.0,500.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",0.0,500.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.51917766 T_onebin=3.51917766,0.0,500.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182], 'ts_pooled': [3.4657, 3.4657, 3.4657, 3.4657, 3.4657, 3.4657, 3.4657, 3.4657, 3.4657, 3.4657], 'recalx': [1.2182, 1.2871, 1.6091, 1.4773, 2.3841, 2.5726, 7.7983, 9.8447, 19.4378, 81.8374]}",1.0,50.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.46567853 T_onebin=3.46567853,1.0,50.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182, 1.2182], 'ts_pooled': [3.4381, 3.4381, 3.4381, 3.4381, 3.4381, 3.4381, 3.4381, 3.4381, 3.4381, 3.4381], 'recalx': [1.2182, 1.3448, 1.403, 1.9731, 2.6817, 3.4039, 6.192, 5.3306, 12.1586, 58.0888]}",1.0,50.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,50.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,50.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.43812530 T_onebin=3.43812530,1.0,50.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072], 'ts_pooled': [3.4286, 3.4286, 3.4286, 3.4286, 3.4286, 3.4286, 3.4286, 3.4286, 3.4286, 3.4286], 'recalx': [1.1072, 1.2648, 1.5137, 1.7773, 2.5943, 3.3839, 5.3441, 9.0616, 15.5871, 78.4975]}",1.0,200.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.42857047 T_onebin=3.42857047,1.0,200.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072, 1.1072], 'ts_pooled': [3.4728, 3.4728, 3.4728, 3.4728, 3.4728, 3.4728, 3.4728, 3.4728, 3.4728, 3.4728], 'recalx': [1.1072, 1.2358, 1.5384, 2.0352, 2.4411, 3.9259, 5.4818, 7.6284, 15.5977, 76.9445]}",1.0,200.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,200.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,200.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.47280090 T_onebin=3.47280090,1.0,200.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066], 'ts_pooled': [3.5046, 3.5046, 3.5046, 3.5046, 3.5046, 3.5046, 3.5046, 3.5046, 3.5046, 3.5046], 'recalx': [1.066, 1.1616, 1.4637, 1.8915, 2.4376, 3.7837, 5.6364, 8.6195, 18.3683, 111.3354]}",1.0,500.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.50456101 T_onebin=3.50456101,1.0,500.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066, 1.066], 'ts_pooled': [3.4972, 3.4972, 3.4972, 3.4972, 3.4972, 3.4972, 3.4972, 3.4972, 3.4972, 3.4972], 'recalx': [1.066, 1.1723, 1.4407, 1.8691, 2.4823, 3.7533, 5.5556, 9.3788, 17.515, 116.3931]}",1.0,500.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,1.0,500.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",1.0,500.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.49720755 T_onebin=3.49720755,1.0,500.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391], 'ts_pooled': [3.3125, 3.3125, 3.3125, 3.3125, 3.3125, 3.3125, 3.3125, 3.3125, 3.3125, 3.3125], 'recalx': [1.1391, 1.1874, 1.7112, 1.7361, 2.5835, 2.8848, 6.6582, 8.1224, 12.8431, 120.0409]}",2.0,50.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.31251017 T_onebin=3.31251017,2.0,50.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391, 1.1391], 'ts_pooled': [3.2496, 3.2496, 3.2496, 3.2496, 3.2496, 3.2496, 3.2496, 3.2496, 3.2496, 3.2496], 'recalx': [1.1391, 1.2488, 1.6742, 1.7897, 2.616, 2.8959, 4.7561, 8.441, 13.7324, 54.9855]}",2.0,50.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,50.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,50.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.24964168 T_onebin=3.24964168,2.0,50.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477], 'ts_pooled': [3.9311, 3.9311, 3.9311, 3.9311, 3.9311, 3.9311, 3.9311, 3.9311, 3.9311, 3.9311], 'recalx': [1.3477, 1.4094, 1.6063, 2.3096, 2.7838, 4.2837, 5.8142, 9.3856, 17.2755, 107.4693]}",2.0,200.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.93111378 T_onebin=3.93111378,2.0,200.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477, 1.3477], 'ts_pooled': [3.8798, 3.8798, 3.8798, 3.8798, 3.8798, 3.8798, 3.8798, 3.8798, 3.8798, 3.8798], 'recalx': [1.3477, 1.4338, 1.6597, 2.0535, 2.9907, 3.9083, 5.628, 9.0014, 16.4847, 137.1912]}",2.0,200.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,200.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,200.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.87984270 T_onebin=3.87984270,2.0,200.0,10.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559], 'ts_pooled': [3.7292, 3.7292, 3.7292, 3.7292, 3.7292, 3.7292, 3.7292, 3.7292, 3.7292, 3.7292], 'recalx': [1.1559, 1.2717, 1.5613, 2.0637, 2.619, 3.9078, 5.6474, 9.1181, 19.398, 92.3782]}",2.0,500.0,5.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,5.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,5.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.72924700 T_onebin=3.72924700,2.0,500.0,5.0,2.0
+credit,temperatures positive & finite,True,"{'uncalibrated': [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 'ts_clean': [1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559, 1.1559], 'ts_pooled': [3.7383, 3.7383, 3.7383, 3.7383, 3.7383, 3.7383, 3.7383, 3.7383, 3.7383, 3.7383], 'recalx': [1.1559, 1.2565, 1.5787, 2.0376, 2.6403, 3.9422, 5.3493, 9.8147, 17.4004, 112.974]}",2.0,500.0,10.0,2.0
+credit,probabilities finite & sum to 1,True,max |sum-1| = 2.22e-16,2.0,500.0,10.0,2.0
+credit,positive temperature preserves predicted class,True,"mismatches (ties excluded, 0 tied rows): {'uncalibrated': 0, 'ts_clean': 0, 'ts_pooled': 0, 'recalx': 0}",2.0,500.0,10.0,2.0
+credit,one-bin ReCalX == pooled temperature scaling,True,T_pooled=3.73833086 T_onebin=3.73833086,2.0,500.0,10.0,2.0
+credit,classifier parameters unchanged during calibration,True,900a89afcb7ac1a7,,,,2.0
+SYNTHETIC,"SYNTH bins: lambda=0 -> first, lambda=1 -> last, boundaries, every count in exactly one bin",True,"d=7 empty bins [3, 6]",,,,
+SYNTHETIC,SYNTH zero perturbation returns x; full perturbation returns baseline,True,,,,,
+SYNTHETIC,SYNTH fitted T recovers generating temperature,True,T0=2.5 T_hat=2.4890,,,,
+SYNTHETIC,SYNTH temperature fit deterministic,True,,,,,
+SYNTHETIC,"SYNTH metrics: perfect prediction -> NLL 0, Brier 0, ECE 0",True,,,,,
+SYNTHETIC,SYNTH Brier convention: confident wrong binary prediction = 2,True,,,,,

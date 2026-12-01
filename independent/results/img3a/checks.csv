@@ -1,0 +1,15 @@
+check,passed,detail
+"1000 classes and 50,000 labelled images",True,"1000, 50000"
+"calibration, evaluation and pilot images disjoint",True,
+clean accuracy on calibration images > 0.65,True,0.695
+temperatures finite and positive,True,[1.1134 1.1765 1.2443 1.3466 1.4472 1.6236 1.8658 2.1906 2.698  4.0726]
+argmax unchanged by temperature,True,
+severity count for 0 removed segments,True,0
+severity count for 1 removed segments,True,1
+severity count for 71 removed segments,True,71
+severity count for 143 removed segments,True,143
+ablation value of segment 0 recomputed by hand (tol 1e-4),True,2.98e-07
+temperatures reproduce the pilot (rel < 1e-3),True,0.00e+00
+replayed inputs identical to recorded inputs,True,0 mismatches
+attributions constant within a segment (tol 1e-6),True,0.00e+00
+one result file for every image of the stage,True,200 / 200

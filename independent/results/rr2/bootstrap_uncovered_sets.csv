@@ -1,0 +1,4 @@
+dataset,base_seed,predictor,k,removed,boot_freq
+electricity,0,uncalibrated,2,1|2,0.161
+electricity,0,recalx,3,1|2|3,0.276
+credit,1,uncalibrated,2,6|8,0.217

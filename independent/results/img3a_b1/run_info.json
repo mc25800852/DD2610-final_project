@@ -1,0 +1,83 @@
+{
+ "config": {
+  "stage": "3a",
+  "model": "densenet121",
+  "weights": "IMAGENET1K_V1",
+  "data_root": "/kaggle/input",
+  "val_dir": null,
+  "labels_csv": null,
+  "synset_file": null,
+  "split_seed": 20261129,
+  "n_cal": 200,
+  "n_eval": 100,
+  "n_pilot": 5,
+  "M": 5,
+  "B": 10,
+  "cal_mask_seed": 11,
+  "n_segments": 200,
+  "n_noise": 50,
+  "noise": 0.1,
+  "noise_seed": 22,
+  "expl_seed": 33,
+  "methods": [
+   "lime",
+   "kernelshap",
+   "ablation"
+  ],
+  "seed_modes": [
+   "shared",
+   "independent"
+  ],
+  "floor_repeat": true,
+  "deterministic_methods": [
+   "ablation"
+  ],
+  "forward_batch": 128,
+  "perturbations_per_eval": 64,
+  "min_clean_acc": 0.65,
+  "expected_temps": [
+   1.1134305946591707,
+   1.1764819814702927,
+   1.2443038185464226,
+   1.346627528745959,
+   1.4472107901682183,
+   1.6235771918536461,
+   1.865801533017142,
+   2.190557986810574,
+   2.697962883492101,
+   4.072627929731087
+  ],
+  "resume_from": null
+ },
+ "temps": [
+  1.1134305946591707,
+  1.1764819814702927,
+  1.2443038185464226,
+  1.346627528745959,
+  1.4472107901682183,
+  1.6235771918536461,
+  1.865801533017142,
+  2.190557986810574,
+  2.697962883492101,
+  4.072627929731087
+ ],
+ "clean_acc_cal": 0.695,
+ "calibration_seconds": 63.43004945999999,
+ "throughput": {},
+ "total_seconds": 7416.278241456,
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "gpu": "Tesla T4",
+  "quantus": "0.6.0",
+  "captum": "0.9.0",
+  "skimage": "0.25.2",
+  "torchvision": "0.26.0+cu130",
+  "sklearn": "1.6.1"
+ },
+ "code_sha256_lf": {
+  "recalx_core.py": "41cdb5eb9cee26a63b4020432eb4a7ef42f40ddf7b99486ad2a33cd9cca3fe22",
+  "img_robust.py": "6d9707c40773634351fb10996524d96e03060dda866946ad2b974a5169915233"
+ }
+}

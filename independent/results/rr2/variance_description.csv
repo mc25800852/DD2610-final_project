@@ -1,0 +1,11 @@
+dataset,k,mean_sd_over_retrain_seeds_given_set,range_over_base_seeds_top_uncalibrated,range_over_base_seeds_top_recalx,mean_boot_p_set_stable,calibration_draw_variation
+credit,1,0.001839467553101102,0.0,0.0,1.0,not measured (one draw)
+credit,2,0.0006850507799829594,0.0,0.0,0.9638333333333332,not measured (one draw)
+credit,3,0.0013469723988593237,0.0,0.0,1.0,not measured (one draw)
+credit,4,0.0011231803791780595,0.0,0.0,1.0,not measured (one draw)
+credit,5,0.0011442646165550692,0.0,0.0,0.9956666666666667,not measured (one draw)
+electricity,1,0.0005178919398820474,0.0,0.0,1.0,not measured (one draw)
+electricity,2,0.0013137519012531456,0.0,0.0,0.9245,not measured (one draw)
+electricity,3,0.001431020367842496,0.006474998993460379,0.0,0.9336666666666665,not measured (one draw)
+electricity,4,0.0004917588719150794,0.0,0.0,1.0,not measured (one draw)
+electricity,5,0.0012903724591435586,0.0,0.0,1.0,not measured (one draw)

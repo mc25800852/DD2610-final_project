@@ -1,0 +1,7 @@
+source zips (md5): diagnostics.zip fc442fab023ee0f588cfdfa7d24db4b6; grid_out.zip 02ac0c8742ce47db870a542ccba5e669; grid_out_raw_diag.zip e5fc2e9bcab416aa966b731641185c7e
+Kaggle CPU, Python 3.13.18, torch 2.11.0+cpu, numpy 2.1.3, pandas 2.3.3; run 2026-11-21
+rr_out.zip (remove-and-retrain pilot, Electricity) md5 fa81b5f7163e8cf843713bd3dc0c8ad6; Kaggle CPU, Python 3.13.18, torch 2.11.0+cpu, numpy 2.1.3, pandas 2.3.3
+rr2_out.zip (remove-and-retrain r2) md5 2124cafc53c77e2c7ed800859562a9af; Kaggle CPU, Python 3.13.18, torch 2.11.0+cpu, numpy 2.1.3, pandas 2.3.3; run 2026-11-29
+img_out.zip (ImageNet pilot) md5 0d3adbf51bd71d76dc08c038908d8c07; Kaggle Tesla T4, Python 3.13.16, torch 2.11.0+cu130, numpy 2.1.3, captum 0.9.0, skimage 0.25.2, torchvision 0.26.0; run 2026-11-29
+img_3a_0_100.zip (ImageNet 3a batch 1, images 1-100) md5 1856545cf2cc95b3b55aaebce8304fe5; Kaggle Tesla T4, Python 3.13.16, torch 2.11.0+cu130, numpy 2.1.3, captum 0.9.0, skimage 0.25.2, torchvision 0.26.0; run 2026-11-29
+img_3a_200.zip (ImageNet 3a, images 101-200 resumed from batch 1; 200 files) md5 b70b4b7a64e43cccd4cfdabc07aaf177; same environment; zip dated 2026-11-30. An earlier run of images 101-200 completed but its files were lost (ERROR_LOG #46)

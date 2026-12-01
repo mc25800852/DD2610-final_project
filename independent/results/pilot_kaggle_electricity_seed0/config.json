@@ -1,0 +1,80 @@
+{
+ "dataset": "electricity",
+ "arff_path": null,
+ "verify_remote_meta": true,
+ "synthetic": false,
+ "data_split_seed": 0,
+ "cal_share_of_val": 0.5,
+ "train_seed": 0,
+ "cal_budget": 200,
+ "cal_draw_seed": 0,
+ "cal_mask_seed": 1000,
+ "eval_mask_seed": 2000,
+ "B": 10,
+ "M_list": [
+  5,
+  10
+ ],
+ "eval_copies": 1,
+ "batch_size": 256,
+ "check_train_repeat": true,
+ "provenance": {
+  "dataset": "electricity",
+  "data_id": 44120,
+  "version": 12,
+  "target": "class",
+  "md5_file": "b93422d46d9c5beed183267991a58a86",
+  "md5_expected": "b93422d46d9c5beed183267991a58a86",
+  "source": "https://openml.org/data/v1/download/22103245/electricity.arff",
+  "remote_meta": {
+   "name": "electricity",
+   "version": "12",
+   "default_target_attribute": "class",
+   "md5_checksum": "b93422d46d9c5beed183267991a58a86"
+  },
+  "shape": [
+   38474,
+   7
+  ],
+  "classes": [
+   "DOWN",
+   "UP"
+  ],
+  "class_counts": [
+   19237,
+   19237
+  ],
+  "features": [
+   "date",
+   "period",
+   "nswprice",
+   "nswdemand",
+   "vicprice",
+   "vicdemand",
+   "transfer"
+  ]
+ },
+ "classes": [
+  "DOWN",
+  "UP"
+ ],
+ "n_rows": 38474,
+ "n_features": 7,
+ "n_classes": 2,
+ "features": [
+  "date",
+  "period",
+  "nswprice",
+  "nswdemand",
+  "vicprice",
+  "vicdemand",
+  "transfer"
+ ],
+ "class_counts": [
+  19237,
+  19237
+ ],
+ "device": "cpu",
+ "n_unique_test_cases": 11542,
+ "eval_rows_per_nonempty_bin": 11542
+}

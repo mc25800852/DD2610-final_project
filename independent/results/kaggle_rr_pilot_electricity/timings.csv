@@ -1,0 +1,7 @@
+stage,seconds,queries,unique_trainings,n_test
+data+frozen_base,12.503817233000007,,,
+"explanation_primary (sampled Shapley, both predictors)",0.4102621569999769,512000.0,,
+explanation_diagnostics (exact subset + MC repeat),0.4070202629999926,,,
+retraining (all conditions x seeds),268.3395498510001,,39.0,
+"test_eval (final, after all decisions)",0.27040445800003,,,11542.0
+total,288.86792356099994,,,
