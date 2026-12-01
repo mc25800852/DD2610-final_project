@@ -1,0 +1,40 @@
+{
+  "execution": "Google Colab",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cu130",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "calibration_draws": 3,
+    "budgets": [
+      50,
+      200,
+      500
+    ],
+    "synthetic_repeats": 40,
+    "maximum_epochs": 30,
+    "shapley_cases": 96,
+    "final_metric_cases": 3000
+  },
+  "source_sha256": {
+    "synthetic.py": "dd9fa6a9b2072e16424a6200f8b3e3cb4aca77118053a179c53cd762c4cb6d55",
+    "tabular.py": "1cb6f9c17083df671309fa1f2c29c793082333bc2c9c7ffa786dbeb3dcb4c9a7",
+    "calibration.py": "5eac968f85bc3771b691b8b42138a887e59bde8a228eff3d2e424031a081b5a9",
+    "run_experiments.py": "4b019ae45e7a39bfa3bb6a0c4657ae38be402d873b66f1776913ebc0f1bdf085",
+    "report.py": "8d2fed8654b4505fb25ab6fc0fc226f2e10d4ff6daa57aa2a9d9fb0a27075863"
+  },
+  "elapsed_seconds": 116.57784485816956
+}

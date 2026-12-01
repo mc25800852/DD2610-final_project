@@ -1,0 +1,9 @@
+{
+  "finite_difference_gradient": true,
+  "convex_curvature": true,
+  "pooled_limit": true,
+  "unregularized_limit": true,
+  "class_rank_preserved": true,
+  "shapley_dummy_feature": true,
+  "shapley_efficiency": true
+}

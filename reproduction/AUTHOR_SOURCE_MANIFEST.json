@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/thomdeck/recalx",
+  "revision": "222807cbcebb19603b3ae9150675a94ebc8b871b",
+  "download_url": "https://codeload.github.com/thomdeck/recalx/zip/222807cbcebb19603b3ae9150675a94ebc8b871b",
+  "archive_sha256": "f7f799c1bcba06b057c6346f63c1580cc5120bd3e5945315ac4dad63db3bf3db",
+  "files": {
+    "demo_images.ipynb": "ac6ee8fb757d88f61601a8e7442d63d1d4da7d3df631bf9c761ae7b52e43bf1e",
+    "requirements.txt": "49813fc091ef60d6360fba6e7761c710f86d9991dbce35a4ef6ae784f42a2051",
+    "README.md": "da846f2ed09e3ea4f20911bd481707fefefa4434ea11ff0d12d2ae1cf43673e2",
+    "LICENCE": "f32117680fec293a08cbccca5334d4a235ad6c5e3997c5901e554e5e6d9fdf4f",
+    "demo_tabular.ipynb": "cc5c8c9d410120b83f3b534dc449bb5b6ecc170d488bf34af91274dae16fe19f",
+    "recalx/perturbations.py": "78fa688bdecb665d85774a3534f32a8c464facaaeca240b9d0bfe16e13dfb5c0",
+    "recalx/__init__.py": "22fab98cf74e713090de75d0274e0ad3a89febebcc2125416072741ecba030ea",
+    "recalx/model.py": "e38930e0220baacb713ea18ee68021c8861b56259e5432b526924ecba114e9b0",
+    "recalx/image_wrapper.py": "0592730d640bb4bc84e944abb15c7700b78fd36b0734a84adb969d2bfe4de985",
+    "recalx/calibration.py": "6d71eea9bdadba52237e06740d535a4bd9b92f51811b5611ebf6d44533e144c5",
+    "data/densenet_temperatures.csv": "b01680c5a9b938286d333cd4cfe7466ae575a7652b25dcc6749fd009a4eee689",
+    "data/imagenet_class_index.json": "a1e7a966a1f601d39e4b43e119b3e7dd4a2ad3ea08cf69847cbaf021013767bc",
+    "data/electricity.csv": "d6005007c4b1f7ba88cf91cb1f231969cce3e49c98d445338c0ab0342ead5d7e",
+    "data/catdog.png": "5d881c7cef9a9833b9cb549a50c82a33204865b6120cacbf79b7cd4b31940a76",
+    "data/recalX_overview.png": "2df8a6450cc6aa659f97300db4d2481bdfa7a91a474be93324a32644940191cc"
+  }
+}

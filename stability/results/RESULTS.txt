@@ -1,0 +1,158 @@
+# Direct fixed-lambda stability experiment
+
+Formal execution: Google Colab CPU on frozen Electricity logits. No classifier retraining, new masks, final-test arrays, CV selection or lambda tuning.
+
+Three frozen classifiers, 50/200/500 sampled calibration cases, 40 pairs per budget. Every base set has a one-original-case replacement neighbor and a separately drawn set. A fixed 500-case anchor is held out from all subsets. Its 500 extra labels make this a conditional mechanistic control, not an equal-label-budget calibration competitor.
+
+The refit-pooled mode recomputes its target on each sampled calibration set. Both modes use identical sample pairs, masks and 96 fixed validation explanation cases (all 128 coalitions, same original predicted class).
+
+Metrics are absolute numerical beta, T=1/beta and Shapley changes, not merely ranking changes. Repetitions are averaged within each training seed; plotted error bars are descriptive SD across three seeds, not 95% confidence intervals. Repeated subsets may overlap and condition on the same finite data pool.
+
+## Main table (mean of within-seed means)
+
+         pair_type  target_mode  budget alpha     beta_rms  beta_seed_sd  shapley_rms  shapley_seed_sd  temperature_rms
+   one_replacement fixed_anchor      50   0.0   0.03465626   0.003119042  0.002814315     0.0002114134        0.1630281
+   one_replacement fixed_anchor      50  0.01   0.03267317   0.002628685  0.002744065      0.000205594        0.1634747
+   one_replacement fixed_anchor      50   0.1   0.02490619   0.001929003  0.002308438     0.0002692094        0.1396016
+   one_replacement fixed_anchor      50   1.0  0.008122573  0.0003563067 0.0007680969     7.275779e-05        0.0258592
+   one_replacement fixed_anchor      50   inf            0             0            0                0                0
+   one_replacement fixed_anchor     200   0.0  0.008824774  0.0002390031 0.0007518556     4.431677e-05       0.04471157
+   one_replacement fixed_anchor     200  0.01  0.008475498  0.0001855808 0.0007363823     5.083512e-05       0.04483141
+   one_replacement fixed_anchor     200   0.1  0.006721293   2.40014e-05 0.0006196706     5.813713e-05        0.0423929
+   one_replacement fixed_anchor     200   1.0  0.002081428  0.0001565005  0.000196831     3.068727e-05      0.006164546
+   one_replacement fixed_anchor     200   inf            0             0            0                0                0
+   one_replacement fixed_anchor     500   0.0  0.003110335  0.0002598549 0.0002479111     6.799011e-06       0.01657968
+   one_replacement fixed_anchor     500  0.01  0.002987014  0.0002475802  0.000243379     5.807933e-06       0.01626345
+   one_replacement fixed_anchor     500   0.1  0.002423835  0.0002052414 0.0002125549     9.923598e-06       0.01591342
+   one_replacement fixed_anchor     500   1.0 0.0007897329  3.270875e-05 7.080827e-05     5.754765e-06      0.002428983
+   one_replacement fixed_anchor     500   inf            0             0            0                0                0
+   one_replacement refit_pooled      50   0.0   0.03465626   0.003119042  0.002814315     0.0002114134        0.1630281
+   one_replacement refit_pooled      50  0.01    0.0332068   0.002774003  0.002807806     0.0002183184        0.1650246
+   one_replacement refit_pooled      50   0.1   0.02897004   0.002608194  0.002840462     0.0002956288        0.1636598
+   one_replacement refit_pooled      50   1.0   0.02275329   0.002483388  0.002718984     0.0002630922       0.09186436
+   one_replacement refit_pooled      50   inf   0.02118566   0.002652912   0.00264254     0.0002431271       0.06846218
+   one_replacement refit_pooled     200   0.0  0.008824774  0.0002390031 0.0007518556     4.431677e-05       0.04471157
+   one_replacement refit_pooled     200  0.01  0.008644152  0.0002237206 0.0007572074     4.810082e-05       0.04638185
+   one_replacement refit_pooled     200   0.1  0.007885011  7.727087e-05 0.0007745848     5.876224e-05       0.04790178
+   one_replacement refit_pooled     200   1.0  0.005855404  0.0001085734 0.0006727867     6.096862e-05        0.0157923
+   one_replacement refit_pooled     200   inf  0.005463126  9.093628e-05 0.0006538865     5.545111e-05       0.01343624
+   one_replacement refit_pooled     500   0.0  0.003110335  0.0002598549 0.0002479111     6.799011e-06       0.01657968
+   one_replacement refit_pooled     500  0.01  0.003025776    0.00025371 0.0002492234     5.831189e-06       0.01635314
+   one_replacement refit_pooled     500   0.1  0.002747866  0.0002412205 0.0002610776     8.504328e-06       0.01712811
+   one_replacement refit_pooled     500   1.0  0.002027268  0.0001146986 0.0002315649     2.987349e-06      0.005837562
+   one_replacement refit_pooled     500   inf  0.001835145  0.0001167249  0.000221449     1.407745e-06      0.004612975
+independent_subset fixed_anchor      50   0.0    0.2859628    0.01619152   0.02148978     0.0004641922         1.116634
+independent_subset fixed_anchor      50  0.01    0.2629099    0.01279727   0.02076746     0.0004007076           1.1031
+independent_subset fixed_anchor      50   0.1    0.1927356   0.006231725   0.01723203     0.0003221114        0.9695354
+independent_subset fixed_anchor      50   1.0   0.06285205   0.001919012  0.005908797     0.0004443388        0.1911157
+independent_subset fixed_anchor      50   inf            0             0            0                0                0
+independent_subset fixed_anchor     200   0.0    0.1305859    0.01233806   0.01140927      0.000564324        0.5634326
+independent_subset fixed_anchor     200  0.01    0.1247994    0.01136868   0.01106174     0.0004783153        0.5524107
+independent_subset fixed_anchor     200   0.1   0.09504616   0.006004308  0.008927777     5.383396e-05        0.4818588
+independent_subset fixed_anchor     200   1.0    0.0299491  0.0002413977   0.00290797     0.0001967185       0.08587651
+independent_subset fixed_anchor     200   inf            0             0            0                0                0
+independent_subset fixed_anchor     500   0.0   0.07812659   0.003901792  0.006447758     0.0002537352        0.3370445
+independent_subset fixed_anchor     500  0.01   0.07437696   0.003558199  0.006255557     0.0002654611        0.3241149
+independent_subset fixed_anchor     500   0.1   0.05650115   0.002369894  0.005112569     0.0002701431         0.310743
+independent_subset fixed_anchor     500   1.0   0.01774752  0.0006386096  0.001664885     0.0001569779        0.0507289
+independent_subset fixed_anchor     500   inf            0             0            0                0                0
+independent_subset refit_pooled      50   0.0    0.2859628    0.01619152   0.02148978     0.0004641922         1.116634
+independent_subset refit_pooled      50  0.01    0.2678436    0.01336551   0.02128024     0.0004339841         1.115027
+independent_subset refit_pooled      50   0.1    0.2215094    0.01020533   0.02109898     0.0003868115         1.054396
+independent_subset refit_pooled      50   1.0    0.1696928    0.00713403    0.0198485     0.0005230821        0.5792243
+independent_subset refit_pooled      50   inf    0.1567182   0.008222058   0.01917892     0.0004052899        0.4581387
+independent_subset refit_pooled     200   0.0    0.1305859    0.01233806   0.01140927      0.000564324        0.5634326
+independent_subset refit_pooled     200  0.01    0.1270667    0.01183929   0.01135799     0.0005265927        0.5600689
+independent_subset refit_pooled     200   0.1    0.1124354   0.009027711   0.01131707     0.0002700106        0.5549908
+independent_subset refit_pooled     200   1.0   0.08995329   0.006534144   0.01058073     0.0001593239         0.252503
+independent_subset refit_pooled     200   inf   0.08569399   0.006929566   0.01037987      0.000179224        0.2207115
+independent_subset refit_pooled     500   0.0   0.07812659   0.003901792  0.006447758     0.0002537352        0.3370445
+independent_subset refit_pooled     500  0.01   0.07559859   0.003743479  0.006418681     0.0002641947        0.3292366
+independent_subset refit_pooled     500   0.1   0.06591306   0.003637068  0.006429143     0.0002734324        0.3553956
+independent_subset refit_pooled     500   1.0   0.05039351    0.00254481  0.005869817     0.0002409882        0.1417322
+independent_subset refit_pooled     500   inf   0.04717758   0.002579674  0.005726923     0.0002319143        0.1208598
+
+## Bound audit
+
+{
+  "max_shapley_efficiency_error": 1.5543122344752192e-15,
+  "bound_checks": 4320,
+  "bound_violations": 0,
+  "fixed_anchor_complete_pooling_zero_change": true,
+  "unregularized_mode_equivalence": true,
+  "case_plan_original_case_ids_saved": true,
+  "no_test_arrays_used": true
+}
+
+                   beta_bound_ratio           shapley_bound_ratio          
+                               mean       max                mean       max
+target_mode  alpha                                                         
+fixed_anchor 0.001         0.000059  0.000282        1.707633e-07  0.000001
+             0.01          0.000567  0.002584        1.668076e-06  0.000011
+             0.1           0.004342  0.014965        1.363863e-05  0.000089
+             1.0           0.013527  0.046684        4.518463e-05  0.000294
+             10.0          0.016955  0.062463        5.910561e-05  0.000391
+             inf                NaN       NaN                 NaN       NaN
+refit_pooled 0.001         0.000060  0.000282        1.712261e-07  0.000001
+             0.01          0.000575  0.002650        1.715886e-06  0.000011
+             0.1           0.004857  0.018121        1.732151e-05  0.000111
+             1.0           0.027064  0.108012        1.630706e-04  0.000971
+             10.0          0.151454  0.515095        1.263542e-03  0.005279
+             inf           1.000000  1.000000        8.714485e-03  0.013584
+
+Only single-replacement pairs with fixed positive lambda are covered by the conditional beta/Shapley bounds. Lambda=0 has no such guarantee; independent resampling is an empirical stress test. L is the maximum logit range over the saved calibration and explanation arrays, not a bound over all future inputs. Checking inequalities numerically is a consistency audit, not an independent proof. Complete pooling with a fixed target has exactly zero variation by construction, but need not produce accurate probabilities or faithful explanations.
+
+## Interpretation limits
+
+Fixed-lambda findings do not prove stability of CV-selected lambda, population generalization, improved predictive calibration or explanation fidelity. Those require separate evidence. The earlier Electricity fidelity results remain unchanged.
+
+## Resources
+
+{
+  "execution": "Google Colab",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "resource": "CPU: cached logits; no classifier training or GPU required",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      50,
+      200,
+      500
+    ],
+    "repetitions": 40,
+    "lambdas": [
+      "0.0",
+      "0.001",
+      "0.01",
+      "0.1",
+      "1.0",
+      "10.0",
+      "inf"
+    ],
+    "anchor_cases": 500,
+    "plan_seed": 20261130
+  },
+  "source_sha256": {
+    "calibration.py": "5eac968f85bc3771b691b8b42138a887e59bde8a228eff3d2e424031a081b5a9",
+    "stability.py": "b0372075981451f1a14fe524005828d517a18d33e63c41ea5f09b14cf2d86d08",
+    "stability_report.py": "6503f0ebef22247e8d7466d77f28b711fcb50f1eca82f0c94975e1efee97501c"
+  },
+  "input_sha256": {
+    "seed2.npz": "371f0cb220caca3f97a6d93e3fb715c8e5dab158b66ad1bfe5ef46cad9dd0505",
+    "parent_input_sha256.json": "59c49de74af72b09379f14e4c9de331da66cf1563ed0f87e839bb7d217113fd2",
+    "seed1.npz": "31ceeaa81637f1497d420224350802749f7cbe414515870c4b55249e7235f486",
+    "seed0.npz": "55eac667787e6b8961564ba4e299b5cb53c700ec900b4757301d0d7e5ea020a8"
+  },
+  "elapsed_seconds": 72.21426725387573
+}

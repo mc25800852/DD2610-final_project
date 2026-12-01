@@ -1,0 +1,77 @@
+[
+  {
+    "cell": 1,
+    "seconds": 1.0123138427734375,
+    "completed": true
+  },
+  {
+    "cell": 2,
+    "seconds": 0.04669547080993652,
+    "completed": true
+  },
+  {
+    "cell": 3,
+    "seconds": 0.02337646484375,
+    "completed": true
+  },
+  {
+    "cell": 5,
+    "seconds": 63.10851716995239,
+    "completed": true
+  },
+  {
+    "cell": 7,
+    "seconds": 2.949720621109009,
+    "completed": true
+  },
+  {
+    "cell": 9,
+    "seconds": 0.0422208309173584,
+    "completed": true
+  },
+  {
+    "cell": 10,
+    "seconds": 0.27128076553344727,
+    "completed": true
+  },
+  {
+    "cell": 12,
+    "seconds": 0.003787994384765625,
+    "completed": true
+  },
+  {
+    "cell": 13,
+    "seconds": 11.057254314422607,
+    "completed": true
+  },
+  {
+    "cell": 14,
+    "seconds": 0.5090644359588623,
+    "completed": true
+  },
+  {
+    "cell": 15,
+    "seconds": 0.006042957305908203,
+    "completed": true
+  },
+  {
+    "cell": 17,
+    "seconds": 6.009897470474243,
+    "completed": true
+  },
+  {
+    "cell": 18,
+    "seconds": 0.0005567073822021484,
+    "completed": true
+  },
+  {
+    "cell": 19,
+    "seconds": 422.5214023590088,
+    "completed": true
+  },
+  {
+    "cell": 20,
+    "seconds": 0.3612022399902344,
+    "completed": true
+  }
+]

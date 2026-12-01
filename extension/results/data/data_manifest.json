@@ -1,0 +1,29 @@
+{
+  "dataset": "Electricity",
+  "source": "https://raw.githubusercontent.com/thomdeck/recalx/222807cbcebb19603b3ae9150675a94ebc8b871b/data/electricity.csv",
+  "revision": "222807cbcebb19603b3ae9150675a94ebc8b871b",
+  "data_sha256": "d6005007c4b1f7ba88cf91cb1f231969cce3e49c98d445338c0ab0342ead5d7e",
+  "n_total": 38474,
+  "features": [
+    "date",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+  ],
+  "classes": [
+    "DOWN",
+    "UP"
+  ],
+  "pool_sizes": {
+    "train": 23084,
+    "validation": 3847,
+    "calibration": 5771,
+    "test": 5772
+  },
+  "split_protocol": "Random stratified 60/10/15/15 split; not a temporal-generalization test.",
+  "imputation": "Training-only median",
+  "scaling": "Training-only StandardScaler"
+}

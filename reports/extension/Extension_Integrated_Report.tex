@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}{\Large Sharing Calibration Information in ReCalX}\\[4pt]
+{\large Integrated extension report: method, theory and evidence}\\[3pt]1 December 2026\end{center}
+\begin{abstract}
+We investigate whether sharing information across perturbation-specific calibration fits improves low-label estimation and numerical explanation stability. Quadratic shrinkage of positive inverse temperatures yields a convex estimator and a conditional calibration-sample stability bound. Simulations show a bias--variance tradeoff. On Electricity, cross-validated shrinkage gives only a small NLL gain and no improvement in explanation fidelity. Direct fixed-regularization experiments reveal a stronger distinction: stability improves markedly with an externally fixed target, while a target re-estimated on each calibration set leaves substantial residual variation. The contribution is a bounded empirical and theoretical account of this mechanism, rather than a generally superior explanation algorithm.
+\end{abstract}
+\section{Research question and extension}
+ReCalX calibrates predictions separately across perturbation severities to address unreliable confidence on masked inputs \cite{recalx}. With limited original labels, separate temperature fits can be noisy. A shared fit can reduce estimation variance, but different severities may require different calibration. We ask: \emph{when does sharing help, when does it introduce bias, and does any benefit reach explanation stability or fidelity?}
+
+Freeze the classifier, feature-replacement baseline and explanation target class. For original calibration case $i$, severity $b$ and mask repeat $r$, let $z_{ibr}$ be the logits. Define $\beta=1/T$ and
+\[
+ \widehat\ell_b(\beta;D)=\frac1{nR}\sum_{i=1}^{n}\sum_{r=1}^{R}
+ \left[\log\sum_c e^{\beta z_{ibr,c}}-\beta z_{ibr,y_i}\right],\qquad
+ \widehat\beta_b(D,a)=\arg\min_{\beta\in[.2,20]}
+ \left\{\widehat\ell_b(\beta;D)+\frac\lambda2(\beta-a)^2\right\}.
+\]
+The shared target $a$ is obtained by pooling severities with equal case/severity weighting. The interval corresponds to $T\in[.05,5]$. This inverse-temperature penalty replaces the initial proposal's log-temperature penalty; they are different objectives. At $\lambda=0$ we obtain independent bounded ReCalX fits, and as $\lambda\to\infty$ we obtain the pooled target.
+
+The implemented experimental estimator selects $\lambda\in\{0,.001,.01,.1,1,10,\infty\}$ using three-fold cross-validation on NLL. Folds contain whole original cases: all severities and mask repeats of a parent stay together. The pooled target is refitted within each training fold, then final fits use the complete calibration subset. Neither test outcomes nor the subsequent stability measurements select $\lambda$.
+\section{What this report covers}
+The extension has three complementary parts: a controlled simulation with known oracle parameters; an Electricity experiment measuring calibration, exact-Shapley ranking stability and remove/retrain fidelity; and direct fixed-$\lambda$ sensitivity experiments. Original-case IDs, cached logits, actual environments and source hashes are saved in the underlying experiment archives.
+
+The separate author-code reproduction is background, not an extension result. It uses a different training split and protocol; its absolute metrics must not be mixed into these tables. Development consulted the official repository, so this extension is not a paper-only isolated reconstruction. No image experiment or second real dataset was performed.
+\clearpage
+\section{Theory: what is guaranteed, and under which conditions}
+For a fixed logit vector $z$ and label $y$, let $p_\beta=\mathrm{softmax}(\beta z)$. Direct differentiation gives
+\[
+ \ell'(\beta)=\mathbb E_{p_\beta}[z]-z_y,\qquad
+ \ell''(\beta)=\operatorname{Var}_{p_\beta}(z)\geq0.
+\]
+Consequently NLL is convex in $\beta$. A fixed $\lambda>0$ adds $\lambda$-strong convexity and gives a unique minimizer on the closed interval, including boundary optima. Uniqueness is not promised at zero. Positive $\beta$ preserves the predicted class for a fixed input, but changes probabilities and can change feature importances.
+
+\textbf{Neighboring-case stability.} Assume logit ranges are at most $L$ on the calibration and explanation inputs under consideration. Replacing one original case, including all its mask copies, changes the averaged loss derivative by at most $2L/n$. Strong monotonicity of the regularized derivative therefore yields, for a fixed target,
+\[
+ |\widehat\beta_b(D,a)-\widehat\beta_b(D',a)|\leq\frac{2L}{\lambda n}.
+\]
+The same conclusion holds at constrained optima by monotonicity of the interval normal cone. For fixed data, the solution is 1-Lipschitz in $a$: at an interior optimum,
+\[
+ \frac{\partial\widehat\beta_b}{\partial a}
+ =\frac{\lambda}{\widehat\ell_b''(\widehat\beta_b)+\lambda}\in[0,1].
+\]
+The bound extends through constrained regimes. If the pooled target is estimated separately on each dataset, the triangle inequality gives
+\[
+ \max_b|\Delta\widehat\beta_b|\leq\frac{2L}{\lambda n}+|\Delta a|.
+\]
+\textbf{Exact-Shapley consequence.} A coalition's calibrated target-class probability is $L$-Lipschitz in inverse temperature because $\partial p_c/\partial\beta=p_c(z_c-\mathbb E_p[z])$. Each Shapley coordinate averages marginal differences with nonnegative weights summing to one. If all coalition probabilities change by at most $\epsilon$, its change is at most $2\epsilon$. Thus
+\[
+ \max_{i,j}|\Delta\phi_{ij}|\leq\frac{4L^2}{\lambda n}+2L|\Delta a|.
+\]
+These are maximum-change bounds, whereas the main empirical plots also summarize RMS changes. The derivative normalization depends on $n$ original cases, not $nR$ independent labels. Since $\beta\geq.2$, temperature changes additionally satisfy $|\Delta T|\leq25|\Delta\beta|$.
+
+\textbf{Local bias--variance calculation.} At an interior population optimum with positive curvature $H_b$, a quadratic approximation around an approximately unbiased independent fit $\widetilde\beta_b$ of variance $v_b$ gives
+\[
+ \widehat\beta_b\approx w_b\widetilde\beta_b+(1-w_b)a,\qquad
+ w_b=\frac{H_b}{H_b+\lambda},\qquad
+ \mathrm{MSE}\approx w_b^2v_b+(1-w_b)^2(a-\beta_b^*)^2.
+\]
+A random target $A$ with mean $a$ and variance $v_A$ adds target variance and covariance:
+\[
+ \mathrm{MSE}\approx w_b^2v_b+(1-w_b)^2\{v_A+(a-\beta_b^*)^2\}
+             +2w_b(1-w_b)\operatorname{Cov}(\widetilde\beta_b,A).
+\]
+The covariance generally cannot be discarded because the fits share labels. This is a local approximation, not a population-risk theorem, and does not automatically cover boundary behavior or finite-sample estimator bias.
+
+\textbf{Limits of the guarantee.} The sensitivity theorem assumes a \emph{fixed positive} $\lambda$ and bounded logits on the stated inputs. It does not automatically establish stability after data-dependent CV selection, especially selection of zero. It does not guarantee smaller NLL, causal importance or explanation fidelity. Our mathematical work specializes standard convexity and shrinkage arguments to this setting; it is not claimed as a new general principle.
+\clearpage
+\section{Controlled simulation: sharing helps only under suitable structure}
+We simulate eight independent binary-logit bins. Logit differences have mean zero and standard deviation two, and labels follow the known logistic probabilities. Oracle inverse temperatures are either all $.6$ (similar) or geometrically spaced from $.25$ to $3$ (heterogeneous). Each regime/budget has 40 independent repetitions. We evaluate expected NLL against known conditional probabilities on 6,000 fixed oracle inputs, and measure parameter MSE.
+
+This experiment has independent labels per bin, unlike feature masking where parent labels are shared. Its $n$ is therefore \emph{labels per bin}, not the real experiment's unique-case budget. Fixed shrinkage uses the prespecified $\lambda=.1$; CV shrinkage uses the same fixed candidate grid as the extension, without oracle/test tuning.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Regime & Labels/bin & ReCalX & Pooled & CV shrinkage & Fixed $.1$\\\midrule
+Similar & 20 & 0.037544 & 0.002946 & 0.005747 & 0.017689 \\
+Similar & 50 & 0.012549 & 0.001759 & 0.002204 & 0.008096 \\
+Similar & 200 & 0.002368 & 0.000204 & 0.000292 & 0.001666 \\
+Different & 20 & 0.053669 & 0.058014 & 0.025285 & 0.019694 \\
+Different & 50 & 0.012944 & 0.056408 & 0.012910 & 0.014995 \\
+Different & 200 & 0.002551 & 0.055074 & 0.002643 & 0.009865 \\
+\bottomrule\end{tabular}\end{center}
+Values are excess expected NLL above the known oracle, averaged over repetitions. At 20 labels/bin with similar parameters, CV shrinkage reduces excess NLL from $.037544$ to $.005747$. With heterogeneous parameters and 200 labels/bin, pooling remains biased ($.055074$), while ReCalX reaches $.002551$. Fixed shrinkage is also worse ($.009865$); CV shrinkage is closer ($.002643$), but does not outperform ReCalX. These outcomes support a conditional bias--variance account rather than universal benefit.
+\begin{center}\includegraphics[width=\linewidth]{figures/synthetic_excess_nll.png}\end{center}
+The error bars are approximate 95\% intervals across 40 independent simulated repetitions. They must not be confused with the descriptive three-seed SD used for real-data results. The model family, grid and two regimes were fixed before measuring these outcomes; negative results are retained.
+\section*{How the experiments connect}
+Simulation tests the statistical tradeoff with known truth. Electricity asks whether the practical CV estimator helps probability scores or explanations. The fixed-$\lambda$ study then separates the theoretical fixed-target mechanism from uncertainty in a data-estimated target. These parts answer different questions and are not interchangeable evidence.
+\clearpage
+\section{Electricity: small calibration gains, no fidelity improvement}
+The official pinned CSV contains 38,474 rows, seven input features and a binary UP/DOWN label. We use a stratified random 60/10/15/15 split: 23,084 train, 3,847 model-validation, 5,771 calibration-pool and 5,772 test cases. Imputation, scaling and replacement means are fitted on training data only. This random split is not a future-time deployment evaluation.
+
+Three MLP classifiers (seeds 0,1,2) use the official demo architecture: three 64-unit ReLU/dropout blocks, Adam $.001$, maximum 30 epochs and patience five. Our support model uses batch 256 and an independent deep copy of the best validation checkpoint. It is not the unchanged official-code reproduction.
+
+Calibration budgets are 50/200/500 unique original cases, with three stratified calibration draws and three masks per actual removal count $0,\ldots,7$. These eight levels avoid duplicated nominal fractions and include all features removed. Final scores use 3,000 fixed test cases with equal severity weighting. Comparators include uncalibrated, clean-only TS, pooled TS, independent ReCalX and CV shrinkage.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Cases & ReCalX NLL & CV shrinkage NLL & Paired difference & Seed SD\\\midrule
+50 & 0.599310 & 0.598807 & -0.000503 & 0.000124 \\
+200 & 0.597558 & 0.597495 & -0.000063 & 0.000134 \\
+500 & 0.597271 & 0.597224 & -0.000046 & 0.000045 \\
+\bottomrule\end{tabular}\end{center}
+Differences are shrinkage minus ReCalX after averaging severity levels and draws within each seed. The 50-case improvement is only about $.084\%$ relative NLL. At 200 and 500 cases the mean gains shrink, and one seed worsens in each budget. Three seeds do not establish statistical significance or broad superiority. The histogram KL diagnostic is not the original paper's consistent calibration estimator; NLL and Brier are primary probability scores.
+\begin{center}\includegraphics[width=.98\linewidth]{figures/electricity_severity.png}\end{center}
+All methods explain probabilities of the same original predicted class. Exact Shapley uses all 128 coalitions and 96 validation cases, with maximum efficiency error $4.44\times10^{-16}$. Rank stability across calibration draws is already close to one: at 50 cases Spearman is $.99206$ for ReCalX and $.98413$ for shrinkage; at 200 it is $1$ versus $.99206$; at 500 both are $1$. Top-three overlap is one throughout. Thus the rank metric has a ceiling and shows no improvement.
+
+For draw zero at budgets 50 and 500, we remove two or three top-ranked features and retrain with matched seeds and recipes. These are 28.57\% and 42.86\% deletions. At 50 cases/two removals, shrinkage-minus-ReCalX loss increase is $-.002321$ (seed SD $.004020$), slightly unfavorable under the proxy; all other tested budget/removal combinations are identical. Lower calibration NLL therefore does not establish improved explanation fidelity. Feature selection uses validation cases, not the final test set; the proxy measures predictive rather than causal importance.
+\clearpage
+\section{Direct stability tests: fixed target versus moving target}
+The separate run reuses frozen logits and the same 96 explained cases. For each of three classifiers and each budget, 40 base subsets are generated. Each has a one-original-case replacement neighbor and a separately sampled whole subset. All $\lambda$ values share the same case pairs, masks and explanations. We measure RMS, mean and maximum absolute changes in $\beta$, $T$ and Shapley coordinates, not only their rankings. Repetitions are averaged within each training seed before summarizing across seeds.
+
+The fixed grid is $0,.001,.01,.1,1,10,\infty$, with no selection of the best strength. A fixed-target control uses a disjoint 500-case anchor, leaving 5,271 cases for subsets. These are 500 \emph{additional} labels, so the control is not a fair equal-budget predictive competitor. The refit-pooled mode estimates its target separately from each sampled subset, as required by the practical estimator.
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Target, $n=50$ & $\lambda$ & RMS $\Delta\beta$ & RMS $\Delta T$ & RMS $\Delta\phi$\\\midrule
+Fixed anchor & 0.0 & 0.034656 & 0.163028 & 0.002814 \\
+Fixed anchor & 0.1 & 0.024906 & 0.139602 & 0.002308 \\
+Fixed anchor & 1.0 & 0.008123 & 0.025859 & 0.000768 \\
+Fixed anchor & 10.0 & 0.001027 & 0.002739 & 0.000096 \\
+Fixed anchor & $\infty$ & 0.000000 & 0.000000 & 0.000000 \\
+Refit pooled & 0.0 & 0.034656 & 0.163028 & 0.002814 \\
+Refit pooled & 0.1 & 0.028970 & 0.163660 & 0.002840 \\
+Refit pooled & 1.0 & 0.022753 & 0.091864 & 0.002719 \\
+Refit pooled & 10.0 & 0.021222 & 0.068847 & 0.002641 \\
+Refit pooled & $\infty$ & 0.021186 & 0.068462 & 0.002643 \\
+\bottomrule\end{tabular}\end{center}
+These are mean pairwise RMS values for a single replacement, not a globally pooled RMS. Fixed-target $\lambda=1$ lowers Shapley RMS from $.002814$ to $.000768$ (about 73\%); refitting the target yields $.002719$ (about 3\% lower). With refitting, $\lambda=.1$ slightly worsens the Shapley value to $.002840$, even though beta RMS falls. These are illustrative grid observations, not tuned recommendations.
+\begin{center}\includegraphics[width=.98\linewidth]{figures/relative_shapley_sensitivity.png}\end{center}
+The figure shows mean within-seed ratios of mean sensitivities; error bars are descriptive seed SD. Fixed-target complete pooling has zero variation by construction. Refit-target pooling retains drift: at $n=50$, beta RMS and mean absolute target drift both equal $.021186$. Whole-subset resampling yields larger changes; at $n=50$, Shapley RMS is $.021490$ without shrinkage, $.005909$ for fixed-target $\lambda=1$, and $.019849$ with target refitting.
+\clearpage
+\section{Conclusions, qualifications and reproducibility}
+\textbf{What the extension adds.} We implement inverse-temperature shrinkage, analyze its convexity and conditional sensitivity, test bias--variance behavior under known truth, and directly distinguish fixed-target contraction from target-estimation uncertainty. The informative empirical finding is that a large conditional stability gain need not survive to the practical estimator or produce more faithful explanations.
+
+\textbf{Bound audit.} All 4,320 eligible one-replacement rows, including the complete-pooling limit, satisfy both maximum beta and Shapley bounds. The observed common logit-range $L$ is 23.99--36.11 across the three classifiers. For finite positive $\lambda$, the largest observed Shapley-change/bound ratio is only $.00528$: the bounds are conservative. Empirical satisfaction is a consistency check, not an independent proof, a tightness claim, or certification over arbitrary future inputs. Zero regularization and independent whole-subset resampling are not covered by the one-replacement theorem. All observed temperature changes also satisfy the inversion bound.
+
+\textbf{Measurement controls.} The stability run stores 10,080 pairwise metric rows, 80,640 per-severity changes and 120,960 fitted-parameter rows. Maximum exact-Shapley efficiency error is $1.56\times10^{-15}$. Zero regularization agrees across target modes; fixed-anchor full pooling has exactly zero change. Parent IDs, replacement positions, anchor IDs and explanation targets are saved. These many rows are not independent population samples.
+
+\textbf{Main limitations.} Only one real dataset and three training seeds are covered. Calibration draws overlap and condition on a finite empirical pool. Mean replacement can create unrealistic inputs. Fixed anchors consume extra labels. Ranking stability has a ceiling; numerical stability and fidelity answer different questions. Our fixed-positive-$\lambda$ proof does not transfer automatically to CV selection, and local bias--variance approximations do not establish generalization guarantees. A method can be stably wrong; a low-variance explanation need not be causally meaningful.
+
+\textbf{Relation to the original paper and the reproduction.} The paper studies perturbation-specific calibration and input-noise robustness across several datasets/models. Our new stability question changes the calibration data while holding the explained input and classifier fixed. The official-code reproduction is a separate branch, uses a 70/15/15 split and batch 32, and cannot be merged numerically with this support-model experiment. Its implementation audit is not credited here as a shrinkage result. The extension's scientific claims remain limited to the exact protocols above.
+
+\textbf{Resources and traceability.} Formal experiments ran in Google Colab. The original support MLP and logit queries used a Tesla T4; calibration and simulation use CPU. The later stability run took 72.21 seconds on Colab CPU, excluding transfers and report preparation. The original main run's 116.58-second final resumed invocation excludes the earlier cached simulation and is not end-to-end project time. Saved environments, source/input hashes, data-split IDs, checkpoints and CSV measurements make the analyses auditable. This integrated report was generated from those saved outputs, without new model training or retuning.
+
+\textbf{Defensible conclusion.} Sharing calibration information can reduce scarce-label estimation noise when bin structure and target quality are suitable. The practical Electricity gain is small, and explanation fidelity does not improve. Direct experiments support keeping target uncertainty explicit: fixing the target and estimating it are materially different statistical problems. The contribution is the mechanism and its measured boundary, not a claim that stronger shrinkage is generally better.
+\begin{thebibliography}{9}
+\bibitem{recalx} T. Decker, V. Tresp and F. Buettner. \emph{Improving Perturbation-based Explanations by Understanding the Role of Uncertainty Calibration}. NeurIPS 2025. \url{https://arxiv.org/abs/2511.10439}.
+\bibitem{ts} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. \emph{On Calibration of Modern Neural Networks}. ICML 2017. \url{https://proceedings.mlr.press/v70/guo17a.html}.
+\end{thebibliography}
+Official Electricity data/code revision: \texttt{222807cbcebb19603b3ae9150675a94ebc8b871b}.
+\end{document}

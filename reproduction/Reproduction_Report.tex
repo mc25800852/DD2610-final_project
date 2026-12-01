@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}{\Large ReCalX: Official-Code Reproduction and Audit}\\[4pt]
+Electricity / MLP, fixed public repository revision\\[3pt]1 December 2026\end{center}
+\section*{Scope and execution}
+We executed all 15 code cells of the official \texttt{demo\_tabular.ipynb} in their original order without changing their source or the author library files. The executed notebook contains freshly captured outputs, not the author's stored results. Runtime-only changes are headless figure capture and two Torch CPU threads. The source revision and file hashes are preserved. Formal computation ran in Google Colab on a Tesla T4 and took 520.63 seconds, excluding installation, transfer and report production.
+
+This is an \emph{author-code replication of the released Electricity demo}, not an isolated paper-only reimplementation or exact replication of all paper tables. It complements the separate shrinkage extension. We retain negative and mixed outcomes rather than modifying the official method to match expected results.
+
+The released dataset has 38,474 rows, seven numerical inputs, and 19,237 examples per class. The demo uses a seed-42 random split into 26,931 training, 5,771 validation and 5,772 test cases. Training-only standardization and mean replacement follow the source. Its MLP has three 64-unit ReLU/dropout blocks, Adam at $0.001$, batch size 32, at most 30 epochs and validation patience five. Temperatures use the default first 1,000 concatenated validation rows per nominal strength, with five precomputed mask repeats. Strengths are $0,.1,\ldots,.9$; the actual removed-feature count is $\lfloor7s\rfloor$, so some bins repeat the same count.
+\section*{Calibration results: stored demo versus fresh execution}
+The stored author notebook reports test accuracy 0.7947; our run obtains 0.7963. This is a reference comparison with rounded outputs from an unspecified older environment, not a requirement for bitwise equality. Current versions are recorded in \texttt{environment.json}.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+ & Stored mean KL & New mean KL & Stored Brier & New Brier\\\midrule
+Uncalibrated & 0.0272 & 0.031266 & 0.4094 & 0.412089 \\
+Standard TS & 0.0431 & 0.049474 & 0.4164 & 0.420988 \\
+ReCalX & 0.0046 & 0.005725 & 0.3946 & 0.394504 \\
+\bottomrule\end{tabular}\end{center}
+The KL columns use the \emph{official demo's histogram ECE\_KL diagnostic}. They are not the consistent calibration estimator specified in the paper and must not be presented as numerical reproductions of its Table 1. Changes in environment and training realization may also affect the fresh values.
+\begin{center}\includegraphics[width=\linewidth]{report_figures/calibration_protocols.png}\end{center}
+The first panel is the as-released demo; the second is a separate calibration check with explicitly changed calibration and evaluation samples. The case-disjoint validation audit is tabulated on the next page. Neither check is substituted silently for the official result.
+\clearpage
+\section*{Official remove-and-retrain experiment}
+The original notebook runs Captum ShapleyValueSampling on its first 500 validation cases, explains the true class's raw logits, averages absolute attributions, and retrains after deleting one through five top-ranked features. It uses one retraining seed, zero. We executed all calls without caching away repeated feature sets or altering the wrapper. The base classifier uses seed 42.
+
+Uncalibrated ranking: nswprice, date, nswdemand, period, transfer, vicdemand, vicprice.\\
+ReCalX ranking: nswprice, date, nswdemand, period, transfer, vicdemand, vicprice.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Removed & Uncal. accuracy & ReCalX accuracy & Uncal. NLL increase (\%) & ReCalX NLL increase (\%)\\\midrule
+0 & 0.7963 & 0.7963 & 0.00 & 0.00 \\
+1 & 0.7273 & 0.7273 & 20.21 & 20.21 \\
+2 & 0.7162 & 0.7162 & 23.25 & 23.25 \\
+3 & 0.7036 & 0.7036 & 26.96 & 26.96 \\
+4 & 0.6355 & 0.6355 & 38.58 & 38.58 \\
+5 & 0.6337 & 0.6337 & 39.81 & 39.81 \\
+\bottomrule\end{tabular}\end{center}
+NLL increases are relative to the unmodified full-feature classifier on the same test split. Under the remove-and-retrain proxy, greater loss increases indicate that the ranking removes more predictive information. Identical top-$k$ feature sets should give identical results under the same seed; such equality is not evidence that the two explanation functions are identical.
+\begin{center}\includegraphics[width=.98\linewidth]{report_figures/official_remove_retrain.png}\end{center}
+\section*{Case-disjoint and paper-style calibration checks}
+The original evaluation removes the first 1,000 rows from a concatenation of five repeats, not every repeat of those 1,000 original cases. It consequently evaluates 4000 rows per strength belonging to 1000 calibration parents. The separate disjoint-parent audit excludes all such parents, retaining 23855 evaluation rows per strength, while keeping the fitted model and temperatures fixed. These remaining validation parents still participated in early stopping, so they are not a fresh test set.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Protocol & Uncal. mean KL & ReCalX mean KL & Reduction (\%)\\\midrule
+Original evaluation rows & 0.031266 & 0.005725 & 81.69\\
+Disjoint validation parents & 0.031291 & 0.005932 & 81.04\\
+200 x 10 / held-out test & 0.034492 & 0.007356 & 78.67\\
+\bottomrule\end{tabular}\end{center}
+For the third row, we use the same frozen author-trained model, 200 randomly selected validation parents with ten mask repeats, all 2,000 fitting rows per nominal bin, and 5,000 original test cases with one mask per strength. Original IDs are saved and calibration/test parents are disjoint. This checks a calibration protocol closer to the paper's main description, but the training setup and histogram diagnostic still follow the released demo. It does not establish exact paper-table reproduction. The chosen cases and protocol were fixed before this run's outcomes were observed.
+\clearpage
+\section*{Implementation findings and implications}
+\textbf{Single-reference wrapper.} The notebook fixes the reference to the first validation case and then explains a batch of 500 different cases. The wrapper infers perturbation by comparing each input with that single reference. In our direct audit, 499 of 500 \emph{clean, unperturbed} cases receive a nonzero inferred perturbation level. This means bin assignment can reflect differences between original samples instead of the features actually masked. It limits conclusions drawn from the as-released explanation experiment. We have not performed controlled interventions that isolate which implementation issue or stochastic variation causes a difference from the stored reference results.
+
+\textbf{Nominal-bin mismatch.} In controlled known-mask probes, the wrapper rounds the observed fraction to one decimal place before selecting a bin, while the perturbation generator floors $7s$. For example, masking one of seven features yields a rounded fraction of $.1$ and selects the bin trained at nominal $.1$, which actually masks zero features. The full actual-count/inferred-bin/training-count table is saved in \texttt{implementation\_audit.json}. This mismatch persists even when each case has the correct reference.
+
+\textbf{Best-checkpoint aliasing.} The training source stores \texttt{model.state\_dict().copy()}. This copies dictionary entries, but the tensors retain live parameter storage. An independent deterministic probe confirms that later parameter mutation changes the supposedly saved state. Thus this statement does not preserve independent best-epoch tensors. We leave the author code unchanged in the official run; a corrected implementation would need a deep copy or explicit tensor clones and should be reported as a separate experiment.
+
+\textbf{Logits versus probabilities.} The Captum callable returns raw logits or logits divided by a temperature, with no softmax. The paper's mathematical explanation function is defined on probabilities. Explaining logits is possible, but it does not directly implement that probability-scale setup. Together with the single-reference issue, this cautions against interpreting a matching remove/retrain curve as a clean validation of the paper's proposed mechanism.
+
+\textbf{Metric and experiment coverage.} The official histogram KL implementation is different from the paper's consistent KL estimator. The demo also uses 500 explanation cases and one retraining seed, whereas the paper text specifies 1,000 explanation cases and three retraining seeds for its global-fidelity experiment. We have not covered the tabular ResNet, other datasets, ImageNet classifiers, or input-noise robustness. The additional calibration check does not repair the explanation wrapper or change training.
+\section*{Reproducibility checks and deliverables}
+All executed author cell sources match the downloaded notebook, all pinned author files pass their original SHA-256 checks, and the executed notebook has no error outputs. The package includes the original and executed notebooks, fresh figures, the actual base-model checkpoint, raw metric tables, rankings, split IDs, temperatures, source and environment manifests, and separate audit outputs. The released source is kept unchanged; the harness and audits are separate. No credentials, account tokens or Canvas actions are included.
+
+The appropriate conclusion is to distinguish three questions: does the released demo execute; which of its recorded trends reappear; and do its available implementation and protocol faithfully operationalize the paper? The first two can be answered from the measured outputs. The audits identify concrete reasons why the third cannot be inferred merely from successful execution. These observations are relevant to best-practice research analysis and do not replace the course's separate isolated paper-only reconstruction requirement.
+\section*{Sources}
+Author repository (fixed revision):\\
+\url{https://github.com/thomdeck/recalx/tree/222807cbcebb19603b3ae9150675a94ebc8b871b}\\
+T. Decker, V. Tresp and F. Buettner. \emph{Improving Perturbation-based Explanations by Understanding the Role of Uncertainty Calibration}. NeurIPS 2025.\\
+\url{https://arxiv.org/abs/2511.10439}
+\end{document}

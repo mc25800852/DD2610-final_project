@@ -1,0 +1,9 @@
+{
+  "max_shapley_efficiency_error": 1.5543122344752192e-15,
+  "bound_checks": 4320,
+  "bound_violations": 0,
+  "fixed_anchor_complete_pooling_zero_change": true,
+  "unregularized_mode_equivalence": true,
+  "case_plan_original_case_ids_saved": true,
+  "no_test_arrays_used": true
+}

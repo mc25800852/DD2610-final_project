@@ -1,0 +1,227 @@
+RECALX AUTHOR-CODE REPRODUCTION
+
+Scope: pinned official Electricity notebook executed without changing its code-cell sources or author source files. Runtime-only matplotlib output capture and two Torch CPU threads are execution settings. Newly captured outputs are saved in demo_tabular_executed.ipynb. This is not a paper-only isolated reimplementation.
+
+ACTUAL AUTHOR NOTEBOOK RESULTS
+
+{
+  "test_accuracy": 0.7962577962577962,
+  "base_test_nll": 0.4373466372489929,
+  "train_cases": 26931,
+  "validation_cases": 5771,
+  "test_cases": 5772,
+  "temperatures": [
+    0.8525871634483337,
+    0.8525871634483337,
+    1.0231059789657593,
+    1.2656869888305664,
+    1.2656869888305664,
+    1.5222567319869995,
+    1.724346399307251,
+    1.724346399307251,
+    2.4104716777801514,
+    4.1816511154174805
+  ],
+  "standard_temperature": 0.8525871769671011,
+  "nominal_strengths": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "calibration_summary": [
+    {
+      "method": "ReCalX",
+      "ECE": 0.02661329462014244,
+      "ECE_KL": 0.005725329110988774,
+      "Brier": 0.3945040032884292
+    },
+    {
+      "method": "Standard TS",
+      "ECE": 0.08915114698921879,
+      "ECE_KL": 0.049474197244412,
+      "Brier": 0.4209880327407685
+    },
+    {
+      "method": "Uncalibrated",
+      "ECE": 0.0751149596457121,
+      "ECE_KL": 0.03126583092774625,
+      "Brier": 0.4120888459169129
+    }
+  ],
+  "author_notebook_sources_unchanged": true,
+  "executed_code_cells": 15
+}
+
+COMPARISON WITH OUTPUTS STORED IN THE AUTHOR NOTEBOOK
+
+{
+  "source": "Rounded outputs stored in the pinned author demo, environment unspecified",
+  "test_accuracy": 0.7947,
+  "calibration_summary": {
+    "ReCalX": {
+      "ECE": 0.0207,
+      "ECE_KL": 0.0046,
+      "Brier": 0.3946
+    },
+    "Standard TS": {
+      "ECE": 0.0804,
+      "ECE_KL": 0.0431,
+      "Brier": 0.4164
+    },
+    "Uncalibrated": {
+      "ECE": 0.0674,
+      "ECE_KL": 0.0272,
+      "Brier": 0.4094
+    }
+  }
+}
+
+The stored outputs are rounded reference observations from an unspecified older environment, not deterministic targets. The current Colab packages are recorded; numerical identity is not assumed.
+
+SEPARATE PROTOCOL SUMMARIES
+
+                     protocol       method  mean_histogram_kl  max_histogram_kl  mean_ece  mean_brier
+               official_as_is Uncalibrated           0.031266          0.101107  0.075115    0.412089
+               official_as_is  Standard TS           0.049474          0.137352  0.089151    0.420988
+               official_as_is       ReCalX           0.005725          0.008589  0.026613    0.394504
+        disjoint_parent_audit Uncalibrated           0.031291          0.101886  0.075064    0.411051
+        disjoint_parent_audit  Standard TS           0.049257          0.137906  0.089577    0.419864
+        disjoint_parent_audit       ReCalX           0.005932          0.008707  0.027249    0.393594
+paper_style_calibration_check Uncalibrated           0.034492          0.123724  0.078910    0.416107
+paper_style_calibration_check  Standard TS           0.057490          0.168923  0.098948    0.427457
+paper_style_calibration_check       ReCalX           0.007356          0.010718  0.034086    0.396177
+
+IMPLEMENTATION AUDIT
+
+{
+  "calibration_unique_parent_cases": 1000,
+  "calibration_rows_used_per_bin": 1000,
+  "author_eval_rows_per_level": 27855,
+  "overlapping_eval_rows_per_level": 4000,
+  "overlapping_unique_parent_cases": 1000,
+  "disjoint_audit_eval_rows_per_level": 23855,
+  "clean_inputs_audited": 500,
+  "clean_inputs_inferred_as_perturbed": 499,
+  "clean_inferred_level_counts": {
+    "0.0": 1,
+    "0.9": 12,
+    "1.0": 487
+  },
+  "controlled_mask_bin_map": [
+    {
+      "actual_removed": 0,
+      "inferred_level": 0.0,
+      "selected_bin": 0,
+      "removed_in_calibration_bin": 0
+    },
+    {
+      "actual_removed": 1,
+      "inferred_level": 0.1,
+      "selected_bin": 1,
+      "removed_in_calibration_bin": 0
+    },
+    {
+      "actual_removed": 2,
+      "inferred_level": 0.3,
+      "selected_bin": 3,
+      "removed_in_calibration_bin": 2
+    },
+    {
+      "actual_removed": 3,
+      "inferred_level": 0.4,
+      "selected_bin": 4,
+      "removed_in_calibration_bin": 2
+    },
+    {
+      "actual_removed": 4,
+      "inferred_level": 0.6,
+      "selected_bin": 6,
+      "removed_in_calibration_bin": 4
+    },
+    {
+      "actual_removed": 5,
+      "inferred_level": 0.7,
+      "selected_bin": 7,
+      "removed_in_calibration_bin": 4
+    },
+    {
+      "actual_removed": 6,
+      "inferred_level": 0.9,
+      "selected_bin": 9,
+      "removed_in_calibration_bin": 6
+    },
+    {
+      "actual_removed": 7,
+      "inferred_level": 1.0,
+      "selected_bin": 9,
+      "removed_in_calibration_bin": 6
+    }
+  ],
+  "checkpoint_shallow_copy_alias_demonstrated": true,
+  "explanation_target": "True class, raw scaled logits (no probability softmax in the Captum callable)",
+  "paper_vs_demo": "Notebook is a released demo, not identical to all paper experiment settings.",
+  "paper_only_isolated_reimplementation": false
+}
+
+1. The notebook removes only the first 1000 concatenated rows from calibration evaluation. Other mask repeats of those same original calibration cases remain in evaluation. The disjoint-parent audit excludes all such parent IDs but leaves classifier and temperatures unchanged. This audit validation set was also used for training early stopping, so it is not a new held-out test set.
+
+2. All 500 explained cases are compared against a single first-case reference in the wrapper. Most clean cases are therefore assigned a nonzero perturbation level. Different assigned temperature bins can reflect identity differences rather than masking. The controlled-mask bin map additionally exposes rounding/floor inconsistencies between nominal training strengths and inferred levels.
+
+3. The checkpoint uses state_dict().copy(), a shallow dictionary copy whose tensors share live parameter storage. An independent deterministic probe demonstrates aliasing. We did not silently replace this with deepcopy in the as-is run.
+
+4. Captum receives raw logits and scaled logits, while the paper defines probability-output explanations. The notebook histogram ECE_KL implementation is not the consistent KL calibration estimator named in the paper. These methodological differences limit direct comparison with paper numbers.
+
+PAPER-STYLE CALIBRATION CHECK
+
+The same frozen author-trained model is calibrated on 200 random validation parents with 10 masks per nominal strength. All 2000 rows per bin enter fitting. Evaluation uses 5000 random original test cases, one mask per strength; saved original IDs are disjoint. Original-case split and training still follow the released demo. The calibration metric remains the official histogram diagnostic, so this check does NOT establish numerical reproduction of Table 1.
+
+FIDELITY
+
+ n_removed       method  test_accuracy  test_nll  relative_nll_increase
+         0 Uncalibrated       0.796258  0.437347               0.000000
+         0       ReCalX       0.796258  0.437347               0.000000
+         1 Uncalibrated       0.727304  0.525746               0.202127
+         1       ReCalX       0.727304  0.525746               0.202127
+         2 Uncalibrated       0.716216  0.539029               0.232499
+         2       ReCalX       0.716216  0.539029               0.232499
+         3 Uncalibrated       0.703569  0.555266               0.269626
+         3       ReCalX       0.703569  0.555266               0.269626
+         4 Uncalibrated       0.635482  0.606087               0.385828
+         4       ReCalX       0.635482  0.606087               0.385828
+         5 Uncalibrated       0.633749  0.611438               0.398063
+         5       ReCalX       0.633749  0.611438               0.398063
+
+Remove-and-retrain above follows the released notebook exactly: base seed 42, ranking from the first 500 validation cases, retraining seed [0], removal counts 1..5. It differs from the paper text describing 1000 explanation cases and three retraining seeds. Feature rankings, source issues and sampling differences must be considered before interpreting a reproduced trend.
+
+RESOURCES
+
+{
+  "execution": "Google Colab",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "captum": "0.9.0"
+  },
+  "author_revision": "222807cbcebb19603b3ae9150675a94ebc8b871b",
+  "runner_sha256": "1efaf620b8189cbe12c5f4c4a901af034f340a605aa0aecf7a3b81348100e650",
+  "elapsed_seconds": 520.6270859241486
+}
+
+Official code: https://github.com/thomdeck/recalx/tree/222807cbcebb19603b3ae9150675a94ebc8b871b
+
+Paper: https://arxiv.org/abs/2511.10439

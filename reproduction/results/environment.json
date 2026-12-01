@@ -1,0 +1,19 @@
+{
+  "execution": "Google Colab",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "captum": "0.9.0"
+  },
+  "author_revision": "222807cbcebb19603b3ae9150675a94ebc8b871b",
+  "runner_sha256": "1efaf620b8189cbe12c5f4c4a901af034f340a605aa0aecf7a3b81348100e650",
+  "elapsed_seconds": 520.6270859241486
+}

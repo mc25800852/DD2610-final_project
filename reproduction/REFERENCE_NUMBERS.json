@@ -1,0 +1,21 @@
+{
+  "source": "Rounded outputs stored in the pinned author demo, environment unspecified",
+  "test_accuracy": 0.7947,
+  "calibration_summary": {
+    "ReCalX": {
+      "ECE": 0.0207,
+      "ECE_KL": 0.0046,
+      "Brier": 0.3946
+    },
+    "Standard TS": {
+      "ECE": 0.0804,
+      "ECE_KL": 0.0431,
+      "Brier": 0.4164
+    },
+    "Uncalibrated": {
+      "ECE": 0.0674,
+      "ECE_KL": 0.0272,
+      "Brier": 0.4094
+    }
+  }
+}

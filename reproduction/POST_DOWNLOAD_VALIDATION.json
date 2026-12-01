@@ -1,0 +1,11 @@
+{
+  "author_files_verified": 15,
+  "executed_code_cells": 15,
+  "executed_notebook_valid": true,
+  "executed_notebook_error_outputs": 0,
+  "all_metric_tables_finite": true,
+  "paper_style_calibration_test_cases_disjoint": true,
+  "identical_rankings_give_identical_remove_retrain_losses": true,
+  "exact_paper_table_reproduction": false,
+  "paper_only_isolated_reimplementation": false
+}

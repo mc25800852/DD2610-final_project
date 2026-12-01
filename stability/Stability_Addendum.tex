@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{\vspace{-15mm}Direct Tests of Calibration-Sample Stability\\\large Addendum to the ReCalX project extension}
+\author{}\date{30 November 2026}
+\begin{document}
+\begin{center}
+{\Large Direct Tests of Calibration-Sample Stability}\\[3pt]
+{\normalsize Addendum to the ReCalX project extension}\\[4pt]
+30 November 2026
+\end{center}
+\textbf{Main finding.} Fixed-target shrinkage substantially reduces inverse-temperature and exact-Shapley numerical sensitivity. Re-estimating the pooled target leaves a large residual sensitivity; weak shrinkage can even increase Shapley variation. This supports retaining the target-drift term in the theoretical analysis, rather than treating a fitted pooled target as certain. It does not establish improved explanation fidelity or the stability of CV-selected regularization.
+\section*{Protocol fixed before observing these results}
+We reuse the three frozen Electricity classifiers (seeds 0, 1, 2), existing masked calibration logits, and the same 96 validation explanation cases with all 128 coalitions. No classifier is retrained, no fresh masks are generated, and no final-test arrays or labels enter this experiment. Each original case carries its existing three mask repeats at eight actual removal levels.
+
+For each budget $n\in\{50,200,500\}$, we generate 40 base calibration subsets by uniform sampling without replacement. Each base has two comparisons: (i) replace exactly one original case and all its masked copies, corresponding to neighboring data sets; (ii) separately sample a full subset of size $n$, an empirical resampling stress test. Subsets can overlap. The sample pairs, masks and explanation cases are identical for all regularization strengths and target modes; original case IDs are saved.
+
+The fixed grid is $\lambda\in\{0,.001,.01,.1,1,10,\infty\}$, with no cross-validation or choice of a winning $\lambda$. Zero is independent ReCalX; infinity is complete pooling. For the \emph{fixed-target control}, a disjoint, fixed 500-case anchor estimates $a$ per classifier and is excluded from all sampled subsets. These 500 additional labels make it a conditional mechanistic control, not an equal-label-budget performance competitor. For the \emph{re-estimated-target mode}, $a_D$ is fitted separately on each sampled set itself, as in the practical estimator.
+
+We measure RMS and maximum absolute changes in $\beta$, $T=1/\beta$, and all $96\times7$ Shapley coordinates, as well as mean absolute Shapley change, target drift and boundary frequency. Shapley values always explain the same original predicted class on the probability scale. RMS is taken within each sample pair, then averaged over its 40 repetitions within each training seed, then over three seeds. Thus these are mean pairwise RMS changes, not a pooled global RMS. Error bars show descriptive SD across three frozen training seeds, not confidence intervals.
+\section*{Single-replacement sensitivity at $n=50$}
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Target mode & Fixed $\lambda$ & RMS $\Delta\beta$ & RMS $\Delta T$ & RMS $\Delta\phi$\\\midrule
+Fixed target & 0.0 & 0.034656 & 0.163028 & 0.002814 \\
+Fixed target & 0.01 & 0.032673 & 0.163475 & 0.002744 \\
+Fixed target & 0.1 & 0.024906 & 0.139602 & 0.002308 \\
+Fixed target & 1.0 & 0.008123 & 0.025859 & 0.000768 \\
+Fixed target & 10.0 & 0.001027 & 0.002739 & 0.000096 \\
+Fixed target & $\infty$ & 0.000000 & 0.000000 & 0.000000 \\
+Re-estimated target & 0.0 & 0.034656 & 0.163028 & 0.002814 \\
+Re-estimated target & 0.01 & 0.033207 & 0.165025 & 0.002808 \\
+Re-estimated target & 0.1 & 0.028970 & 0.163660 & 0.002840 \\
+Re-estimated target & 1.0 & 0.022753 & 0.091864 & 0.002719 \\
+Re-estimated target & 10.0 & 0.021222 & 0.068847 & 0.002641 \\
+Re-estimated target & $\infty$ & 0.021186 & 0.068462 & 0.002643 \\
+\bottomrule\end{tabular}
+\end{center}
+For a fixed target, $\lambda=1$ reduces mean Shapley RMS from $0.002814$ to $0.000768$ (about 73\%). With a re-estimated target it reaches only $0.002719$ (about 3\% lower). At $\lambda=.1$, re-estimated-target Shapley RMS is $0.002840$, slightly above the unregularized value, despite lower inverse-temperature RMS. Small-$\lambda$ temperature RMS can also increase because inversion and changing bin sensitivities do not imply monotonic improvement in every metric. The grid points are descriptive, not tuned recommendations.
+\clearpage
+\section*{Strength of shrinkage and the moving-target floor}
+\begin{center}\includegraphics[width=.98\linewidth]{results/figures/neighbor_stability.png}\end{center}
+Fixed-target sensitivity decreases strongly with regularization in this setting. For $\lambda=1$, mean neighboring Shapley RMS is $0.000768$, $0.000197$ and $0.000071$ at budgets 50, 200 and 500. Re-estimating the target gives $0.002719$, $0.000673$ and $0.000232$, respectively. Greater sample budgets reduce the observed changes, but three budgets do not establish an exact asymptotic rate.
+\begin{center}\includegraphics[width=.96\linewidth]{results/figures/relative_shapley_sensitivity.png}\end{center}
+Relative curves average within-seed ratios of mean sensitivities. Complete pooling with a fixed target has zero variation by construction. With a re-estimated target, however, $\widehat\beta_b=a_D$ for every bin, so its variation equals target drift rather than zero. At $n=50$, neighboring target drift averages $0.021186$; complete-pooling beta RMS equals exactly that value. At $\lambda=.1$, the mean within-seed Shapley sensitivity ratios exceed one for all three budgets (approximately 1.008, 1.030 and 1.053). This is a concrete limitation of inferring explanation stability from parameter shrinkage alone.
+\clearpage
+\section*{Whole-subset resampling and theoretical checks}
+\begin{center}\includegraphics[width=.96\linewidth]{results/figures/resampling_stability.png}\end{center}
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Target mode & Fixed $\lambda$ & RMS $\Delta\beta$ & RMS $\Delta\phi$\\\midrule
+Fixed target & 0.0 & 0.285963 & 0.021490 \\
+Fixed target & 1.0 & 0.062852 & 0.005909 \\
+Fixed target & $\infty$ & 0.000000 & 0.000000 \\
+Re-estimated target & 0.0 & 0.285963 & 0.021490 \\
+Re-estimated target & 1.0 & 0.169693 & 0.019849 \\
+Re-estimated target & $\infty$ & 0.156718 & 0.019179 \\
+\bottomrule\end{tabular}
+\end{center}
+The table uses $n=50$ and independent subset draws. Changes are larger than for one replacement. Fixed-target $\lambda=1$ lowers Shapley RMS from $0.021490$ to $0.005909$, while a re-estimated target yields $0.019849$. These are numerical stability measurements, not calibration or fidelity scores.
+
+For one-replacement pairs, fixed positive $\lambda$ and common observed logit-range bound $L$, we audit the previously derived inequalities
+\[
+\max_b|\Delta\widehat\beta_b|\leq\frac{2L}{\lambda n}+|\Delta a|,\qquad
+\max_{i,j}|\Delta\phi_{ij}|\leq\frac{4L^2}{\lambda n}+2L|\Delta a|.
+\]
+All 4,320 eligible configuration/pair rows satisfy both inequalities (zero violations). $L$ is the maximum over the saved calibration and explanation logits, ranging from 23.99 to 36.11 across classifiers. The bounds are conservative: for finite positive $\lambda$ the largest observed Shapley-change/bound ratio is only about $0.00528$. Satisfying such a loose bound is a consistency check, not evidence of tightness or a proof from empirical samples. The unregularized method has no such strong-convexity bound. Independent-subset comparisons are not covered by a one-replacement claim. Since $\beta\geq.2$, $|\Delta T|\leq25|\Delta\beta|$; the saved measurements also satisfy this transformation check.
+
+\textbf{Scope and reproducibility.} The extra run took 72.21 seconds on Google Colab CPU, excluding upload/download and report production. It stores 10,080 pair metrics, 80,640 per-severity changes and 120,960 fitted-parameter rows, original sample plans, actual package versions and source/input checksums. Exact-Shapley efficiency error is at most $1.56\times10^{-15}$; fixed-target full pooling gives zero change and $\lambda=0$ agrees across target modes. Repetitions condition on a common finite pool and overlapping subsets, with only three trained classifiers. No population-level, causal-fidelity or CV-selection guarantee follows. The original small NLL gain and absent fidelity gain remain unchanged. The new contribution is direct evidence that the fixed-target contraction and estimated-target uncertainty must be distinguished.
+\end{document}
