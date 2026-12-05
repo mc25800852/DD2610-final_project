@@ -1,74 +1,49 @@
-# ReCalX final project experiments
+# ReCalX: experiment code and final results
 
-This branch contains the completed **inverse-temperature shrinkage extension**, the follow-up **calibration-sample stability study**, and a separate **replication and audit of the released Electricity demo**. It also includes English reports, LaTeX sources, a Chinese learning guide, recorded measurements and the actual model/logit artifacts.
+This branch keeps runnable code, required inputs, completed measurements and one final team-aligned report. Intermediate outputs, duplicate code snapshots, old reports and learning materials have been removed. Original measured values have not been changed.
 
-## Start here
+| Directory | Code and inputs | Final results |
+| --- | --- | --- |
+| `extension/` | Shrinkage calibration, simulation, Electricity experiment and theoretical derivations | `extension/results/` |
+| `stability/` | `source/` and frozen calibration/explanation arrays in `inputs/` | `stability/results/` |
+| `reproduction/` | Pinned upstream code in `author_code/`, execution scripts in `runner/` | `reproduction/results/` |
+| `reports/extension/` | Editable LaTeX and required figures | [Final report](reports/extension/Extension_Integrated_Report.pdf) |
 
-- [Integrated extension report (6 pages)](reports/extension/Extension_Integrated_Report.pdf)
-- [Chinese summary and oral-exam learning guide (4 pages)](reports/extension/Extension_Learning_Guide_CN.pdf)
-- [Official-code reproduction and audit (3 pages)](reproduction/Reproduction_Report.pdf)
-- [Direct stability addendum (3 pages)](stability/Stability_Addendum.pdf)
+## Team reproduction references
 
-## Research question and measured findings
+The project-level reproduction tracks are [the independent implementation](https://github.com/mc25800852/DD2610-final_project/tree/9747e077856959a2d465f68ab20b20f8290cba7a/independent) and [the author-code reproduction](https://github.com/mc25800852/DD2610-final_project/tree/5023ff38c9bd9cba1a80fd1e9b4f18e19da158da). They remain on their respective branches. Selected teammate final-result evidence used by this report is preserved under `reports/extension/evidence/team_independent/`, with pinned links and hashes in `TEAM_SOURCE_MANIFEST.json`.
 
-ReCalX fits separate temperatures at different masking severities. With few original calibration labels, those estimates may be noisy. Our extension shrinks positive inverse temperatures toward a pooled target and studies the resulting bias, variance and explanation sensitivity.
+The `reproduction/` run here is the earlier standalone author-code execution. The extension's own unregularized fits are necessary same-model, same-split controls. Teammate CE_KL and extension NLL use different protocols and must not be compared numerically. The extension itself covers Electricity only; Credit and ImageNet belong to the teammate reproduction.
 
-- **Controlled simulation:** sharing helps similar bins; excessive pooling introduces bias when their true parameters differ.
-- **Electricity:** with 50 calibration cases, mean NLL changes from **0.599310** for independent ReCalX to **0.598807** for CV shrinkage (about **0.084%** relative improvement). Ranking stability and remove/retrain fidelity do not improve.
-- **Direct sensitivity:** for one-original-case replacement at n=50 and fixed lambda=1, mean Shapley RMS changes from **0.002814** to **0.000768** with a fixed target, versus **0.002719** with a re-estimated target. The fixed target consumes 500 extra anchor labels and is a mechanistic control, not an equal-label-budget performance claim.
-- **Author-code replication:** the released Electricity notebook executes successfully, reproducing a calibration-improvement trend. Its two sampled importance rankings are identical in this run, so no additional remove/retrain fidelity benefit appears. Separate audits document parent-sample overlap, reference-input/bin inference issues, shallow checkpoint copying and metric/protocol differences. The audits do not isolate the causal contribution of each issue.
+## Run in Google Colab
 
-Only one real dataset and three extension training seeds were studied. The conditional theorem assumes fixed positive regularization and does not automatically cover CV selection. Improved numerical stability does not establish faithful or causal explanations. The reproduction is an author-code run, not a paper-only isolated reconstruction or an exact replication of all paper tables.
-
-## Repository structure
-
-| Directory | Contents |
-| --- | --- |
-| `extension/` | Shrinkage estimator, simulation, Electricity experiment, theory and original measured outputs. |
-| `stability/` | Fixed-lambda neighboring-case and whole-subset resampling experiments, cached inputs, sample plans, raw parameters and results. |
-| `reproduction/` | Pinned unmodified author repository, execution harness, freshly executed notebook, checkpoint, metrics and separate implementation audits. |
-| `reports/extension/` | Integrated report, editable LaTeX, Chinese PDF/text guide, figures and selected evidence tables. |
-
-Large duplicate delivery ZIPs, local environments, authentication launchers, access tokens and unrelated course materials are excluded. Individual experiment-result manifests are retained unchanged; `UPLOAD_MANIFEST.json` records the files assembled for this branch.
-
-## Running in Google Colab
-
-Formal experiment entry points intentionally require Colab. Install dependencies from the repository root:
+From the repository root, install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the original extension in a Colab T4 environment:
+Run the extension with a T4 when available:
 
 ```bash
 python extension/run_experiments.py --out artifacts/extension
 ```
 
-Run the direct stability study on cached logits (CPU is sufficient):
+Run the fixed-lambda stability experiment on saved inputs (CPU is sufficient):
 
 ```bash
 python stability/source/stability.py --inputs stability/inputs --out artifacts/stability/results --repeats 40
 ```
 
-To rerun the released author notebook, copy the reproduction directory to a fresh Colab working directory so the committed measurement snapshot remains intact:
+Run the original author notebook in a separate directory so committed results remain intact:
 
 ```bash
 cp -R reproduction /content/reproduction_run
 python /content/reproduction_run/runner/reproduce.py
 ```
 
-The harness executes the author notebook cells unchanged and saves new outputs; audits and the paper-style calibration check are explicitly separate. Read [the reproduction notes](reproduction/README.txt) before interpreting its metrics.
+## Interpretation and integrity
 
-The original environments and package versions are recorded in each `results/environment.json`. The upstream requirements have lower bounds, so a newer environment is not guaranteed to produce bitwise-identical measurements. Local correctness checks and report compilation are distinct from the formal Colab runs. `artifacts/` is ignored to prevent accidental replacement of the committed result snapshots.
+Each results directory contains final CSV/JSON measurements, figures, validation checks and the actual environment. `SHA256SUMS.json` now inventories the retained final snapshot after cleanup, rather than the original larger delivery archive. Input caches, split/case IDs, model checkpoints and the upstream source manifest are retained for reproducibility. The vendored upstream files are unchanged at revision `222807cbcebb19603b3ae9150675a94ebc8b871b`; their original [licence](reproduction/author_code/LICENCE) is preserved. Reference: [ReCalX paper](https://arxiv.org/abs/2511.10439).
 
-## Integrity, data and attribution
-
-Each `results/SHA256SUMS.json` verifies the original Colab-generated outputs relative to its own results directory. Case IDs, splits, temperatures, source hashes and validation checks are included. Reporting summaries do not replace the raw experiments.
-
-Electricity data and the vendored author implementation come from revision [`222807cbcebb19603b3ae9150675a94ebc8b871b`](https://github.com/thomdeck/recalx/tree/222807cbcebb19603b3ae9150675a94ebc8b871b). The original licence is preserved at [reproduction/author_code/LICENCE](reproduction/author_code/LICENCE). Vendored code and author-stored notebook outputs are distinguished from this project's new execution and extension. Consultation of the author repository is recorded in the reports.
-
-References:
-
-- Decker, Tresp and Buettner, *Improving Perturbation-based Explanations by Understanding the Role of Uncertainty Calibration*, NeurIPS 2025: https://arxiv.org/abs/2511.10439
-- Guo et al., *On Calibration of Modern Neural Networks*, ICML 2017: https://proceedings.mlr.press/v70/guo17a.html
+Calibration gains are small in the extension and fidelity does not improve. The strong fixed-target stability reduction consumes 500 additional anchor labels. Fixed-positive-lambda guarantees do not automatically cover CV selection. The final report distinguishes these limits and the teammate protocols.

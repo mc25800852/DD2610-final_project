@@ -2,14 +2,14 @@
 \usepackage[margin=20mm]{geometry}
 \newcommand{\DoNotLoadEpstopdf}{}
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
-\usepackage[T1]{fontenc}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \begin{document}
 \begin{center}{\Large Sharing Calibration Information in ReCalX}\\[4pt]
-{\large Integrated extension report: method, theory and evidence}\\[3pt]1 December 2026\end{center}
+{\large Extension report: linked to the team reproduction}\\[3pt]5 December 2026 (team-aligned revision)\end{center}
 \begin{abstract}
-We investigate whether sharing information across perturbation-specific calibration fits improves low-label estimation and numerical explanation stability. Quadratic shrinkage of positive inverse temperatures yields a convex estimator and a conditional calibration-sample stability bound. Simulations show a bias--variance tradeoff. On Electricity, cross-validated shrinkage gives only a small NLL gain and no improvement in explanation fidelity. Direct fixed-regularization experiments reveal a stronger distinction: stability improves markedly with an externally fixed target, while a target re-estimated on each calibration set leaves substantial residual variation. The contribution is a bounded empirical and theoretical account of this mechanism, rather than a generally superior explanation algorithm.
+The team independent reproduction supports calibration gains but does not recover consistently better feature-removal fidelity. Motivated by this gap, we investigate whether sharing information across perturbation-specific calibration fits improves low-label estimation and numerical explanation stability. Quadratic shrinkage of positive inverse temperatures yields a convex estimator and a conditional calibration-sample stability bound. Simulations show a bias--variance tradeoff. On Electricity, cross-validated shrinkage gives only a small NLL gain and no improvement in explanation fidelity. Direct fixed-regularization experiments reveal a stronger distinction: stability improves markedly with an externally fixed target, while a target re-estimated on each calibration set leaves substantial residual variation. The contribution is a bounded empirical and theoretical account of this mechanism, rather than a generally superior explanation algorithm.
 \end{abstract}
 \section{Research question and extension}
 ReCalX calibrates predictions separately across perturbation severities to address unreliable confidence on masked inputs \cite{recalx}. With limited original labels, separate temperature fits can be noisy. A shared fit can reduce estimation variance, but different severities may require different calibration. We ask: \emph{when does sharing help, when does it introduce bias, and does any benefit reach explanation stability or fidelity?}
@@ -27,7 +27,32 @@ The implemented experimental estimator selects $\lambda\in\{0,.001,.01,.1,1,10,\
 \section{What this report covers}
 The extension has three complementary parts: a controlled simulation with known oracle parameters; an Electricity experiment measuring calibration, exact-Shapley ranking stability and remove/retrain fidelity; and direct fixed-$\lambda$ sensitivity experiments. Original-case IDs, cached logits, actual environments and source hashes are saved in the underlying experiment archives.
 
-The separate author-code reproduction is background, not an extension result. It uses a different training split and protocol; its absolute metrics must not be mixed into these tables. Development consulted the official repository, so this extension is not a paper-only isolated reconstruction. No image experiment or second real dataset was performed.
+The project-level reproduction evidence now comes from the teammates' author-code and independent branches, pinned below. Our earlier standalone author-code run is retained only as an archived development artifact; it is not the reproduction reference for this report. The local unregularized baseline remains necessary for a paired extension comparison. Development consulted the official repository, so this extension is not a paper-only isolated reconstruction. The extension itself covers one real dataset; the team independent track additionally covers Credit and a partial ImageNet study.
+\clearpage
+\section{Team reproduction: evidence, motivation and comparison rules}
+\textbf{Author-code track.} The teammate branch \texttt{recalx-reproduce} retains the upstream calibration, perturbation and image-wrapper modules. Its model module changes best-checkpoint storage to a deep copy. The added notebooks contain modified experiments, not unchanged executions of every paper protocol. In \texttt{final\_1}, OpenML ID 44089 is labelled California while \texttt{final\_2} labels it Credit; \texttt{final\_1}'s Credit uses ID 31. Some added plots use binned KL diagnostics rather than the paper-style kernel estimator. We therefore use this track as implementation context and do not import those aggregate scores as matched baselines.
+
+\textbf{Independent track: calibration.} The pinned paper-based implementation uses Electricity and Credit, three trained seeds and three calibration draws. The following values come from its released CSV, not from our extension. They use budget 200, five mask copies and the primary direct CE estimator with leave-one-out bandwidth selection; each row is the mean over nine seed/draw runs.
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Dataset & Method & CE\_KL average & CE\_KL maximum\\\midrule
+Electricity & Uncalibrated & 0.0472 & 0.1091 \\
+Electricity & Pooled TS & 0.0238 & 0.0445 \\
+Electricity & ReCalX & 0.0113 & 0.0191 \\
+Credit & Uncalibrated & 0.1917 & 0.5267 \\
+Credit & Pooled TS & 0.0577 & 0.0900 \\
+Credit & ReCalX & 0.0248 & 0.0495 \\
+\bottomrule\end{tabular}\end{center}
+ReCalX has lower average and maximum estimated calibration error in this setting. The clean-only TS direction differs by dataset, and ReCalX's absolute estimates are bandwidth-sensitive. These are a reproduction of trends under the documented settings, not exact recovery of the paper's tables. CE estimation was designed after observing NLL results, and the test split had been inspected repeatedly.
+
+\textbf{Independent track: explanations.} In remove-and-retrain r2, 26 of 30 dataset/base-model/removal-count cells select identical feature sets for calibrated and uncalibrated predictors, including all 15 Credit cells. The two distinct Electricity contrasts have opposite signs: roughly $+0.0057$ at two removals and $-0.0065$ for one base model at three. Repeated sets share retrained models and are not independent replications. Consequently consistent fidelity improvement was not reproduced within this scope. The 200-image DenseNet study is partial: Feature Ablation improves; KernelSHAP effects are smaller and depend on explainer-seed coupling; all-zero LIME explanations prevent a valid full-sample relative-sensitivity comparison. We do not quote the misleading as-run LIME aggregate as an improvement.
+
+\textbf{What motivates our extension.} Calibration quality, feature ranking and explanation robustness are different properties. Similar deletion rankings motivate measuring numerical Shapley changes, but do not themselves prove instability. We ask a new question: \emph{with the classifier and explained inputs fixed, how much do calibration-sample changes move temperatures and Shapley values, and can shrinkage reduce that movement?} This differs from the team's input-noise robustness study. This link is a retrospective project synthesis: our experiment design and original measurements predate this review and were not selected using the teammates' outcomes.
+
+\textbf{Why the old local baseline stays.} The independent track has a 60/5/5/30 split for training, model selection, calibration and test, ten nominal bins (eight reachable on Electricity), five masks in the cited table and unbounded positive temperatures. Our extension has a 60/10/15/15 split, eight actual-count levels, three masks and $T\in[.05,5]$. The two severity partitions correspond to the same actual removal counts on seven-feature Electricity, but the fitted models, calibration draws and temperature constraints differ. We therefore compare shrinkage only with our own same-model, same-split, same-mask, bounded unregularized estimator. Team CE\_KL values are not subtracted from our NLL values; Credit is not claimed as an extension experiment. No new training or tuning was performed for this revision.
+
+\textbf{Pinned sources.} Independent: \href{https://github.com/mc25800852/DD2610-final_project/tree/9747e077856959a2d465f68ab20b20f8290cba7a/independent}{\texttt{independent/recalx}, revision 9747e077}; author-code: \href{https://github.com/mc25800852/DD2610-final_project/tree/5023ff38c9bd9cba1a80fd1e9b4f18e19da158da}{\texttt{recalx-reproduce}, revision 5023ff38}. Selected source CSVs and reports, their paths, links and hashes are included in \nolinkurl{evidence/team_independent/} and \nolinkurl{TEAM_SOURCE_MANIFEST.json}. These records identify the public evidence; they do not independently certify the isolation history.
+
 \clearpage
 \section{Theory: what is guaranteed, and under which conditions}
 For a fixed logit vector $z$ and label $y$, let $p_\beta=\mathrm{softmax}(\beta z)$. Direct differentiation gives
@@ -99,7 +124,7 @@ Three MLP classifiers (seeds 0,1,2) use the official demo architecture: three 64
 Calibration budgets are 50/200/500 unique original cases, with three stratified calibration draws and three masks per actual removal count $0,\ldots,7$. These eight levels avoid duplicated nominal fractions and include all features removed. Final scores use 3,000 fixed test cases with equal severity weighting. Comparators include uncalibrated, clean-only TS, pooled TS, independent ReCalX and CV shrinkage.
 \begin{center}\small
 \begin{tabular}{rrrrr}\toprule
-Cases & ReCalX NLL & CV shrinkage NLL & Paired difference & Seed SD\\\midrule
+Cases & Local ReCalX NLL & CV shrinkage NLL & Paired difference & Seed SD\\\midrule
 50 & 0.599310 & 0.598807 & -0.000503 & 0.000124 \\
 200 & 0.597558 & 0.597495 & -0.000063 & 0.000134 \\
 500 & 0.597271 & 0.597224 & -0.000046 & 0.000045 \\
@@ -141,9 +166,9 @@ The figure shows mean within-seed ratios of mean sensitivities; error bars are d
 
 \textbf{Main limitations.} Only one real dataset and three training seeds are covered. Calibration draws overlap and condition on a finite empirical pool. Mean replacement can create unrealistic inputs. Fixed anchors consume extra labels. Ranking stability has a ceiling; numerical stability and fidelity answer different questions. Our fixed-positive-$\lambda$ proof does not transfer automatically to CV selection, and local bias--variance approximations do not establish generalization guarantees. A method can be stably wrong; a low-variance explanation need not be causally meaningful.
 
-\textbf{Relation to the original paper and the reproduction.} The paper studies perturbation-specific calibration and input-noise robustness across several datasets/models. Our new stability question changes the calibration data while holding the explained input and classifier fixed. The official-code reproduction is a separate branch, uses a 70/15/15 split and batch 32, and cannot be merged numerically with this support-model experiment. Its implementation audit is not credited here as a shrinkage result. The extension's scientific claims remain limited to the exact protocols above.
+\textbf{Relation to the team reproduction.} The independent track supplies project-level evidence for calibration improvement and limits to downstream explanation gains. Our extension supplies a separate mechanism study of calibration-sample sensitivity. Their input-noise robustness experiment and our calibration-data stability experiment perturb different objects, so agreement is conceptual rather than a numerical replication. The extension's same-protocol unregularized fits remain the only baseline for its measured shrinkage effects. Our previous standalone author-code reproduction is archived, not used as the team's current reference. A matched extension run on the independent track's frozen models, including Credit, remains future work; it has not been performed here.
 
-\textbf{Resources and traceability.} Formal experiments ran in Google Colab. The original support MLP and logit queries used a Tesla T4; calibration and simulation use CPU. The later stability run took 72.21 seconds on Colab CPU, excluding transfers and report preparation. The original main run's 116.58-second final resumed invocation excludes the earlier cached simulation and is not end-to-end project time. Saved environments, source/input hashes, data-split IDs, checkpoints and CSV measurements make the analyses auditable. This integrated report was generated from those saved outputs, without new model training or retuning.
+\textbf{Resources and traceability.} Formal experiments ran in Google Colab. The original support MLP and logit queries used a Tesla T4; calibration and simulation use CPU. The later stability run took 72.21 seconds on Colab CPU, excluding transfers and report preparation. The original main run's 116.58-second final resumed invocation excludes the earlier cached simulation and is not end-to-end project time. Saved environments, source/input hashes, data-split IDs, checkpoints and CSV measurements make the analyses auditable. This revision adds pinned teammate evidence and changes the project narrative only. Original extension measurements, case splits, plots and theory are unchanged; no new model training or retuning was performed.
 
 \textbf{Defensible conclusion.} Sharing calibration information can reduce scarce-label estimation noise when bin structure and target quality are suitable. The practical Electricity gain is small, and explanation fidelity does not improve. Direct experiments support keeping target uncertainty explicit: fixing the target and estimating it are materially different statistical problems. The contribution is the mechanism and its measured boundary, not a claim that stronger shrinkage is generally better.
 \begin{thebibliography}{9}

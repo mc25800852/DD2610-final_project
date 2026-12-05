@@ -1,9 +1,0 @@
-{
-  "colab_manifest_files_verified": 25,
-  "source_and_input_hashes_match": true,
-  "primary_measured_metrics_all_finite": true,
-  "temperature_inversion_bound_all_rows_pass": true,
-  "shapley_coalition_difference_bound_all_rows_pass": true,
-  "formal_compute_location": "Google Colab CPU",
-  "all_360_sample_triplets_checked_for_correct_case_isolation": true
-}

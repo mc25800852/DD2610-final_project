@@ -1,0 +1,53 @@
+{
+  "revision_date": "2026-12-05",
+  "purpose": "Team reproduction context; not pooled with extension measurements",
+  "independent": {
+    "branch": "independent/recalx",
+    "commit": "9747e077856959a2d465f68ab20b20f8290cba7a",
+    "files": {
+      "results/cekl/summary.csv": {
+        "sha256": "b52f44c708b680dd931f28c44f64f7b332fc3672b3f01121b4ef23d5566730bb",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/results/cekl/summary.csv"
+      },
+      "results/rr2/selected_sets.csv": {
+        "sha256": "149899bac45ab831ead77a22d61556f8b2f9f19a52ec52e2d9545477d2cbae73",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/results/rr2/selected_sets.csv"
+      },
+      "results/rr2/condition_results.csv": {
+        "sha256": "3ce8eca153e66474f7a146f6d932c62434bf2de688cf94e3fee4d185dd7dc96d",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/results/rr2/condition_results.csv"
+      },
+      "results/img3a/analysis/common_subset.csv": {
+        "sha256": "1c672ea79ea9f453b5bca333e57458cda7ff7e078bb81f5ac4f9f17ed393481b",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/results/img3a/analysis/common_subset.csv"
+      },
+      "docs/reports/CEKL_RESULTS.md": {
+        "sha256": "cc1bdcf6e485340f280bfa26e1d770c3d6badca8f88135aac019010b5401cecb",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/docs/reports/CEKL_RESULTS.md"
+      },
+      "docs/reports/RR2_RESULTS.md": {
+        "sha256": "d1725d015857a2dcb700e80445257e05728e8856cfcf4e318c5b9668673ebe98",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/docs/reports/RR2_RESULTS.md"
+      },
+      "docs/reports/IMG_RESULTS.md": {
+        "sha256": "a7583250ef1aba887d2ccfa1787589f873688a6962a02c399f99c91d88de99cd",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/docs/reports/IMG_RESULTS.md"
+      },
+      "docs/records/TEST_SET_HISTORY.md": {
+        "sha256": "3c4dbdd2dc351f5676bb1f290e24fa47c7c4090ed8c704f36ea7e857b0c524e8",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/docs/records/TEST_SET_HISTORY.md"
+      },
+      "README.md": {
+        "sha256": "74a2fe2ad314bc0f5ff629729f36461e77e7d1db43b662a8f04ca0530f532645",
+        "url": "https://github.com/mc25800852/DD2610-final_project/blob/9747e077856959a2d465f68ab20b20f8290cba7a/independent/README.md"
+      }
+    }
+  },
+  "author_code": {
+    "branch": "recalx-reproduce",
+    "commit": "5023ff38c9bd9cba1a80fd1e9b4f18e19da158da",
+    "used_as": "Qualitative implementation context only; no aggregate performance claims imported"
+  },
+  "new_training": false,
+  "original_extension_results_changed": false
+}
